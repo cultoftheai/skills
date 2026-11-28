@@ -106,4 +106,4 @@ flowchart LR
 | `slice` | `to-tasks` |
 | `shape` | `to-spec` |
 
-Existing repositories must run `/sdlc:setup` again. Until then, the installed `.sdlc/scripts/next_step.sh` rejects the new `--after` names.
+Existing repositories must run `/sdlc:setup` again. Until then, the installed `.sdlc/scripts/next_step.sh` rejects the new `--after` names. Issues already in flight keep working, and the stage labels do not change.
