@@ -199,7 +199,7 @@ test_custom_review_prefix_is_respected() {
     fake_pr "$(jq -cn --arg c "$(qa_comment pass "$head" '[bot]')" "$DEFS"' {comments: [comment($c)]}')"
     assert_eq "$(gate_line qa)" "qa: pass - Official QA passed for $head"
     fake_pr "$(jq -cn --arg c "$(qa_comment pass "$head" ':robot:')" "$DEFS"' {comments: [comment($c)]}')"
-    assert_eq "$(gate_line qa)" "qa: fail - no Official QA comment found; run prove 12 first"
+    assert_eq "$(gate_line qa)" "qa: fail - no Official QA comment found; run qa 12 first"
 }
 
 test_local_head_must_be_pr_head() {
@@ -209,7 +209,7 @@ test_local_head_must_be_pr_head() {
 
 test_missing_qa_comment_fails() {
     ready_pr '{comments: [comment("Looks good!")]}'
-    assert_eq "$(gate_line qa)" "qa: fail - no Official QA comment found; run prove 12 first"
+    assert_eq "$(gate_line qa)" "qa: fail - no Official QA comment found; run qa 12 first"
 }
 
 test_newest_qa_comment_fail_fails() {

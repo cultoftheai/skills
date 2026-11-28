@@ -1,6 +1,6 @@
 ---
-name: prove
-description: Use when a pull request or a built local branch must be shown to work on its real surface. Defaults to Official PR QA in a fresh context on the PR head (posting one Official QA report comment on the PR); with --local, runs author-side self-QA and writes self-qa.md in .sdlc/work without committing. Triggers - prove the PR, prove the task, verify the change, run QA, check it works. Not for writing tests or fixing code.
+name: qa
+description: Use when a pull request or a built local branch must be shown to work on its real surface. Defaults to Official PR QA in a fresh context on the PR head (posting one Official QA report comment on the PR); with --local, runs author-side self-QA and writes self-qa.md in .sdlc/work without committing. Triggers - QA the PR, QA the task, verify the change, run QA, check it works. Not for writing tests or fixing code.
 argument-hint: "[target] [--local] [--auto]"
 ---
 
@@ -47,8 +47,8 @@ flowchart TD
 3. **Ready to run?** - In Local self-QA, run `git status --porcelain -- . ":!<work.path>"`; if any file outside `<work.path>/` has changes, go to step 6, and verify the app, endpoint, or command runs as `guides.qa` says (go to step 6 if it fails). In Official PR QA, run `git fetch origin pull/<pr>/head`; use the current checkout only if `HEAD` equals `headRefOid` and `git status --porcelain -- . ":!<work.path>"` is empty, otherwise attach a clean detached worktree at `headRefOid` outside the repo (remove it after step 4). If the PR head cannot be checked out cleanly, go to step 6.
 4. **Run checks** - In Local self-QA, check each acceptance criterion on the real surface and record the exact command or action and what you saw. In Official PR QA, save the issue body and spec/test-plan inputs in a temporary folder outside the repo, read `references/official_qa_brief.md`, and follow `orchestrator` to start one fresh-context subagent against the clean PR head checkout (`headRefOid`). Read the subagent's JSON output, verify `commit` equals current `headRefOid` (re-check `gh pr view <pr> --json headRefOid`) and that every cited command/action and observation is recorded.
 5. **Record run** - In Local self-QA, prepend the run below at the top of `<work-folder>/self-qa.md` without committing it, and on a pass run `sh .sdlc/scripts/qa_check.sh <work-folder>` (fixing `self-qa.md` until it exits 0). In Official PR QA, write the Official QA report below to a temporary file outside the repo and post one PR comment with `gh pr comment <pr> --body-file <tmp-file>` (check `headRefOid` still matches). Go to step 7.
-6. **Stop** - Write nothing to `self-qa.md` and post no PR comment. Say why the run stopped: missing settings, Spec/Design-only PR (no app QA needed), uncommitted changes, PR head mismatch, or what you tried and the error. Print `Next: /setup` when settings are missing; otherwise print `Next: /prove <target> [--local]` (with `--auto` when passed).
-7. **Hand off** - Run `sh .sdlc/scripts/next_step.sh <ref> --after prove --result <pass|fail>`, with `--auto` when passed (`<ref>` is `<pr>` in Official PR QA, `<task>` or `-` in Local self-QA). Print its output as the last line.
+6. **Stop** - Write nothing to `self-qa.md` and post no PR comment. Say why the run stopped: missing settings, Spec/Design-only PR (no app QA needed), uncommitted changes, PR head mismatch, or what you tried and the error. Print `Next: /setup` when settings are missing; otherwise print `Next: /qa <target> [--local]` (with `--auto` when passed).
+7. **Hand off** - Run `sh .sdlc/scripts/next_step.sh <ref> --after qa --result <pass|fail>`, with `--auto` when passed (`<ref>` is `<pr>` in Official PR QA, `<task>` or `-` in Local self-QA). Print its output as the last line.
 
 Local `self-qa.md` entry:
 ```
@@ -73,7 +73,7 @@ Date: <ISO date>
 
 1. A check passes only on the real surface. A clean build and green tests are not a pass for behaviour that a user, API client or operator sees.
 2. The run is a pass only when every check passed. A check that you skipped or could not run makes the run a fail.
-3. Write what you saw, not what you expected. On a fail, write enough for `build` to reproduce it.
-4. Do not change code. `build` fixes what `prove` finds.
+3. Write what you saw, not what you expected. On a fail, write enough for `implement-spec` to reproduce it.
+4. Do not change code. `implement-spec` fixes what `qa` finds.
 5. Never edit an older `self-qa.md` run or delete an older Official QA PR comment. Describe screens in words.
 6. Write each assumption, such as how you started the app without a QA guide, under `## Assumptions` directly below the run or `### Checks`.

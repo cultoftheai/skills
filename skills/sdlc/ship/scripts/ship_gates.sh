@@ -245,7 +245,7 @@ qa_gate() {
     comment=$(printf '%s\n' "$1" | jq -r --arg prefix "$PREFIX [qa]" \
         '[(.comments.nodes // [])[] | .body // "" | select(startswith($prefix))] | last // empty')
     if [ -z "$comment" ]; then
-        verdict fail "no Official QA comment found; run prove $2 first"
+        verdict fail "no Official QA comment found; run qa $2 first"
         return
     fi
     first_line=$(printf '%s\n' "$comment" | head -n 1)
