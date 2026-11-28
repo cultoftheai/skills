@@ -114,7 +114,7 @@ test_after_to_ticket_routes_by_size() {
     assert_eq "$(next_line 3 --after to-ticket)" "Next: /sdlc:to-spec 3"
 }
 
-test_after_to_ticket_xl_epic_frames_each_story() {
+test_after_to_ticket_xl_epic_tickets_each_story() {
     issue 10 size:XL '{subs: [sub(11; "OPEN"; "ready,size:S"), sub(12; "OPEN"; "")]}'
     assert_eq "$(next_line 10 --after to-ticket)" "Next: /sdlc:to-ticket 12"
 }
