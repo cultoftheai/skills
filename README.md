@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. The size of a req
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, to-ticket, to-tasks, to-spec, build, prove, submit, review, respond, document, ship, retro, next, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, to-ticket, to-tasks, to-spec, implement-spec, qa, submit, review, respond, document, ship, retro, next, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -44,7 +44,7 @@ People stay in the loop at these points: they approve the story, approve the PR,
 flowchart LR
     setup([setup]) --> toTicket[to-ticket<br/>story + size]
 
-    toTicket -->|XS| build
+    toTicket -->|XS| implementSpec
     toTicket -->|S| toSpec
     toTicket -->|M| toTasks
     toTicket -->|L| design[design<br/>DESIGN.md]
@@ -52,13 +52,13 @@ flowchart LR
 
     design --> toTasks
     toTasks[to-tasks<br/>tasks] --> toSpec[to-spec<br/>SPEC.md]
-    toSpec --> build[build]
+    toSpec --> implementSpec[implement-spec]
 
-    build --> localreview[review --local<br/>ultra, fresh subagent]
-    localreview -->|fixes| build
-    localreview -->|clean verify| prove[prove<br/>QA.md]
-    prove -->|fail| build
-    prove -->|pass| submit[submit<br/>open PR]
+    implementSpec --> localreview[review --local<br/>ultra, fresh subagent]
+    localreview -->|fixes| implementSpec
+    localreview -->|clean verify| qa[qa<br/>QA.md]
+    qa -->|fail| implementSpec
+    qa -->|pass| submit[submit<br/>open PR]
     submit --> review[review<br/>fresh subagent]
     review -->|findings| respond[respond]
     respond --> review
@@ -84,8 +84,8 @@ flowchart LR
 | `to-ticket` | A raw request must become a sized story (XS to XL). |
 | `to-tasks` | A story (M, or L with its design) must be split into tasks, one PR each. |
 | `to-spec` | A task needs its `SPEC.md`. |
-| `build` | A shaped task, or an XS edit, must be coded. Runs the local review before `prove`. |
-| `prove` | A change must be shown to work on its real surface. Records `QA.md`. |
+| `implement-spec` | A shaped task, or an XS edit, must be coded. Runs the local review before `qa`. |
+| `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `submit` | A proven change needs a PR. |
 | `review` | A PR, a branch before its PR, spec or design needs a review from a fresh context. |
 | `respond` | A PR has review threads to answer. |
@@ -105,5 +105,7 @@ flowchart LR
 | `frame` | `to-ticket` |
 | `slice` | `to-tasks` |
 | `shape` | `to-spec` |
+| `build` | `implement-spec` |
+| `prove` | `qa` |
 
 Existing repositories must run `/sdlc:setup` again. Until then, the installed `.sdlc/scripts/next_step.sh` rejects the new `--after` names. Issues already in flight keep working, and the stage labels do not change.
