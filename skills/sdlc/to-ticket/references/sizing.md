@@ -31,7 +31,7 @@ Any one is enough:
 
 ## Modules and risk paths
 
-Search the code for the domain terms of the story. Count the top-level modules of the files that match. Match those file paths against each glob in `risk_paths`. This count is rough. `shape` counts again after it reads the code.
+Search the code for the domain terms of the story. Count the top-level modules of the files that match. Match those file paths against each glob in `risk_paths`. This count is rough. `to-spec` counts again after it reads the code.
 
 ## The size line
 

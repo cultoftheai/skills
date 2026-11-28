@@ -27,7 +27,7 @@ set -u
 
 HERE=$(dirname "$0")
 SETTINGS=.sdlc/settings.json
-SKILLS='setup frame design slice shape build prove submit review verify-spec handle-review document ship retro'
+SKILLS='setup to-ticket design to-tasks to-spec build prove submit review verify-spec handle-review document ship retro'
 DEFAULT_REVIEW_PREFIX=':robot:'
 DEFAULT_SPECS_PATH=.sdlc/specs
 DEFAULT_WORK_PATH=.sdlc/work
@@ -267,7 +267,7 @@ route_issue() {
     elif [ "$(get "$1" size)" = XL ]; then
         route_epic "$1"
     elif [ -z "$current" ]; then
-        skill frame "$issue_number"
+        skill to-ticket "$issue_number"
     else
         route_stage "$1" "$current"
     fi
@@ -282,11 +282,11 @@ route_stage() {
     if [ "$2" = ready ] && [ -n "$first_sub" ]; then
         route "$first_sub"
     elif [ "$2" = ready ] && [ "$issue_size" = M ]; then
-        skill slice "$issue_number"
+        skill to-tasks "$issue_number"
     elif [ "$2" = ready ]; then
-        skill shape "$issue_number"
+        skill to-spec "$issue_number"
     elif [ "$2" = shaped ] && [ "$issue_size" = L ]; then
-        skill slice "$issue_number"
+        skill to-tasks "$issue_number"
     elif [ "$2" = shaped ]; then
         skill build "$issue_number"
     elif [ -n "$open_pull" ]; then
@@ -298,12 +298,12 @@ route_stage() {
     fi
 }
 
-# Print the next step for an XL epic: frame the next story, or route the first open one.
+# Print the next step for an XL epic: run to-ticket on the next story, or route the first open one.
 route_epic() {
     unframed=$(get "$1" 'first(open_subs[] | select(size == null and stage == null) | .number)')
     first_sub=$(get "$1" 'open_subs[0].number')
     if [ -n "$unframed" ]; then
-        skill frame "$unframed"
+        skill to-ticket "$unframed"
     elif [ -n "$first_sub" ]; then
         route "$first_sub"
     else
@@ -341,12 +341,12 @@ route_pr() {
     fi
 }
 
-# Print the step for the first ready task other than the skipped number, or frame a new request when none is ready.
+# Print the step for the first ready task other than the skipped number, or run to-ticket on a new request when none is ready.
 next_ready() {
     numbers=$(ready_numbers) || exit 1
     first=$(printf '%s\n' "$numbers" | grep -vxF -- "${1:-}" | head -n 1)
     if [ -z "$first" ]; then
-        skill frame "$NEXT_REQUEST"
+        skill to-ticket "$NEXT_REQUEST"
     else
         route "$first"
     fi
@@ -377,15 +377,15 @@ under_l_story() {
     [ "$(get "$parent_item" size)" = L ]
 }
 
-# setup: frame the first request.
+# setup: run to-ticket on the first request.
 after_setup() {
-    skill frame "$FIRST_REQUEST"
+    skill to-ticket "$FIRST_REQUEST"
 }
 
-# frame: XS goes to build; a stop needs criteria; an issue is routed by its size and stage.
-after_frame() {
+# to-ticket: XS goes to build; a stop needs criteria; an issue is routed by its size and stage.
+after_to_ticket() {
     if [ -n "$FAILED" ]; then
-        wait_then "add the facts that the acceptance criteria need to the request" "frame ${REF:-\"<the request>\"}"
+        wait_then "add the facts that the acceptance criteria need to the request" "to-ticket ${REF:-\"<the request>\"}"
     elif [ -z "$REF" ]; then
         skill build "$EDIT"
     else
@@ -393,27 +393,27 @@ after_frame() {
     fi
 }
 
-# slice: route the task or the re-sized story; a stop names the missing design or approval.
-after_slice() {
+# to-tasks: route the task or the re-sized story; a stop names the missing design or approval.
+after_to_tasks() {
     if [ -z "$FAILED" ]; then
         route "$REF"
         return
     fi
     story=$(item "$REF") || exit 1
     if [ "$(get "$story" size)" = L ] && [ "$(get "$story" stage)" = ready ]; then
-        skill shape "$REF"
+        skill to-spec "$REF"
     else
-        wait_then "get story #$REF approved and labelled ready" "slice $REF"
+        wait_then "get story #$REF approved and labelled ready" "to-tasks $REF"
     fi
 }
 
-# design: a shaped L story or downgraded M story goes to slice; a ready L story waits on its Design PR.
+# design: a shaped L story or downgraded M story goes to to-tasks; a ready L story waits on its Design PR.
 after_design() {
     issue=$(item "$REF") || exit 1
     if [ -z "$FAILED" ] && [ "$(get "$issue" stage)" = shaped ]; then
-        skill slice "$REF"
+        skill to-tasks "$REF"
     elif [ -z "$FAILED" ] && [ "$(get "$issue" size)" = M ]; then
-        skill slice "$REF"
+        skill to-tasks "$REF"
     elif [ -z "$FAILED" ]; then
         wait_then "verify and merge the open Design PR for #$REF" "next $REF"
     else
@@ -421,35 +421,35 @@ after_design() {
     fi
 }
 
-# shape: a shaped spec goes to build and a shaped design to slice; a ready task waits on its Spec PR; a stop re-frames the L story or routes the issue.
-after_shape() {
+# to-spec: a shaped spec goes to build and a shaped design to to-tasks; a ready task waits on its Spec PR; a stop sends the L story back to to-ticket or routes the issue.
+after_to_spec() {
     issue=$(item "$REF") || exit 1
     if [ -z "$FAILED" ] && [ "$(get "$issue" stage)" = shaped ] && [ "$(get "$issue" size)" = L ]; then
-        skill slice "$REF"
+        skill to-tasks "$REF"
     elif [ -z "$FAILED" ] && [ "$(get "$issue" stage)" = shaped ]; then
         skill build "$REF"
     elif [ -z "$FAILED" ]; then
         wait_then "verify and merge the open Spec PR for #$REF" "next $REF"
     elif under_l_story "$issue"; then
-        skill frame "$(get "$issue" .parent.number)"
+        skill to-ticket "$(get "$issue" .parent.number)"
     else
         route_issue "$issue"
     fi
 }
 
-# build: prove the change; a stop re-sizes through frame or names what blocks the build.
+# build: prove the change; a stop re-sizes through to-ticket or names what blocks the build.
 after_build() {
     if [ -z "$FAILED" ]; then
         skill prove ${REF:+"$REF"}
         return
     fi
     if [ -z "$REF" ]; then
-        skill frame "$EDIT"
+        skill to-ticket "$EDIT"
         return
     fi
     issue=$(item "$REF") || exit 1
     case "$(get "$issue" stage)" in
-        in-progress) skill frame "$(get "$issue" ".parent.number // $REF")" ;;
+        in-progress) skill to-ticket "$(get "$issue" ".parent.number // $REF")" ;;
         shaped) wait_then "check out the branch of #$REF with its spec" "build $REF" ;;
         *) route_issue "$issue" ;;
     esac

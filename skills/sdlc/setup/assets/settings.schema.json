@@ -100,7 +100,7 @@
           "type": "string",
           "minLength": 1,
           "default": ".sdlc/templates/task.md",
-          "description": "The template of the issue body of a task that slice creates. A skill uses its own copy when the file does not exist."
+          "description": "The template of the issue body of a task that to-tasks creates. A skill uses its own copy when the file does not exist."
         },
         "spec": {
           "type": "string",

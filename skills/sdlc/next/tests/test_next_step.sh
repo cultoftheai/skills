@@ -93,50 +93,50 @@ test_gh_failure_names_its_error() {
 }
 
 test_after_setup() {
-    assert_eq "$(next_line - --after setup)" 'Next: /sdlc:frame "<your first request>"'
+    assert_eq "$(next_line - --after setup)" 'Next: /sdlc:to-ticket "<your first request>"'
 }
 
-test_after_frame_xs_goes_to_build() {
-    assert_eq "$(next_line - --after frame)" 'Next: /sdlc:build "<the edit in words>"'
+test_after_to_ticket_xs_goes_to_build() {
+    assert_eq "$(next_line - --after to-ticket)" 'Next: /sdlc:build "<the edit in words>"'
 }
 
-test_after_frame_without_criteria_is_a_stop() {
-    assert_eq "$(next_line - --after frame --result fail)" \
-        'Next: add the facts that the acceptance criteria need to the request, then run /sdlc:frame "<the request>"'
+test_after_to_ticket_without_criteria_is_a_stop() {
+    assert_eq "$(next_line - --after to-ticket --result fail)" \
+        'Next: add the facts that the acceptance criteria need to the request, then run /sdlc:to-ticket "<the request>"'
 }
 
-test_after_frame_routes_by_size() {
+test_after_to_ticket_routes_by_size() {
     issue 1 ready,size:S
     issue 2 ready,size:M
     issue 3 ready,size:L
-    assert_eq "$(next_line 1 --after frame)" "Next: /sdlc:shape 1"
-    assert_eq "$(next_line 2 --after frame)" "Next: /sdlc:slice 2"
-    assert_eq "$(next_line 3 --after frame)" "Next: /sdlc:shape 3"
+    assert_eq "$(next_line 1 --after to-ticket)" "Next: /sdlc:to-spec 1"
+    assert_eq "$(next_line 2 --after to-ticket)" "Next: /sdlc:to-tasks 2"
+    assert_eq "$(next_line 3 --after to-ticket)" "Next: /sdlc:to-spec 3"
 }
 
-test_after_frame_xl_epic_frames_each_story() {
+test_after_to_ticket_xl_epic_tickets_each_story() {
     issue 10 size:XL '{subs: [sub(11; "OPEN"; "ready,size:S"), sub(12; "OPEN"; "")]}'
-    assert_eq "$(next_line 10 --after frame)" "Next: /sdlc:frame 12"
+    assert_eq "$(next_line 10 --after to-ticket)" "Next: /sdlc:to-ticket 12"
 }
 
-test_after_frame_duplicate_in_review_routes_to_its_pr() {
+test_after_to_ticket_duplicate_in_review_routes_to_its_pr() {
     issue 4 review,size:S '{prs: [pull(8; "OPEN")]}'
     pr 8 4
-    assert_eq "$(next_line 4 --after frame)" "Next: /sdlc:review 8"
+    assert_eq "$(next_line 4 --after to-ticket)" "Next: /sdlc:review 8"
 }
 
-test_after_slice_first_task_and_one_task_story() {
+test_after_to_tasks_first_task_and_one_task_story() {
     issue 21 ready '{parent: 20}'
     issue 30 ready,size:S
-    assert_eq "$(next_line 21 --after slice)" "Next: /sdlc:shape 21"
-    assert_eq "$(next_line 30 --after slice)" "Next: /sdlc:shape 30"
+    assert_eq "$(next_line 21 --after to-tasks)" "Next: /sdlc:to-spec 21"
+    assert_eq "$(next_line 30 --after to-tasks)" "Next: /sdlc:to-spec 30"
 }
 
-test_after_slice_stop() {
+test_after_to_tasks_stop() {
     issue 20 ready,size:L
     issue 22 shaped,size:M
-    assert_eq "$(next_line 20 --after slice --result fail)" "Next: /sdlc:shape 20"
-    assert_eq "$(next_line 22 --after slice --result fail)" "Next: get story #22 approved and labelled ready, then run /sdlc:slice 22"
+    assert_eq "$(next_line 20 --after to-tasks --result fail)" "Next: /sdlc:to-spec 20"
+    assert_eq "$(next_line 22 --after to-tasks --result fail)" "Next: get story #22 approved and labelled ready, then run /sdlc:to-tasks 22"
 }
 
 test_after_design() {
@@ -144,25 +144,25 @@ test_after_design() {
     issue 21 shaped,size:L
     issue 22 ready,size:M
     assert_eq "$(next_line 20 --after design)" "Next: verify and merge the open Design PR for #20, then run /sdlc:next 20"
-    assert_eq "$(next_line 21 --after design)" "Next: /sdlc:slice 21"
-    assert_eq "$(next_line 22 --after design)" "Next: /sdlc:slice 22"
+    assert_eq "$(next_line 21 --after design)" "Next: /sdlc:to-tasks 21"
+    assert_eq "$(next_line 22 --after design)" "Next: /sdlc:to-tasks 22"
 }
 
-test_after_shape_pass() {
+test_after_to_spec_pass() {
     issue 21 shaped '{parent: 20}'
     issue 20 shaped,size:L
     issue 23 ready '{parent: 20}'
-    assert_eq "$(next_line 21 --after shape)" "Next: /sdlc:build 21"
-    assert_eq "$(next_line 20 --after shape)" "Next: /sdlc:slice 20"
-    assert_eq "$(next_line 23 --after shape)" "Next: verify and merge the open Spec PR for #23, then run /sdlc:next 23"
+    assert_eq "$(next_line 21 --after to-spec)" "Next: /sdlc:build 21"
+    assert_eq "$(next_line 20 --after to-spec)" "Next: /sdlc:to-tasks 20"
+    assert_eq "$(next_line 23 --after to-spec)" "Next: verify and merge the open Spec PR for #23, then run /sdlc:next 23"
 }
 
-test_after_shape_resize() {
+test_after_to_spec_resize() {
     issue 21 ready '{parent: 20}'
     issue 20 ready,size:L
     issue 30 ready,size:M
-    assert_eq "$(next_line 21 --after shape --result fail)" "Next: /sdlc:frame 20"
-    assert_eq "$(next_line 30 --after shape --result fail)" "Next: /sdlc:slice 30"
+    assert_eq "$(next_line 21 --after to-spec --result fail)" "Next: /sdlc:to-ticket 20"
+    assert_eq "$(next_line 30 --after to-spec --result fail)" "Next: /sdlc:to-tasks 30"
 }
 
 test_after_build() {
@@ -170,8 +170,8 @@ test_after_build() {
     issue 30 shaped,size:S
     assert_eq "$(next_line 21 --after build)" "Next: /sdlc:prove 21"
     assert_eq "$(next_line - --after build)" "Next: /sdlc:prove"
-    assert_eq "$(next_line 21 --after build --result fail)" "Next: /sdlc:frame 20"
-    assert_eq "$(next_line - --after build --result fail)" 'Next: /sdlc:frame "<the edit in words>"'
+    assert_eq "$(next_line 21 --after build --result fail)" "Next: /sdlc:to-ticket 20"
+    assert_eq "$(next_line - --after build --result fail)" 'Next: /sdlc:to-ticket "<the edit in words>"'
     assert_eq "$(next_line 30 --after build --result fail)" "Next: check out the branch of #30 with its spec, then run /sdlc:build 30"
 }
 
@@ -263,7 +263,7 @@ test_after_ship_pass() {
     issue 30 ready,size:M
     fake_ready 30
     assert_eq "$(next_line 9 --after ship --result pass)" "Next: /sdlc:retro 5"
-    assert_eq "$(next_line 7 --after ship --result pass)" "Next: /sdlc:slice 30"
+    assert_eq "$(next_line 7 --after ship --result pass)" "Next: /sdlc:to-tasks 30"
 }
 
 test_after_ship_fail_names_the_gate() {
@@ -279,10 +279,10 @@ test_after_ship_fail_names_the_gate() {
 }
 
 test_after_retro() {
-    assert_eq "$(next_line - --after retro)" 'Next: /sdlc:frame "<your next request>"'
+    assert_eq "$(next_line - --after retro)" 'Next: /sdlc:to-ticket "<your next request>"'
     issue 30 ready,size:S
     fake_ready 30
-    assert_eq "$(next_line 5 --after retro)" "Next: /sdlc:shape 30"
+    assert_eq "$(next_line 5 --after retro)" "Next: /sdlc:to-spec 30"
 }
 
 test_route_issue_stages() {
@@ -293,20 +293,20 @@ test_route_issue_stages() {
     issue 5 review,size:S
     issue 6 ready,size:M '{subs: [sub(7; "CLOSED"; "done"), sub(8; "OPEN"; "ready")]}'
     issue 8 ready '{parent: 6}'
-    assert_eq "$(next_line 1)" "Next: /sdlc:frame 1"
+    assert_eq "$(next_line 1)" "Next: /sdlc:to-ticket 1"
     assert_eq "$(next_line 2)" "Next: wait until a person unblocks #2, then run /sdlc:next 2"
     assert_eq "$(next_line 3)" "Next: /sdlc:build 3"
     assert_eq "$(next_line 4)" "Next: /sdlc:build 4"
     assert_eq "$(next_line 5)" "Next: /sdlc:submit 5"
-    assert_eq "$(next_line 6)" "Next: /sdlc:shape 8"
+    assert_eq "$(next_line 6)" "Next: /sdlc:to-spec 8"
 }
 
 test_route_done_issue_and_no_ref_go_to_next_ready() {
     issue 1 done '{state: "CLOSED"}'
     issue 3 ready,size:S
     fake_ready 1 3
-    assert_eq "$(next_line 1)" "Next: /sdlc:shape 3"
-    assert_eq "$(next_line -)" "Next: /sdlc:shape 3"
+    assert_eq "$(next_line 1)" "Next: /sdlc:to-spec 3"
+    assert_eq "$(next_line -)" "Next: /sdlc:to-spec 3"
 }
 
 test_route_pull_request_states() {
