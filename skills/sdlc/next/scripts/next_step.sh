@@ -27,7 +27,7 @@ set -u
 
 HERE=$(dirname "$0")
 SETTINGS=.sdlc/settings.json
-SKILLS='setup to-ticket design to-tasks to-spec build prove submit review verify-spec handle-review document ship retro'
+SKILLS='setup to-ticket design to-tasks to-spec implement-spec qa submit review verify-spec handle-review document ship retro'
 DEFAULT_REVIEW_PREFIX=':robot:'
 DEFAULT_SPECS_PATH=.sdlc/specs
 DEFAULT_WORK_PATH=.sdlc/work
@@ -288,11 +288,11 @@ route_stage() {
     elif [ "$2" = shaped ] && [ "$issue_size" = L ]; then
         skill to-tasks "$issue_number"
     elif [ "$2" = shaped ]; then
-        skill build "$issue_number"
+        skill implement-spec "$issue_number"
     elif [ -n "$open_pull" ]; then
         route "$open_pull"
     elif [ "$2" = in-progress ]; then
-        skill build "$issue_number"
+        skill implement-spec "$issue_number"
     else
         skill submit "$issue_number"
     fi
@@ -335,7 +335,7 @@ route_pr() {
     elif holds "$1" is_spec_pr; then
         skill ship "$pr_number"
     elif ! holds "$1" has_official_qa_pass; then
-        skill prove "$pr_number"
+        skill qa "$pr_number"
     else
         document_or_ship "$1"
     fi
@@ -382,12 +382,12 @@ after_setup() {
     skill to-ticket "$FIRST_REQUEST"
 }
 
-# to-ticket: XS goes to build; a stop needs criteria; an issue is routed by its size and stage.
+# to-ticket: XS goes to implement-spec; a stop needs criteria; an issue is routed by its size and stage.
 after_to_ticket() {
     if [ -n "$FAILED" ]; then
         wait_then "add the facts that the acceptance criteria need to the request" "to-ticket ${REF:-\"<the request>\"}"
     elif [ -z "$REF" ]; then
-        skill build "$EDIT"
+        skill implement-spec "$EDIT"
     else
         route "$REF"
     fi
@@ -421,13 +421,13 @@ after_design() {
     fi
 }
 
-# to-spec: a shaped spec goes to build and a shaped design to to-tasks; a ready task waits on its Spec PR; a stop sends the L story back to to-ticket or routes the issue.
+# to-spec: a shaped spec goes to implement-spec and a shaped design to to-tasks; a ready task waits on its Spec PR; a stop sends the L story back to to-ticket or routes the issue.
 after_to_spec() {
     issue=$(item "$REF") || exit 1
     if [ -z "$FAILED" ] && [ "$(get "$issue" stage)" = shaped ] && [ "$(get "$issue" size)" = L ]; then
         skill to-tasks "$REF"
     elif [ -z "$FAILED" ] && [ "$(get "$issue" stage)" = shaped ]; then
-        skill build "$REF"
+        skill implement-spec "$REF"
     elif [ -z "$FAILED" ]; then
         wait_then "verify and merge the open Spec PR for #$REF" "next $REF"
     elif under_l_story "$issue"; then
@@ -437,10 +437,10 @@ after_to_spec() {
     fi
 }
 
-# build: prove the change; a stop re-sizes through to-ticket or names what blocks the build.
-after_build() {
+# implement-spec: QA the change; a stop re-sizes through to-ticket or names what blocks the build.
+after_implement_spec() {
     if [ -z "$FAILED" ]; then
-        skill prove ${REF:+"$REF"}
+        skill qa ${REF:+"$REF"}
         return
     fi
     if [ -z "$REF" ]; then
@@ -450,19 +450,19 @@ after_build() {
     issue=$(item "$REF") || exit 1
     case "$(get "$issue" stage)" in
         in-progress) skill to-ticket "$(get "$issue" ".parent.number // $REF")" ;;
-        shaped) wait_then "check out the branch of #$REF with its spec" "build $REF" ;;
+        shaped) wait_then "check out the branch of #$REF with its spec" "implement-spec $REF" ;;
         *) route_issue "$issue" ;;
     esac
 }
 
-# prove: local goes to submit or back to build; Official PR QA goes to document/ship or back to build.
-after_prove() {
+# qa: local goes to submit or back to implement-spec; Official PR QA goes to document/ship or back to implement-spec.
+after_qa() {
     if [ -n "$REF" ]; then
         proved=$(item "$REF") || exit 1
         if [ "$(get "$proved" .__typename)" = PullRequest ]; then
             if [ -n "$FAILED" ]; then
                 task=$(get "$proved" closing_issue)
-                skill build "${task:-$EDIT}"
+                skill implement-spec "${task:-$EDIT}"
             else
                 document_or_ship "$proved"
             fi
@@ -470,22 +470,22 @@ after_prove() {
         fi
     fi
     if [ -n "$FAILED" ]; then
-        skill build "${REF:-$EDIT}"
+        skill implement-spec "${REF:-$EDIT}"
     else
         skill submit ${REF:+"$REF"}
     fi
 }
 
-# submit: review the new PR; a stop means no QA evidence for the head, so prove again.
+# submit: review the new PR; a stop means no QA evidence for the head, so run qa again.
 after_submit() {
     if [ -n "$FAILED" ]; then
-        skill prove ${REF:+"$REF"}
+        skill qa ${REF:+"$REF"}
     else
         skill review ${REF:+"$REF"}
     fi
 }
 
-# review: findings go to handle-review, a clean Code PR to Official prove (or document/ship if QA passed); a spec with findings goes back to its author; a local review goes to prove or back to build.
+# review: findings go to handle-review, a clean Code PR to Official qa (or document/ship if QA passed); a spec with findings goes back to its author; a local review goes to qa or back to implement-spec.
 after_review() {
     if [ -z "$REF" ]; then
         after_local_review "$EDIT" "${WORK_PREFIX}xs/self-review.md"
@@ -504,18 +504,18 @@ after_review() {
     elif [ -n "$FAILED" ]; then
         skill handle-review "$REF"
     elif ! holds "$reviewed" has_official_qa_pass; then
-        skill prove "$REF"
+        skill qa "$REF"
     else
         document_or_ship "$reviewed"
     fi
 }
 
-# Print the step after a local review that build stopped on or passed: prove, or build again once the findings in self-review.md are settled.
+# Print the step after a local review that implement-spec stopped on or passed: qa, or implement-spec again once the findings in self-review.md are settled.
 after_local_review() {
     if [ -n "$FAILED" ]; then
-        wait_then "settle the findings left in $2" "build $1"
+        wait_then "settle the findings left in $2" "implement-spec $1"
     else
-        skill prove ${REF:+"$REF"}
+        skill qa ${REF:+"$REF"}
     fi
 }
 
@@ -576,7 +576,7 @@ gate_step() {
     elif gate_failed "$2" qa && starts_with "$qa" "local HEAD"; then
         wait_then "check out the head of PR #$pr_number" "ship $pr_number"
     elif gate_failed "$2" qa; then
-        skill prove "$pr_number"
+        skill qa "$pr_number"
     elif gate_failed "$2" checks && starts_with "$checks" failed; then
         wait_then "fix the failed checks on PR #$pr_number ($checks)" "ship $pr_number"
     elif gate_failed "$2" approval && ! starts_with "$approval" "no solo approval from "; then

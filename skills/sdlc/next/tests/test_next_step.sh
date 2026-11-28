@@ -46,13 +46,13 @@ assert_gate() {
 
 test_missing_settings_points_to_setup() {
     rm .sdlc/settings.json
-    assert_eq "$(next_line 5 --after prove)" "Next: /sdlc:setup"
-    assert_eq "$(next_line 5 --after prove --auto)" "Next: /sdlc:setup --auto"
+    assert_eq "$(next_line 5 --after qa)" "Next: /sdlc:setup"
+    assert_eq "$(next_line 5 --after qa --auto)" "Next: /sdlc:setup --auto"
 }
 
 test_auto_is_added_to_commands_and_waits() {
     issue 5 in-progress
-    assert_eq "$(next_line 5 --after prove --auto)" "Next: /sdlc:submit 5 --auto"
+    assert_eq "$(next_line 5 --after qa --auto)" "Next: /sdlc:submit 5 --auto"
     pr 9 5
     fake_gates "approval: fail - no approval from a person"
     assert_eq "$(next_line 9 --after ship --result fail --auto)" \
@@ -61,22 +61,22 @@ test_auto_is_added_to_commands_and_waits() {
 
 test_codex_form_from_flag_and_environment() {
     issue 5 in-progress
-    assert_eq "$(next_line 5 --after prove --harness codex)" 'Next: $submit 5'
-    assert_eq "$(CODEX_SANDBOX=seatbelt "$SH" "$NEXT_STEP" 5 --after prove)" 'Next: $submit 5'
-    assert_eq "$(CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after prove)" "Next: /sdlc:submit 5"
-    assert_eq "$(SDLC_HARNESS=codex CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after prove)" 'Next: $submit 5'
+    assert_eq "$(next_line 5 --after qa --harness codex)" 'Next: $submit 5'
+    assert_eq "$(CODEX_SANDBOX=seatbelt "$SH" "$NEXT_STEP" 5 --after qa)" 'Next: $submit 5'
+    assert_eq "$(CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after qa)" "Next: /sdlc:submit 5"
+    assert_eq "$(SDLC_HARNESS=codex CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after qa)" 'Next: $submit 5'
 }
 
 test_bad_arguments_exit_2() {
     "$SH" "$NEXT_STEP" abc 2> /dev/null
     assert_eq $? 2
-    "$SH" "$NEXT_STEP" 5 --after prove --result maybe 2> /dev/null
+    "$SH" "$NEXT_STEP" 5 --after qa --result maybe 2> /dev/null
     assert_eq $? 2
 }
 
 test_hash_ref_is_a_number() {
     issue 5 in-progress
-    assert_eq "$(next_line '#5' --after prove)" "Next: /sdlc:submit 5"
+    assert_eq "$(next_line '#5' --after qa)" "Next: /sdlc:submit 5"
 }
 
 test_unknown_number_prints_a_next_line_and_exits_1() {
@@ -97,7 +97,7 @@ test_after_setup() {
 }
 
 test_after_to_ticket_xs_goes_to_build() {
-    assert_eq "$(next_line - --after to-ticket)" 'Next: /sdlc:build "<the edit in words>"'
+    assert_eq "$(next_line - --after to-ticket)" 'Next: /sdlc:implement-spec "<the edit in words>"'
 }
 
 test_after_to_ticket_without_criteria_is_a_stop() {
@@ -152,7 +152,7 @@ test_after_to_spec_pass() {
     issue 21 shaped '{parent: 20}'
     issue 20 shaped,size:L
     issue 23 ready '{parent: 20}'
-    assert_eq "$(next_line 21 --after to-spec)" "Next: /sdlc:build 21"
+    assert_eq "$(next_line 21 --after to-spec)" "Next: /sdlc:implement-spec 21"
     assert_eq "$(next_line 20 --after to-spec)" "Next: /sdlc:to-tasks 20"
     assert_eq "$(next_line 23 --after to-spec)" "Next: verify and merge the open Spec PR for #23, then run /sdlc:next 23"
 }
@@ -168,31 +168,31 @@ test_after_to_spec_resize() {
 test_after_build() {
     issue 21 in-progress '{parent: 20}'
     issue 30 shaped,size:S
-    assert_eq "$(next_line 21 --after build)" "Next: /sdlc:prove 21"
-    assert_eq "$(next_line - --after build)" "Next: /sdlc:prove"
-    assert_eq "$(next_line 21 --after build --result fail)" "Next: /sdlc:to-ticket 20"
-    assert_eq "$(next_line - --after build --result fail)" 'Next: /sdlc:to-ticket "<the edit in words>"'
-    assert_eq "$(next_line 30 --after build --result fail)" "Next: check out the branch of #30 with its spec, then run /sdlc:build 30"
+    assert_eq "$(next_line 21 --after implement-spec)" "Next: /sdlc:qa 21"
+    assert_eq "$(next_line - --after implement-spec)" "Next: /sdlc:qa"
+    assert_eq "$(next_line 21 --after implement-spec --result fail)" "Next: /sdlc:to-ticket 20"
+    assert_eq "$(next_line - --after implement-spec --result fail)" 'Next: /sdlc:to-ticket "<the edit in words>"'
+    assert_eq "$(next_line 30 --after implement-spec --result fail)" "Next: check out the branch of #30 with its spec, then run /sdlc:implement-spec 30"
 }
 
 test_after_prove() {
     issue 5 in-progress
     pr 9 5
     pr 10 - '{body: "small fix"}'
-    assert_eq "$(next_line 5 --after prove --result pass)" "Next: /sdlc:submit 5"
-    assert_eq "$(next_line - --after prove --result pass)" "Next: /sdlc:submit"
-    assert_eq "$(next_line 5 --after prove --result fail)" "Next: /sdlc:build 5"
-    assert_eq "$(next_line - --after prove --result fail)" 'Next: /sdlc:build "<the edit in words>"'
-    assert_eq "$(next_line 9 --after prove --result pass)" "Next: /sdlc:document 5"
-    assert_eq "$(next_line 10 --after prove --result pass)" "Next: /sdlc:ship 10"
-    assert_eq "$(next_line 9 --after prove --result fail)" "Next: /sdlc:build 5"
-    assert_eq "$(next_line 10 --after prove --result fail)" 'Next: /sdlc:build "<the edit in words>"'
+    assert_eq "$(next_line 5 --after qa --result pass)" "Next: /sdlc:submit 5"
+    assert_eq "$(next_line - --after qa --result pass)" "Next: /sdlc:submit"
+    assert_eq "$(next_line 5 --after qa --result fail)" "Next: /sdlc:implement-spec 5"
+    assert_eq "$(next_line - --after qa --result fail)" 'Next: /sdlc:implement-spec "<the edit in words>"'
+    assert_eq "$(next_line 9 --after qa --result pass)" "Next: /sdlc:document 5"
+    assert_eq "$(next_line 10 --after qa --result pass)" "Next: /sdlc:ship 10"
+    assert_eq "$(next_line 9 --after qa --result fail)" "Next: /sdlc:implement-spec 5"
+    assert_eq "$(next_line 10 --after qa --result fail)" 'Next: /sdlc:implement-spec "<the edit in words>"'
 }
 
 test_after_submit() {
     assert_eq "$(next_line 9 --after submit)" "Next: /sdlc:review 9"
-    assert_eq "$(next_line 5 --after submit --result fail)" "Next: /sdlc:prove 5"
-    assert_eq "$(next_line - --after submit --result fail)" "Next: /sdlc:prove"
+    assert_eq "$(next_line 5 --after submit --result fail)" "Next: /sdlc:qa 5"
+    assert_eq "$(next_line - --after submit --result fail)" "Next: /sdlc:qa"
 }
 
 test_after_review_of_a_pr() {
@@ -200,37 +200,37 @@ test_after_review_of_a_pr() {
     pr 8 5 '{comments: [qa("pass")]}'
     pr 7 - '{body: "small fix"}'
     pr 6 - '{body: "Fixes #3", comments: [qa("pass")]}'
-    assert_eq "$(next_line 9 --after review --result pass)" "Next: /sdlc:prove 9"
+    assert_eq "$(next_line 9 --after review --result pass)" "Next: /sdlc:qa 9"
     assert_eq "$(next_line 8 --after review --result pass)" "Next: /sdlc:document 5"
     assert_eq "$(next_line 9 --after review --result fail)" "Next: /sdlc:handle-review 9"
-    assert_eq "$(next_line 7 --after review --result pass)" "Next: /sdlc:prove 7"
+    assert_eq "$(next_line 7 --after review --result pass)" "Next: /sdlc:qa 7"
     assert_eq "$(next_line 6 --after review --result pass)" "Next: /sdlc:document 3"
 }
 
 test_after_review_of_a_spec() {
     issue 5 shaped,size:S
-    assert_eq "$(next_line 5 --after review --result pass)" "Next: /sdlc:build 5"
+    assert_eq "$(next_line 5 --after review --result pass)" "Next: /sdlc:implement-spec 5"
     assert_eq "$(next_line 5 --after review --result fail)" \
-        "Next: apply the review findings to the spec or design of #5, then run /sdlc:build 5"
+        "Next: apply the review findings to the spec or design of #5, then run /sdlc:implement-spec 5"
 }
 
 test_after_review_of_a_local_review() {
     issue 21 in-progress '{parent: 20}'
-    assert_eq "$(next_line 21 --after review --result pass)" "Next: /sdlc:prove 21"
+    assert_eq "$(next_line 21 --after review --result pass)" "Next: /sdlc:qa 21"
     assert_eq "$(next_line 21 --after review --result fail)" \
-        "Next: settle the findings left in .sdlc/work/21/self-review.md, then run /sdlc:build 21"
+        "Next: settle the findings left in .sdlc/work/21/self-review.md, then run /sdlc:implement-spec 21"
     assert_eq "$(next_line 21 --after review --result fail --auto)" \
-        "Next: settle the findings left in .sdlc/work/21/self-review.md, then run /sdlc:build 21 --auto"
-    assert_eq "$(next_line - --after review --result pass)" "Next: /sdlc:prove"
+        "Next: settle the findings left in .sdlc/work/21/self-review.md, then run /sdlc:implement-spec 21 --auto"
+    assert_eq "$(next_line - --after review --result pass)" "Next: /sdlc:qa"
     assert_eq "$(next_line - --after review --result fail)" \
-        'Next: settle the findings left in .sdlc/work/xs/self-review.md, then run /sdlc:build "<the edit in words>"'
+        'Next: settle the findings left in .sdlc/work/xs/self-review.md, then run /sdlc:implement-spec "<the edit in words>"'
     assert_eq "$(next_line - --after review --result fail --harness codex)" \
-        'Next: settle the findings left in .sdlc/work/xs/self-review.md, then run $build "<the edit in words>"'
+        'Next: settle the findings left in .sdlc/work/xs/self-review.md, then run $implement-spec "<the edit in words>"'
     printf '{"work":{"path":"./tmp/work/"}}\n' > .sdlc/settings.json
     assert_eq "$(next_line 21 --after review --result fail)" \
-        "Next: settle the findings left in tmp/work/21/self-review.md, then run /sdlc:build 21"
+        "Next: settle the findings left in tmp/work/21/self-review.md, then run /sdlc:implement-spec 21"
     assert_eq "$(next_line - --after review --result fail)" \
-        'Next: settle the findings left in tmp/work/xs/self-review.md, then run /sdlc:build "<the edit in words>"'
+        'Next: settle the findings left in tmp/work/xs/self-review.md, then run /sdlc:implement-spec "<the edit in words>"'
 }
 
 test_after_verify_spec() {
@@ -269,7 +269,7 @@ test_after_ship_pass() {
 test_after_ship_fail_names_the_gate() {
     pr 9 5
     assert_gate "threads: fail - 1 unanswered: url" "Next: /sdlc:handle-review 9"
-    assert_gate "qa: fail - no Official QA comment found; run prove 9 first" "Next: /sdlc:prove 9"
+    assert_gate "qa: fail - no Official QA comment found; run qa 9 first" "Next: /sdlc:qa 9"
     assert_gate "qa: fail - local HEAD a is not the PR head b" "Next: check out the head of PR #9, then run /sdlc:ship 9"
     assert_gate "checks: fail - failed: lint" "Next: fix the failed checks on PR #9 (failed: lint), then run /sdlc:ship 9"
     assert_gate "approval: fail - no approval from a person" \
@@ -295,8 +295,8 @@ test_route_issue_stages() {
     issue 8 ready '{parent: 6}'
     assert_eq "$(next_line 1)" "Next: /sdlc:to-ticket 1"
     assert_eq "$(next_line 2)" "Next: wait until a person unblocks #2, then run /sdlc:next 2"
-    assert_eq "$(next_line 3)" "Next: /sdlc:build 3"
-    assert_eq "$(next_line 4)" "Next: /sdlc:build 4"
+    assert_eq "$(next_line 3)" "Next: /sdlc:implement-spec 3"
+    assert_eq "$(next_line 4)" "Next: /sdlc:implement-spec 4"
     assert_eq "$(next_line 5)" "Next: /sdlc:submit 5"
     assert_eq "$(next_line 6)" "Next: /sdlc:to-spec 8"
 }
@@ -325,7 +325,7 @@ test_route_pull_request_states() {
     assert_eq "$(next_line 10)" "Next: /sdlc:handle-review 10"
     assert_eq "$(next_line 11)" "Next: /sdlc:ship 11"
     assert_eq "$(next_line 12)" "Next: wait for review from @alice on PR #12, then run /sdlc:next 12"
-    assert_eq "$(next_line 13)" "Next: /sdlc:prove 13"
+    assert_eq "$(next_line 13)" "Next: /sdlc:qa 13"
     assert_eq "$(next_line 16)" "Next: /sdlc:document 4"
     assert_eq "$(next_line 17)" "Next: /sdlc:verify-spec 17"
     assert_eq "$(next_line 18)" "Next: /sdlc:ship 18"
@@ -361,7 +361,7 @@ test_solo_approval_uses_the_review_prefix() {
     pr 20 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment(":bot: [approval] approved in chat by @dev")]}'
     pr 21 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment(":robot: [approval] approved in chat by @dev")]}'
     assert_eq "$(next_line 20)" "Next: /sdlc:ship 20"
-    assert_eq "$(next_line 21)" "Next: /sdlc:prove 21"
+    assert_eq "$(next_line 21)" "Next: /sdlc:qa 21"
 }
 
 test_solo_prs_without_approval_keep_their_route() {
@@ -370,7 +370,7 @@ test_solo_prs_without_approval_keep_their_route() {
     pr 21 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [qa("pass")]}'
     pr 22 - '{body: "Spec for #4", reviews: [review("COMMENTED"; "dev"; "User")]}'
     pr 23 - '{body: "Design for #87", reviews: [review("COMMENTED"; "dev"; "User")]}'
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
     assert_eq "$(next_line 21)" "Next: /sdlc:document 4"
     assert_eq "$(next_line 4 --after document)" "Next: /sdlc:ship 4"
     assert_eq "$(next_line 22)" "Next: /sdlc:ship 22"
@@ -382,33 +382,33 @@ test_blocking_reviews_stop_solo_approval() {
     pr 20 4 '{reviews: [review("CHANGES_REQUESTED"; "lead"; "User")], opinionated: [review("CHANGES_REQUESTED"; "lead"; "User")], comments: [comment("LGTM")]}'
     pr 21 4 '{reviews: [review("COMMENTED"; "dev"; "User")], decision: "REVIEW_REQUIRED", comments: [comment("LGTM")]}'
     pr 22 4 '{reviews: [review("COMMENTED"; "dev"; "User")], decision: "CHANGES_REQUESTED", comments: [comment("LGTM")]}'
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
-    assert_eq "$(next_line 21)" "Next: /sdlc:prove 21"
-    assert_eq "$(next_line 22)" "Next: /sdlc:prove 22"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
+    assert_eq "$(next_line 21)" "Next: /sdlc:qa 21"
+    assert_eq "$(next_line 22)" "Next: /sdlc:qa 22"
 }
 
 test_solo_detection_fails_closed() {
     pr 20 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment("LGTM")]}'
     fake_collaborators 1 "HTTP 403"
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
     fake_collaborators '{"message":"forbidden"}'
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
     fake_collaborators "$(jq -cn '[{login:"dev",type:"User",permissions:{push:true}}] + [range(99) | {login:"b\(.)",type:"Bot",permissions:{push:true}}]')"
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
     fake_collaborators '[{"login":"lead","type":"User","permissions":{"push":true}}]'
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
 }
 
 test_two_writers_keep_the_current_routes() {
     pr 20 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment("LGTM")]}'
     pr 21 - '{body: "Spec for #4", reviews: [review("COMMENTED"; "dev"; "User")], requests: ["alice"], comments: [comment("/approve")]}'
     pr 22 4 '{reviews: [review("COMMENTED"; "dev"; "User")]}'
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
     assert_eq "$(next_line 21)" "Next: wait for review from @alice on PR #21, then run /sdlc:next 21"
     assert_eq "$(next_line 21 --after verify-spec --result pass)" \
         "Next: wait for review from @alice on PR #21, then run /sdlc:next 21"
     : > gh.log
-    assert_eq "$(next_line 22)" "Next: /sdlc:prove 22"
+    assert_eq "$(next_line 22)" "Next: /sdlc:qa 22"
     assert_eq "$(gh_calls 'api repos')" ""
 }
 
@@ -431,8 +431,8 @@ test_person_approval_uses_latest_reviews_and_blocking_reviews() {
     pr 21 4 '{reviews: [review("APPROVED"; "alice"; "User"), review("CHANGES_REQUESTED"; "lead"; "User")], opinionated: [review("APPROVED"; "alice"; "User"), review("CHANGES_REQUESTED"; "lead"; "User")]}'
     pr 22 4 '{reviews: [review("APPROVED"; "alice"; "User")], opinionated: [review("APPROVED"; "alice"; "User")], decision: "REVIEW_REQUIRED"}'
     pr 23 - '{body: "Spec for #4", reviews: [review("APPROVED"; "alice"; "User"), review("CHANGES_REQUESTED"; "lead"; "User")], opinionated: [review("APPROVED"; "alice"; "User"), review("CHANGES_REQUESTED"; "lead"; "User")], requests: ["bob"]}'
-    assert_eq "$(next_line 20)" "Next: /sdlc:prove 20"
-    assert_eq "$(next_line 21)" "Next: /sdlc:prove 21"
-    assert_eq "$(next_line 22)" "Next: /sdlc:prove 22"
+    assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
+    assert_eq "$(next_line 21)" "Next: /sdlc:qa 21"
+    assert_eq "$(next_line 22)" "Next: /sdlc:qa 22"
     assert_eq "$(next_line 23 --after verify-spec --result pass)" "Next: wait for review from @bob on PR #23, then run /sdlc:next 23"
 }
