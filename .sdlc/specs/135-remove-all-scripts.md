@@ -24,12 +24,12 @@ Size: M, kept by the owner. Re-size signals are over (15 skill folders, about 50
 - `handle-review/SKILL.md` and new `references/threads.md` - the `gh api graphql` queries to list, reply to and resolve threads. `needs_reply` and `rounds` are worked out as today. Delete `references/standalone.md`'s script and hand-off bullets.
 - `retro/SKILL.md`, `references/harness.md` - transcript paths per harness, plus a `jq` filter for user messages after an agent action. Drop `zstd`.
 - `create-skill/SKILL.md`, `references/guidelines.md` - step 9 checks each **(lint)** rule by reading. Remove the `scripts/` rule and the `python3` dependency.
-- Every SDLC `SKILL.md` and `build/references/local_review.md` - remove the hand-off step, `next_step.sh` and the `Next:` line. Keep `Next: /setup` stops as plain text without the script.
+- Every SDLC `SKILL.md` and `build/references/local_review.md` - remove the hand-off step, `next_step.sh` and the `Next:` line. Stops for missing settings say `Run /setup first.`, with no `Next:` prefix.
 - `README.md` - remove `next` (plugin row, step 3, mermaid node, table row) and the scripts mention in step 1. Replace the `next_step.sh` migration note with: rerun `/sdlc:setup`, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`.
 
 ## Test plan
 - `find skills -path '*/scripts/*' -o -path '*/tests/*'` prints nothing (AC1).
-- `grep -rnE '\.sh\b|\.py\b|scripts/|next_step|sdlc:next|Next:' skills README.md` lists only the `Next: /setup` stops (AC1-3, AC9).
+- `grep -rnE '\.sh\b|\.py\b|scripts/|next_step|sdlc:next|Next:' skills README.md` prints nothing (AC1-3, AC9).
 - `/sdlc:setup` in a scratch GitHub repo with no `.sdlc/`: it writes settings with every key, creates the labels and templates (AC4, AC5).
 - `/to-ticket` on a scratch issue sets one size and one stage label, and removes the old ones (AC5).
 - `/handle-review` on a PR with one bot thread: lists, replies, resolves when `review.resolve` is `author` (AC7).
