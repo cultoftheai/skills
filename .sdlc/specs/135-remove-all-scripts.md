@@ -38,6 +38,8 @@ Size: M, kept by the owner. Re-size signals are over (15 skill folders, about 50
 - `/to-ticket` on a scratch issue sets one size and one stage label, and removes the old ones (AC5).
 - `/handle-review` on a PR with one bot thread: lists, replies, resolves when `review.resolve` is `author` (AC7).
 - `/ship` on an approved scratch PR: gate lines, merge, stage `done`, cleanup PR (AC6).
+- `/prove --local` on a branch where a docs-only commit (`SDLC-Docs-Only: true`) follows a passing QA run: the run still counts for HEAD, and `/submit` accepts it (AC7, QA-for-head rule).
+- `/retro` on a shipped task: it reads the Claude Code transcripts of the worktree and lists repeated corrections (AC7).
 - `/create-skill` lint step flags a missing `references/` path (AC8).
 
 ## Assumptions
