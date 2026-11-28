@@ -3,7 +3,7 @@
 ## Claude Code
 
 - A skill runs as `/<name>`.
-- Fallback hand-off after a normal run: `Next: /frame "<your first request>"`. After a run with `--auto`: `Next: /frame "<your first request>" --auto`.
+- Fallback hand-off after a normal run: `Next: /to-ticket "<your first request>"`. After a run with `--auto`: `Next: /to-ticket "<your first request>" --auto`.
 - Fallback hand-off after a hard stop: say what to fix, then `Next: /setup`.
 - Connected search tools are the MCP tools in the session, named `mcp__<server>__<tool>`. The built-in `WebSearch` tool is the fallback, so it maps to `null`.
 

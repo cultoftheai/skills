@@ -13,4 +13,4 @@ At most about 30 lines. Use the project's own terms from the request and the cod
 
 Fill in the template at `templates.epic`. If that file does not exist, use `assets/templates/epic.md` and say so in the report.
 
-An epic has no acceptance criteria of its own. Each story under it gets only a title, its problem and its outcome. Its own `frame` run adds the rest.
+An epic has no acceptance criteria of its own. Each story under it gets only a title, its problem and its outcome. Its own `to-ticket` run adds the rest.
