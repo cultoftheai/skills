@@ -27,9 +27,11 @@ Size: M, kept by the owner. Re-size signals are over (15 skill folders, about 50
 - `retro/SKILL.md`, `references/harness.md` - transcript paths per harness, plus a `jq` filter for user messages after an agent action. Drop `zstd`.
 - `create-skill/SKILL.md`, `references/guidelines.md` - step 9 checks each **(lint)** rule by reading. Remove the `scripts/` rule and the `python3` dependency.
 - Every SDLC `SKILL.md` and `build/references/local_review.md` - remove the hand-off step, `next_step.sh` and the `Next:` line. Stops for missing settings say `Run /setup first.`, with no `Next:` prefix.
-- `README.md` - remove `next` (plugin row, step 3, mermaid node, table row) and the scripts mention in step 1. Replace the `next_step.sh` migration note with: rerun `/sdlc:setup`, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`.
+- `orchestrator/SKILL.md` - description: drop "which is what next does".
+- `README.md` - remove `next` (plugin row, step 3, mermaid node, table row), the scripts mention in step 1, and the "Every skill ends with a `Next:` line" sentence at `:37`. Replace the `next_step.sh` migration note with: rerun `/sdlc:setup`, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`.
 
 ## Test plan
+- `grep -rnwE 'next|sdlc:next|/next' skills README.md` shows no mention of `next` as a skill (AC2, AC9).
 - `find skills -path '*/scripts/*' -o -path '*/tests/*'` prints nothing (AC1).
 - `grep -rnE '\.sh\b|\.py\b|scripts/|next_step|sdlc:next|Next:' skills README.md` prints nothing (AC1-3, AC9).
 - `/sdlc:setup` in a scratch GitHub repo with no `.sdlc/`: it writes settings with every key, creates the labels and templates (AC4, AC5).
