@@ -9,7 +9,7 @@ Size: M, kept by the owner. Re-size signals are over (15 skill folders, about 50
 - Labels keep today's names, colors and descriptions. They move from `label_lib.sh` into a table in `setup/references/trackers.md`.
 
 ## Seam
-- Each script is replaced by one short Markdown instruction in the skill that called it. No shared helper file.
+- Each script is replaced by one short Markdown instruction in the skill that called it. The one exception is the review thread queries: `review` and `handle-review` both read `handle-review/references/threads.md`.
 - Load settings in every skill checks only `.sdlc/settings.json`, no longer `.sdlc/scripts/`.
 - Size and stage (`tracker_github.md` in to-ticket, to-tasks, to-spec, design, build): `gh issue edit <n> --add-label <label> --remove-label <other labels of the same family on the issue>`.
 
@@ -18,6 +18,8 @@ Size: M, kept by the owner. Re-size signals are over (15 skill folders, about 50
 - `setup/SKILL.md` - steps 3 and 6: no validation. Copy `references/settings.json` to `.sdlc/settings.json` when none exists. Keep existing keys, ask the groups, write the answers. Step 8: copy each skill's `assets/templates/*` into `.sdlc/templates/` (keep existing files) and create the specs, archive and work folders and `.sdlc/.gitignore`. Rule 2 points at `references/settings.json`. Drop the `jq` dependency and `references/harness.md` if only the hand-off uses it.
 - `setup/references/trackers.md` - label table; check with `gh label list`, create with `gh label create`.
 - `ship/SKILL.md` - gates as a checklist with `gh` commands: approval, checks, threads, and a QA comment for the head (or an ancestor followed only by `SDLC-Docs-Only`/`SDLC-Spec-Archive` commits or `specs.path` changes). After merge: set the stage of each closed issue to `done` (`shaped` for a Spec or Design PR), then open the cleanup PR for `specs.on_ship` and `task.keep`. Drop the on-merge Action branch. Drop the `jq` dependency.
+- `review/SKILL.md` - steps 3 and 6: list the threads and post `[verify]` replies with the queries in `handle-review/references/threads.md`.
+- `submit/SKILL.md` - step 5: set the stage to `review` with the `gh issue edit` label command from the Seam.
 - `prove/SKILL.md`, `submit/SKILL.md` - replace `qa_check.sh` with: the newest `## Run` in `self-qa.md` is a pass and its commit is `git rev-parse HEAD`.
 - `handle-review/SKILL.md` and new `references/threads.md` - the `gh api graphql` queries to list, reply to and resolve threads. `needs_reply` and `rounds` are worked out as today. Delete `references/standalone.md`'s script and hand-off bullets.
 - `retro/SKILL.md`, `references/harness.md` - transcript paths per harness, plus a `jq` filter for user messages after an agent action. Drop `zstd`.
