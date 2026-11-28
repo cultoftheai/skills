@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. The size of a req
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, frame, slice, shape, build, prove, submit, review, respond, document, ship, retro, next, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, to-ticket, to-tasks, to-spec, build, prove, submit, review, respond, document, ship, retro, next, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -32,7 +32,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 ## How we use it
 
 1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, creates the stage and size labels, and adds the scripts.
-2. Give a raw request to `/sdlc:frame`. It writes the story and sets the size.
+2. Give a raw request to `/sdlc:to-ticket`. It writes the story and sets the size.
 3. Run `/sdlc:next`. It reads where the issue or PR stands and runs the skill that comes next. Add `--run` to continue until a person must act, or `--auto` to skip the questions at each gate.
 4. You can also type any skill directly, for example `/sdlc:review 42`. Every skill ends with a `Next:` line that names the command to run after it.
 
@@ -42,17 +42,17 @@ People stay in the loop at these points: they approve the story, approve the PR,
 
 ```mermaid
 flowchart LR
-    setup([setup]) --> frame[frame<br/>story + size]
+    setup([setup]) --> toTicket[to-ticket<br/>story + size]
 
-    frame -->|XS| build
-    frame -->|S| shape
-    frame -->|M| slice
-    frame -->|L| shapeL[shape<br/>DESIGN.md]
-    frame -->|XL: epic| frame
+    toTicket -->|XS| build
+    toTicket -->|S| toSpec
+    toTicket -->|M| toTasks
+    toTicket -->|L| design[design<br/>DESIGN.md]
+    toTicket -->|XL: epic| toTicket
 
-    shapeL --> slice
-    slice[slice<br/>tasks] --> shape[shape<br/>SPEC.md]
-    shape --> build[build]
+    design --> toTasks
+    toTasks[to-tasks<br/>tasks] --> toSpec[to-spec<br/>SPEC.md]
+    toSpec --> build[build]
 
     build --> localreview[review --local<br/>ultra, fresh subagent]
     localreview -->|fixes| build
@@ -66,7 +66,7 @@ flowchart LR
     review -->|clean| document[document<br/>docs + ADR]
     document --> ship[ship<br/>merge]
     ship --> retro[retro]
-    retro -->|next ready task| frame
+    retro -->|next ready task| toTicket
 
     subgraph helpers [Helpers used by other skills]
         next[next<br/>runs the next skill]
@@ -81,9 +81,9 @@ flowchart LR
 | Skill | Use it when |
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
-| `frame` | A raw request must become a sized story (XS to XL). |
-| `slice` | A story (M, or L with its design) must be split into tasks, one PR each. |
-| `shape` | A task needs its `SPEC.md`, or an L story needs its `DESIGN.md`. |
+| `to-ticket` | A raw request must become a sized story (XS to XL). |
+| `to-tasks` | A story (M, or L with its design) must be split into tasks, one PR each. |
+| `to-spec` | A task needs its `SPEC.md`. |
 | `build` | A shaped task, or an XS edit, must be coded. Runs the local review before `prove`. |
 | `prove` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `submit` | A proven change needs a PR. |
@@ -93,7 +93,17 @@ flowchart LR
 | `ship` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `next` | You want the flow to move on without naming the skill. |
-| `research` | `frame` or `shape` needs a fact from outside the code. |
+| `research` | `to-ticket` or `to-spec` needs a fact from outside the code. |
 | `root-cause` | Something breaks and you are about to fix it. |
 | `orchestrator` | A skill hands work to a subagent. |
 | `create-skill` | You want to add a new skill to this repository. |
+
+## Renamed skills
+
+| Old name | New name |
+| --- | --- |
+| `frame` | `to-ticket` |
+| `slice` | `to-tasks` |
+| `shape` | `to-spec` |
+
+Existing repositories must run `/sdlc:setup` again. Until then, the installed `.sdlc/scripts/next_step.sh` rejects the new `--after` names.
