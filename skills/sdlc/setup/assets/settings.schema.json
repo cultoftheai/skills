@@ -329,7 +329,7 @@
           "type": "string",
           "minLength": 1,
           "default": ".sdlc/specs/archived",
-          "description": "Folder for specs archived on ship."
+          "description": "Folder for specs archived on merge-pr."
         },
         "delivery": {
           "enum": [
@@ -346,7 +346,7 @@
             "keep"
           ],
           "default": "archive",
-          "description": "What ship does to a task spec on merge."
+          "description": "What merge-pr does to a task spec on merge."
         }
       }
     },

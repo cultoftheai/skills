@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. The size of a req
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, to-ticket, to-tasks, to-spec, build, prove, submit, review, respond, document, ship, retro, next, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, to-ticket, to-tasks, to-spec, build, prove, open-pr, review, respond, document, merge-pr, retro, next, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -36,7 +36,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 3. Run `/sdlc:next`. It reads where the issue or PR stands and runs the skill that comes next. Add `--run` to continue until a person must act, or `--auto` to skip the questions at each gate.
 4. You can also type any skill directly, for example `/sdlc:review 42`. Every skill ends with a `Next:` line that names the command to run after it.
 
-People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge (unless `--auto`). In a solo-maintainer repository, `ship --auto` also counts as the PR approval and records that on the PR.
+People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge (unless `--auto`). In a solo-maintainer repository, `merge-pr --auto` also counts as the PR approval and records that on the PR.
 
 ## Skill order
 
@@ -58,14 +58,14 @@ flowchart LR
     localreview -->|fixes| build
     localreview -->|clean verify| prove[prove<br/>QA.md]
     prove -->|fail| build
-    prove -->|pass| submit[submit<br/>open PR]
-    submit --> review[review<br/>fresh subagent]
+    prove -->|pass| openPr[open-pr<br/>open PR]
+    openPr --> review[review<br/>fresh subagent]
     review -->|findings| respond[respond]
     respond --> review
-    review -->|clean, XS| ship
+    review -->|clean, XS| mergePr
     review -->|clean| document[document<br/>docs + ADR]
-    document --> ship[ship<br/>merge]
-    ship --> retro[retro]
+    document --> mergePr[merge-pr<br/>merge]
+    mergePr --> retro[retro]
     retro -->|next ready task| toTicket
 
     subgraph helpers [Helpers used by other skills]
@@ -86,11 +86,11 @@ flowchart LR
 | `to-spec` | A task needs its `SPEC.md`. |
 | `build` | A shaped task, or an XS edit, must be coded. Runs the local review before `prove`. |
 | `prove` | A change must be shown to work on its real surface. Records `QA.md`. |
-| `submit` | A proven change needs a PR. |
+| `open-pr` | A proven change needs a PR. |
 | `review` | A PR, a branch before its PR, spec or design needs a review from a fresh context. |
 | `respond` | A PR has review threads to answer. |
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
-| `ship` | An approved PR passes the merge gates and can merge. |
+| `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `next` | You want the flow to move on without naming the skill. |
 | `research` | `to-ticket` or `to-spec` needs a fact from outside the code. |
@@ -105,5 +105,7 @@ flowchart LR
 | `frame` | `to-ticket` |
 | `slice` | `to-tasks` |
 | `shape` | `to-spec` |
+| `submit` | `open-pr` |
+| `ship` | `merge-pr` |
 
 Existing repositories must run `/sdlc:setup` again. Until then, the installed `.sdlc/scripts/next_step.sh` rejects the new `--after` names. Issues already in flight keep working, and the stage labels do not change.
