@@ -50,7 +50,7 @@ flowchart TD
 
 ## Rules
 
-1. Never open a PR when `qa_check.sh` fails or when files under `<work.path>/` are tracked or committed in the branch diff. Do not run `prove`, edit `self-qa.md`, or move HEAD to get past the check.
+1. Never open a PR when `qa_check.sh` fails or when files under `<work.path>/` are tracked or committed in the branch diff. Do not run `qa`, edit `self-qa.md`, or move HEAD to get past the check.
 2. Claim only checks that the newest run in `self-qa.md` holds.
 3. Call a change hard to reverse when it transforms or drops data. Do the same when it has an effect outside the system, such as an email, a payment or a call to a third party.
 4. A text visual goes in the body. `gh` cannot attach a screenshot, so name the screen a person must add.

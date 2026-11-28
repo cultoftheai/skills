@@ -2,7 +2,7 @@
 
 make_skills() {
     for path in setup/scripts/stage.sh setup/assets/settings.schema.json \
-        prove/scripts/qa_check.sh root-cause/SKILL.md to-ticket/assets/templates/story.md \
+        qa/scripts/qa_check.sh root-cause/SKILL.md to-ticket/assets/templates/story.md \
         to-ticket/assets/templates/epic.md; do
         mkdir -p "skills/$(dirname "$path")"
         echo "$path" > "skills/$path"
