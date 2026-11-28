@@ -337,7 +337,7 @@ route_pr() {
     elif ! holds "$1" has_official_qa_pass; then
         skill prove "$pr_number"
     else
-        document_or_ship "$1"
+        document_or_merge_pr "$1"
     fi
 }
 
@@ -360,7 +360,7 @@ wait_for_review() {
 }
 
 # Print document for the task that the pull request closes, or merge-pr for XS work.
-document_or_ship() {
+document_or_merge_pr() {
     task=$(get "$1" closing_issue)
     if [ -n "$task" ]; then
         skill document "$task"
@@ -464,7 +464,7 @@ after_prove() {
                 task=$(get "$proved" closing_issue)
                 skill build "${task:-$EDIT}"
             else
-                document_or_ship "$proved"
+                document_or_merge_pr "$proved"
             fi
             return
         fi
@@ -506,7 +506,7 @@ after_review() {
     elif ! holds "$reviewed" has_official_qa_pass; then
         skill prove "$REF"
     else
-        document_or_ship "$reviewed"
+        document_or_merge_pr "$reviewed"
     fi
 }
 

@@ -343,7 +343,7 @@ solo_repo() {
     fake_collaborators '[{"login":"dev","type":"User","permissions":{"push":true}},{"login":"dependabot","type":"Bot","permissions":{"push":true}},{"login":"reader","type":"User","permissions":{"push":false,"pull":true}}]'
 }
 
-test_solo_approved_prs_route_to_ship() {
+test_solo_approved_prs_route_to_merge_pr() {
     solo_repo
     pr 20 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment("LGTM")]}'
     pr 21 - '{body: "Spec for #4", reviews: [review("COMMENTED"; "dev"; "User")], requests: ["alice"], comments: [comment("/approve")]}'
