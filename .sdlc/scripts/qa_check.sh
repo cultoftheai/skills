@@ -159,7 +159,7 @@ check() {
     if [ ! -f "$qa_file" ] && [ -f "${TASK_DIR%/}/QA.md" ]; then
         qa_file="${TASK_DIR%/}/QA.md"
     fi
-    [ -f "$qa_file" ] || fail "${TASK_DIR%/}/self-qa.md does not exist; run prove --local first"
+    [ -f "$qa_file" ] || fail "${TASK_DIR%/}/self-qa.md does not exist; run qa --local first"
     run=$(newest_run "$qa_file") || fail "$(basename "$qa_file") has no '## Run' section"
     commit=$(run_field Commit "$run") || exit 1
     result=$(run_field Result "$run") || exit 1
