@@ -2,8 +2,8 @@
 
 make_skills() {
     for path in setup/scripts/stage.sh setup/assets/settings.schema.json \
-        prove/scripts/qa_check.sh root-cause/SKILL.md frame/assets/templates/story.md \
-        frame/assets/templates/epic.md; do
+        prove/scripts/qa_check.sh root-cause/SKILL.md to-ticket/assets/templates/story.md \
+        to-ticket/assets/templates/epic.md; do
         mkdir -p "skills/$(dirname "$path")"
         echo "$path" > "skills/$path"
     done
@@ -44,7 +44,7 @@ test_override_replaces_an_existing_template() {
     mkdir -p repo/.sdlc/templates
     echo mine > repo/.sdlc/templates/story.md
     "$SH" skills/setup/scripts/install.sh repo --override > /dev/null || exit 1
-    assert_eq "$(cat repo/.sdlc/templates/story.md)" frame/assets/templates/story.md
+    assert_eq "$(cat repo/.sdlc/templates/story.md)" to-ticket/assets/templates/story.md
 }
 
 test_unknown_flag_exits_2() {
