@@ -5,7 +5,7 @@ State: `raw description`. The input is loose text, or an issue with no kind that
 ## Steps
 
 1. **Find duplicates** - Before you draft or write anything, search open and closed issues for the key terms of the input, as `## Search` in the tracker reference says. Skip the issue that you frame again.
-2. **Duplicate?** - An open issue with the same outcome is a duplicate. If there is one, name it and go to SKILL.md step 6. If not, go to step 3.
+2. **Duplicate?** - An open issue with the same outcome is a duplicate. If there is one or more, name each one and go to SKILL.md step 6. If not, go to step 3.
 3. **Ask questions** - Ask only questions whose answer changes how many outcomes there are or what each one covers. When there is no such question, ask none. Stop early when no open question changes the outcomes. Read the code only to learn how the system behaves now, never to design.
 4. **Write the story** - Decide between one story and an epic, and write the issue bodies:
    - Story or epic: two outcomes are separate only when either one can be released without the other and still help someone. One outcome gives one story. Two or more outcomes give an epic with one child story for each.
@@ -36,4 +36,4 @@ State: `raw description`. The input is loose text, or an issue with no kind that
 
 ## Output
 
-- The issues created or edited, and for the report: a link to each issue with whether it was created or edited, the duplicate found or that none was found, and each fallback template used.
+- The issues created or edited, and for the report: a link to each issue with whether it was created or edited, each duplicate found or that none was found, and each fallback template used.
