@@ -34,11 +34,9 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - `/setup` on a scratch repo: no label offer, no labeling, stage or size field question (AC4).
 - `/document` on an XS-sized issue skips; `/retro` reads the `## Size` line (AC6, AC7).
 - `test ! -e skills/sdlc/next` passes (AC5).
-- The PR description lists each removed behaviour and the `to-spec` gate change (AC9).
+- The PR description lists each removed behaviour (AC9).
 
 ## Assumptions
 - PR #142 merges first. It deletes `next`, so AC5 holds with no change here. If `skills/sdlc/next` still exists when this starts, stop and re-size: AC5 then needs `next_step.sh` changes.
-- `to-spec` accepting an S story is a named change. `to-tasks` step 5 already keeps a one-task story as an S with no task, and today's routing sends it to `to-spec`, which then rejects it.
-
 ## Open questions
 - None.
