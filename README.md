@@ -124,6 +124,8 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `submit` | `open-pr` |
 | `ship` | `merge-pr` |
 
+`plan-work` also starts on the phrases that started `to-ticket` and `to-tasks`, such as "ticket this", "write a user story", "split the story into tasks" and "break this down".
+
 Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working.
 
 ## Removed: sizing and `design`
