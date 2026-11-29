@@ -14,7 +14,7 @@ State: `story without criteria`. The input is an open story with no `## Acceptan
    - Test each criterion: could someone who did not write the story say if it holds? If not, rewrite it.
    - When the story has a parent epic, read the state of the epic as `## Read state` in the tracker reference says. Its other stories, open or closed, are the sibling stories. Drop or rewrite each criterion that checks the same behaviour as a criterion of a sibling story.
    - At most about 30 lines.
-5. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, or another section cannot be filled from those sources, change nothing on the tracker, say what is missing and go to SKILL.md step 6. If not, go to step 6 of this playbook.
+5. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, or another section cannot be filled from the sources that step 4 gives for that section, change nothing on the tracker, say what is missing and go to SKILL.md step 6. If not, go to step 6 of this playbook.
 6. **Approved?** - Show the whole draft, and name each part of the old body that the draft leaves out. If the person corrects it, go to step 3, and write and show a new draft in steps 4 to 6. If the person approves, go to step 7.
 7. **Edit the story** - Rewrite the story in place by editing its body, as `## Edit` in the tracker reference says. The title stays and no issue is created. Go to SKILL.md step 6.
 
