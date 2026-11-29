@@ -1,4 +1,4 @@
-# 21. Split a story copies each criterion word for word into one task
+# 7. Split a story copies each criterion word for word into one task
 
 ## Status
 

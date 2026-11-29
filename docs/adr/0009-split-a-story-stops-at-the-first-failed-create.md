@@ -1,4 +1,4 @@
-# 23. Split a story stops at the first failed create
+# 9. Split a story stops at the first failed create
 
 ## Status
 

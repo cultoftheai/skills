@@ -1,4 +1,4 @@
-# 22. Split a story allows one-layer tasks only as a foundation or a prefactoring
+# 8. Split a story allows one-layer tasks only as a foundation or a prefactoring
 
 ## Status
 
