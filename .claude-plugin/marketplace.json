@@ -15,7 +15,7 @@
     {
       "name": "misc",
       "source": "./skills/misc",
-      "description": "Skills for writing skills in the house format of this repository.",
+      "description": "General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository.",
       "category": "development"
     }
   ]

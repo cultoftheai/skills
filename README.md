@@ -8,8 +8,8 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
-| `misc` | create-skill | Writes new skills in the house format of this repository. |
+| `sdlc` | setup, plan-work, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, orchestrator | The delivery workflow. |
+| `misc` | create-skill, root-cause | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
 
 ## Install
 
@@ -65,7 +65,7 @@ flowchart LR
     subgraph helpers [Helpers used by other skills]
         orchestrator[orchestrator<br/>subagent rules]
         research[research<br/>outside facts]
-        rootcause[root-cause<br/>fix at the source]
+        rootcause[root-cause<br/>misc, fix at the source]
     end
 ```
 
@@ -86,7 +86,7 @@ flowchart LR
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `research` | `plan-work` or `to-spec` needs a fact from outside the code. |
-| `root-cause` | Something breaks and you are about to fix it. |
+| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` applies it when it is installed. |
 | `orchestrator` | A skill hands work to a subagent. |
 | `create-skill` | You want to add a new skill to this repository. |
 
@@ -125,6 +125,8 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `ship` | `merge-pr` |
 
 `plan-work` also starts on the phrases that started `to-ticket` and `to-tasks`, such as "ticket this", "write a user story", "split the story into tasks" and "break this down".
+
+`root-cause` moved from `sdlc` to `misc`, so it is now `/misc:root-cause`. Install `misc` to keep it.
 
 Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working.
 
