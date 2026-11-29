@@ -15,7 +15,7 @@ State: `epic with missing stories`. The input is an open epic with a story line 
 ## Rules
 
 1. Create one story for each missing line, and none for a line that names a child issue.
-2. Edit or comment on no existing issue. The epic and its children keep their title, body and blocked-by links.
+2. Edit or comment on no existing issue. The epic and its children keep their title, body and blocked-by links. When a new story has an existing child as a blocker, the link belongs to the new story and is set when the new story is created, even where the tracker also shows it on the child. An existing child never gets a new blocker.
 3. Never put implementation detail in a story: no class names, files, schema or how to build it.
 
 ## Output
