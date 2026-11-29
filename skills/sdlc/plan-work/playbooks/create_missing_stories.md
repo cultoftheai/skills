@@ -20,4 +20,4 @@ State: `epic with missing stories`. The input is an open epic with a story line 
 
 ## Output
 
-- The new child stories of the epic with their native blocked-by links, and for the report: each story's link with its blockers, and the next step: run `plan-work` on each new story to complete it.
+- The new child stories of the epic with their native blocked-by links, and for the report: each story's link with its blockers, and the next step: run `plan-work` on each new story to complete it. After a decline: no change, and for the report: that no story was created, and the next step: run `plan-work` on the epic again.
