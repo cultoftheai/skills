@@ -7,7 +7,6 @@ argument-hint: "<skill-name> <purpose> [category]"
 ## Dependencies
 
 - **(skill) `asd-ste100`** [Optional] - Writes the description, flow steps and rules in clear, unambiguous English.
-- **(cli tool) python3** [Must] - Runs `scripts/lint_skill.py`.
 
 ## Args
 
@@ -59,8 +58,8 @@ flowchart TD
 6. **Test triggers** - Write 3 prompts that must start the new skill and 2 similar prompts that must not start it. Compare each prompt with the description. If a prompt gives the wrong result, change the description.
 7. **User approves?** - Show the draft files and the trigger prompts to the user. If the user asks for changes, go back to step 4.
 8. **Write files** - Write the approved files to `<target-dir>`. Create the directories that do not exist.
-9. **Lint passes?** - Run `python3 <create-skill-dir>/scripts/lint_skill.py <target-dir>`. `<create-skill-dir>` is the directory of this SKILL.md. If the exit code is 0, go to step 11. If not, go to step 10.
-10. **Fix lint errors** - Fix each error that the lint script reports. If a fix changes what the skill does, show the change to the user before you write it. Go to step 9.
+9. **Lint passes?** - Read the files in `<target-dir>` and check each rule that `references/guidelines.md` marks **(lint)**. Name each rule that fails, with the file and line. If every rule holds, go to step 11. If not, go to step 10.
+10. **Fix lint errors** - Fix each rule that step 9 names. If a fix changes what the skill does, show the change to the user before you write it. Go to step 9.
 11. **Report** - Tell the user which files you wrote, the lint result and the trigger prompts. Offer a dry run of the new skill with one of the prompts.
 
 ## Rules
@@ -78,5 +77,5 @@ flowchart TD
 ## Output
 
 - `<target-dir>/SKILL.md`.
-- Reference files, scripts and assets under `<target-dir>`, when the new skill needs them.
+- Reference files and assets under `<target-dir>`, when the new skill needs them.
 - A report to the user: the files written, the lint result and the trigger prompts.

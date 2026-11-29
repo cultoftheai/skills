@@ -1,6 +1,6 @@
 # Skill authoring guidelines
 
-Rules for each part of a house-format skill. `scripts/lint_skill.py` checks the rules marked **(lint)**.
+Rules for each part of a house-format skill. Step 9 of `create-skill` checks the rules marked **(lint)** by reading the files.
 
 ## Frontmatter
 
@@ -51,12 +51,11 @@ Rules for each part of a house-format skill. `scripts/lint_skill.py` checks the 
 - List what the skill reports to the user at the end.
 - Remove the section if the skill produces nothing.
 
-## Reference files, scripts and assets
+## Reference files and assets
 
 - Keep SKILL.md at 500 lines or fewer. **(lint)**
 - Move content to `references/<topic>.md` when only some runs need it (a mode, a flag, a branch of the flow), or when one section is longer than about 50 lines.
 - Use lowercase snake_case file names. A subdirectory such as `references/templates/` is permitted.
 - Load each reference file from a flow step with an explicit instruction, for example "Read `references/auto_mode.md`." Do not load a reference file from another reference file.
-- Each `references/`, `scripts/` and `assets/` path in SKILL.md must exist. **(lint)**
-- Put deterministic work (validation, parsing, conversion) in `scripts/`. Give the exact command in the flow step.
+- Each `references/` and `assets/` path in SKILL.md must exist. **(lint)**
 - Put files that the skill copies into its output (templates, images) in `assets/`.
