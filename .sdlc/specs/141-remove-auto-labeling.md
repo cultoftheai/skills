@@ -38,6 +38,6 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - The PR description lists each removed behaviour (AC9).
 
 ## Assumptions
-- PR #142 merges first. It deletes `next`, so AC5 holds with no change here. If `skills/sdlc/next` still exists when this starts, stop and re-size: AC5 then needs `next_step.sh` changes.
+- PR #142 merges first. It deletes `next`, so AC5 has no subject left and needs no change here. The owner confirms this on this Spec PR, and the AC9 PR description says AC5 is met by #142's deletion, not by a `next` change. If `skills/sdlc/next` still exists when this starts, stop and re-size: AC5 then needs `next_step.sh` changes.
 ## Open questions
 - None.
