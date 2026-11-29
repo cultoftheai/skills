@@ -6,7 +6,7 @@ argument-hint: "[target] [--local] [--auto]"
 
 ## Dependencies
 
-- **(skill) `orchestrator`** [Optional] - Says how to start and brief the fresh-context Official QA subagent on a PR. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result.
+- **(skill) `orchestrator`** [Optional] - Says how to start and brief the fresh-context Official QA subagent on a PR. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result. If you cannot start one, stop and say so.
 - **(cli tool) git** [Must] - Names the commit under test, fetches the PR head, and checks for uncommitted code changes.
 - **(cli tool) gh** [Must] - Reads the PR and acceptance criteria on the issue, and posts the Official QA comment.
 

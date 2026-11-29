@@ -6,7 +6,7 @@ argument-hint: "<pr | task | spec-path | -> [--level ultra|high] [--local] [--ve
 
 ## Dependencies
 
-- **(skill) `orchestrator`** [Optional] - Says how to start and brief the reviewers and the spec verifier. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result.
+- **(skill) `orchestrator`** [Optional] - Says how to start and brief the reviewers and the spec verifier. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result. If you cannot start one, stop and say so.
 - **(skill) `handle-review`** [Must] - Its thread queries list the review threads and post the `[verify]` replies.
 - **(cli tool) gh** [Must] - Reads the PR and the issue, and posts the review.
 - **(cli tool) git** [Must] - Fetches the PR head commit, or the default branch for the branch diff.
