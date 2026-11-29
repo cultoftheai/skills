@@ -19,7 +19,7 @@ State: `raw description`. The input is loose text, or an issue with no kind that
      - Write no acceptance criteria for the epic.
      - Give each child story only a title and a body with the `## Problem` and `## Outcome` sections of the story template. Its own `plan-work` run adds the rest.
      - Write each story line under `## Stories` as the exact title of its child story.
-5. **Criteria written?** - For an epic, go to step 6. For a single story, if no acceptance criterion can be written as observable behaviour, say what is missing and go to SKILL.md step 6. Otherwise go to step 6.
+5. **Criteria written?** - For an epic, go to step 6 of this playbook. For a single story, if no acceptance criterion can be written as observable behaviour, say what is missing and go to SKILL.md step 6. Otherwise go to step 6 of this playbook.
 6. **Approved?** - Show the whole draft: the story, or the epic and every child story. For an issue that you frame again, say that it is the issue edited in place and that it keeps its title. If the person corrects the draft, go to step 3 and show a new draft. If the person approves, go to step 7.
 7. **Create issues** - Write the approved draft to the tracker, as the tracker reference says:
    - Loose text: create the story, or create the epic and then each child story under it (`## Create`).

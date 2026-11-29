@@ -93,6 +93,26 @@ flowchart LR
 | `orchestrator` | A skill hands work to a subagent. |
 | `create-skill` | You want to add a new skill to this repository. |
 
+### Planning with `plan-work`
+
+`/sdlc:plan-work <description|issue>` takes a loose description, or the number or key of an issue. On an issue it reads the type, the parent, the sub-issues, the blocked-by links and, on a story, whether it has an `## Acceptance criteria` section. It names the state before it changes anything on the tracker, and runs at most one playbook. The first state that matches wins:
+
+| State | Playbook |
+| --- | --- |
+| `invalid shape`: a parent and sub-issue pair that is not a story under an epic or a task under a story | `report_invalid_shape.md`: names each broken pair, changes nothing |
+| `closed` | none |
+| `raw description`: loose text, or an issue with no kind | `frame_raw_description.md` |
+| `epic with missing stories`: a `## Stories` line that names no child issue by number, key or whole title | `create_missing_stories.md`: names the lines, creates nothing |
+| `epic complete` | none, next: `plan-work` on each story |
+| `story without criteria` | `complete_story.md` |
+| `story with tasks` | none, next: `to-spec` on each task |
+| `story to split` | `split_story_into_tasks.md` |
+| `task in place` | none, next: `to-spec` on the task |
+
+The kind comes from `issue.types`. When the type gives no single kind (Linear, an issue with no type, a type that two kinds share), it comes from the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task.
+
+The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for each state. They have no frontmatter and no slash command, and are not skills. `plan-work` also ships the epic, story and task templates, so `setup` offers them with or without `to-ticket` and `to-tasks`.
+
 ## Renamed skills
 
 | Old name | New name |
