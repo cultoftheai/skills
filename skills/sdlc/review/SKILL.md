@@ -1,6 +1,6 @@
 ---
 name: review
-description: Use when a pull request or a branch before its PR needs a code diff review from a fresh context before a person approves it. Starts up to three reviewer subagents with no memory of the build, one for each axis at the ultra level. Checks a code diff against the acceptance criteria and the code review guide, and at ultra for files that contradict each other, and reports findings by severity. With --local, it reviews the branch before a PR exists and posts nothing. With --verify, it only checks that earlier findings were fixed. Triggers - review this PR, review the diff, review the branch. Not for verifying specs (which is what verify-spec does), or for answering review comments on your own PR (which is what handle-review does).
+description: Use when a pull request or a branch before its PR needs a code diff review from a fresh context before a person approves it. Selects the playbook for the target and runs it. The code playbook starts up to three reviewer subagents with no memory of the build, one for each axis at the ultra level. Checks a code diff against the acceptance criteria and the code review guide, and at ultra for files that contradict each other, and reports findings by severity. With --local, it reviews the branch before a PR exists and posts nothing. With --verify, it only checks that earlier findings were fixed. Triggers - review this PR, review the diff, review the branch. Not for verifying specs (which is what verify-spec does), or for answering review comments on your own PR (which is what handle-review does).
 argument-hint: "<pr | task | -> [--level ultra|high] [--local] [--verify] [--auto]"
 ---
 
@@ -29,39 +29,37 @@ Ask interactively if any **Must** arg is missing.
 ```mermaid
 flowchart TD
     A[1. Check settings]
-    B[2. Resolve target]
-    C[3. Collect inputs]
-    D[4. Brief reviewers]
-    E[5. Verify findings]
-    F[6. Post review]
-    G[7. Report]
+    B[2. Select playbook]
+    C{3. Playbook found?}
+    D[4. Run playbook]
+    E[5. Report]
 
     A --> B
-    B -->|Review| C
-    B -->|Skip| G
-    C --> D
+    B --> C
+    C -->|No| E
+    C -->|Yes| D
     D --> E
-    E --> F
-    F --> G
 ```
 
 ## Flow steps
 
 1. **Check settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and stop.
-2. **Resolve target** - With `--local`, read `work.path` (fallback `.sdlc/work`) from `.sdlc/settings.json`, set the local folder to `<work.path>/<task>/` (or `<work.path>/fix/` for `-`), and skip the rest of this step. If `gh pr view <target>` does not find a PR, stop and say that `review` only reviews pull requests or `--local` branch diffs (use `verify-spec` for specs). With `--verify` without `--local` and a target that is not a PR, say that `--verify` takes only a PR or `--local` and stop. On a PR without `--verify`, run `git fetch origin pull/<pr>/head`, then count the earlier full reviews from `gh pr view <pr> --json reviews,headRefOid`: the bodies that start with `review.prefix` but not with `<prefix> [verify]` or `<prefix> [spec]`. If the count is `review.max_rounds` (2 when unset) or more, say that the limit is hit and ask what to do. When a review that starts with `<prefix> [verify] pass` is newer than the latest full review and its commit is the head commit, recommend to skip the review: go to step 7 with the result `pass`. If not, list the commits after the commit of the latest full review with `git rev-list <its commit>..<head>`, and leave out the ones that change only files in `<task.path>` or `<specs.path>`. When every commit left is named in a fix reply on the PR, recommend to run with `--verify`. If one is not, recommend the full review. Offer the full review as the other option, or `--verify` when the full review is the recommendation. With `--auto`, take the recommended option and say so in the report.
-3. **Collect inputs** - Make a temporary folder outside the repository. Save the raw inputs there: the diff from `gh pr diff <pr>`, and the body of the issue that the PR closes. For a PR, run `git fetch origin pull/<pr>/head` and note the head SHA. Take the guide path from `guides.code_review`. If it is null, the run has no guide. If the PR closes no issue, it is a no-ticket fix: skip the `criteria` axis and say so in the report. With `--verify` on a PR, save instead `all.json` with all threads, listed as `<skill-dir>/../handle-review/references/threads.md` says (`<skill-dir>` is the directory of this SKILL.md), and the head SHA, and skip the issue and the guide. Save the threads to check as `threads.json`: each thread whose newest reply that is not a `[verify]` reply names a commit SHA, and whose first comment does not mark it `nit` (`nit:` or `[nit]`). The other threads are declined, needs-you or follow-up threads. The fix commits are the SHAs named in the replies after the newest `[verify]` reply of each kept thread, or in all its replies when it has none. Save the threads with `resolved` false as `open.json`. With `--local`, run `git fetch origin <default_branch>`, and save the diff from `git diff origin/<default_branch>...HEAD -- . ':!<work.path>'` (also excluding `':!<task.path>'` when set) and the head SHA from `git rev-parse HEAD` in place of the PR diff and head. The issue is the task. For `-`, it is a no-ticket fix: skip the `criteria` axis and say so in the report. With `--local --verify`, read the rows of `<folder>/self-review.md` whose Decision is `fix`. Save `threads.json` with one item per row, with `path` and `line` split from the `path:line` of its Location column: `{id: "<#>", path, line, comments: [{body: "<severity>: <finding>"}, {body: "fixed in <Fix sha>"}]}`, `open.json` as `[]`, and the head SHA, and skip the issue and the guide. The fix commits are the SHAs in the Fix column.
-4. **Brief reviewers** - Read `references/reviewer_brief.md`. Follow `orchestrator` to start reviewers with a fresh context and that brief. For a PR at `high`, start one with the axes `criteria, guide`. At `ultra`, or with `--local` at any level, start three in one message, one for each axis: `criteria`, `guide` and `consistency`, each with its own findings path. The reviewers only read the repository, so they need no worktree. Drop each axis that the run skips: `criteria` for a no-ticket fix, `guide` when the run has no guide. Start no reviewer whose axes are all dropped. If no reviewer is left, start none, say in the report that there was nothing to check, and go to step 7 with the result `pass`. With `--verify`, read `references/verify_brief.md` instead and start one reviewer with it. If no thread is left to check, start none, say in the report that there was nothing to verify, and go to step 7 with the result `pass`.
-5. **Verify findings** - Read each findings file. Take the criteria results from the `criteria` reviewer. Check that each cited file, line and criterion exists. Drop a finding only when its citation does not exist, and say so in the report. With `--verify`, read the results file and check each cited thread, file and line in the same way.
-6. **Post review** - On a PR, post one review with `gh api repos/{owner}/{repo}/pulls/<pr>/reviews --input <file>`. Set `event` to `COMMENT` and `commit_id` to the head SHA. Put each finding with a line in the diff as an inline comment. Put the other findings and the criteria table in the review body. Start each comment and the body with `review.prefix`. Put the axis and the severity of each finding after the prefix, for example `:robot: [consistency] should-fix:`. With `--local`, or when no reviewer started, skip this step. With `--verify` on a PR, first reply in each checked thread as `<skill-dir>/../handle-review/references/threads.md` says: `<prefix> [verify] <result>: <path>:<line>`. Then post one review, also when no finding is new. Its body starts with `<prefix> [verify] <pass|fail>`, and each new finding starts with `<prefix> [verify] <severity>:`.
-7. **Report** - Give the report from the Output section, with the result of the round: `pass` when no finding is left, `fail` when one is. With `--verify`, `pass` when every thread to check has a result, every result is `fixed` and no blocking or should-fix finding is left. A thread with no result counts as not fixed. Nits do not fail the round.
+2. **Select playbook** - Read the target. With `--auto`, no target and no `--local`, the target is the PR of the current branch from `gh pr view`. Take the first row that matches:
+
+   | # | Playbook | Matches when | File |
+   | --- | --- | --- | --- |
+   | 1 | `code` | `--local` is set, or `gh pr view <target>` finds a PR | `playbooks/code.md` |
+
+3. **Playbook found?** - If a row matches, go to step 4. If not, say that `review` only reviews pull requests or `--local` branch diffs (use `verify-spec` for specs), and go to step 5.
+4. **Run playbook** - Read the file of the row and run its steps with the target and the flags. A `references/` path in a playbook is relative to the directory of this SKILL.md, and `<skill-dir>` is that directory. The `code` playbook reads `references/reviewer_brief.md`, `references/verify_brief.md` and `<skill-dir>/../handle-review/references/threads.md`.
+5. **Report** - Give the report from the Output section.
 
 ## Rules
 
-1. Put nothing from this session in the brief: no summary, plan, reasoning or opinion about the change. Give only the paths and numbers that the brief asks for.
-2. Do not drop or soften a finding because you disagree with it. A person decides.
-3. Advise only. Never approve, request changes, merge, push, edit the code or write a file in the repository.
+1. Run at most one playbook in a run.
+2. Follow the Rules of the playbook that runs.
 
 ## Output
 
-- On a PR: one review of type comment, with the findings as inline comments.
-- A report: the findings by severity, blocking first, each with its location and evidence, the level, and the result of each acceptance criterion, or that the `criteria` axis was skipped. Say if the run had no guide. Give the review link on a PR. With `--local`, give the path of each findings or results file instead. With `--verify`, the result of each checked thread with its line, instead of the criteria.
+- What the playbook gives, as the Output section of its file says.
+- A report: the playbook that ran, or none with the reason, and the report of the playbook.
