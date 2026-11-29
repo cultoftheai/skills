@@ -7,6 +7,7 @@ argument-hint: "<pr | task | -> [--level ultra|high] [--local] [--verify] [--aut
 ## Dependencies
 
 - **(skill) `orchestrator`** [Must] - Says how to start and brief the reviewers.
+- **(skill) `handle-review`** [Must] - Its thread queries list the review threads and post the `[verify]` replies.
 - **(cli tool) gh** [Must] - Reads the PR and the issue, and posts the review.
 - **(cli tool) git** [Must] - Fetches the PR head commit, or the default branch for the branch diff.
 
