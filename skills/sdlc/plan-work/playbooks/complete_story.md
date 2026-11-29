@@ -11,7 +11,7 @@ State: `story without criteria`. The input is an open story with no `## Acceptan
    - Fill in the template at `templates.story`. If that file does not exist, use the skill's `assets/templates/story.md` and say so in the report.
    - At most about 30 lines. Use the project's own terms from the request and the code. Every acceptance criterion is behaviour that someone can observe without reading the code.
    - Test each criterion: could someone who did not write the story say if it holds? If not, rewrite it.
-5. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, say what is missing and go to SKILL.md step 6. If not, go to step 6.
+5. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, say what is missing and go to SKILL.md step 6. If not, go to step 6 of this playbook.
 6. **Approved?** - Show the story. If the person corrects it, go to step 3. If the person approves, go to step 7.
 7. **Edit the story** - Rewrite the story in place by editing its body, as the tracker reference says. Go to SKILL.md step 6.
 
