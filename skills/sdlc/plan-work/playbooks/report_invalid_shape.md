@@ -6,7 +6,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
 
 1. **Find the broken pairs** - From the state read, take the pair of the issue under its parent, and the pair of each sub-issue under the issue, open or closed. A pair is broken when it is not a story under an epic or a task under a story. Check every pair. Do not stop at the first broken one.
 2. **Name each pair** - Name the state as `invalid shape`. Write one line for each broken pair: `<child link> (<kind>) under <parent link> (<kind>): expected <shape>. Step: <step>.` Write `no kind` for an issue that has none, and `closed` after the kind of a closed child, as in `(task, closed)`.
-   - Link: the web URL of the issue as the tracker tool gives it (GitHub `url`, which `parent` and `subIssues` carry; Linear `url`; Jira `<site>/browse/<key>`). When the state read lacks it (on GitHub, for the input issue itself), read the issue again for it. That is a read, not a change. When no URL can be had, give the number or key and say that the link is missing.
+   - Link: the web URL of the issue as the tracker tool gives it (GitHub `url`, which `parent` and `subIssues` carry; Linear `url`; Jira `<site>/browse/<key>`, where `<site>` is the scheme and host of the `self` URL that the Jira tool gives for the issue). When the state read lacks it (on GitHub, for the input issue itself), read the issue again for it. That is a read, not a change. When no URL can be had, give the number or key and say that the link is missing.
    - Expected shape, by the kind of the child:
      - A task: `a task under a story`.
      - A story: `a story under an epic`.
