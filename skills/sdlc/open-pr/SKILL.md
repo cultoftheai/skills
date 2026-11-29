@@ -11,7 +11,7 @@ argument-hint: "[task]"
 
 ## Args
 
-- **task** [Optional] - Issue number of the task. Default: none, for XS work, which has no issue.
+- **task** [Optional] - Issue number of the task. Default: none, for a no-ticket fix.
 
 ## Flow Graph
 
@@ -35,9 +35,9 @@ flowchart TD
 ## Flow steps
 
 1. **Settings exist?** - If `.sdlc/settings.json` exists, go to step 2. If not, go to step 6.
-2. **Load context** - Read `default_branch`, `work.path` (fallback `.sdlc/work`), `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), and `task.path` (fallback `.sdlc/task`) from `.sdlc/settings.json`. The work folder is `<work.path>/<task>/`, or `<work.path>/xs/` for XS work. Find the merged spec at `<specs.path>/<task>-*.md` (excluding `*-design.md` and `<specs.archive_path>/`, fallback `<task.path>/<task>/SPEC.md`). Read the issue with `gh issue view <task>`, and inspect `git log` and `git diff --name-only origin/<default_branch>...HEAD` plus `git status --porcelain`.
+2. **Load context** - Read `default_branch`, `work.path` (fallback `.sdlc/work`), `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), and `task.path` (fallback `.sdlc/task`) from `.sdlc/settings.json`. The work folder is `<work.path>/<task>/`, or `<work.path>/fix/` for a no-ticket fix. Find the merged spec at `<specs.path>/<task>-*.md` (excluding `<specs.archive_path>/`, fallback `<task.path>/<task>/SPEC.md`). Read the issue with `gh issue view <task>`, and inspect `git log` and `git diff --name-only origin/<default_branch>...HEAD` plus `git status --porcelain`.
 3. **Evidence for head?** - Verify that zero files under `<work.path>/` (or `self-review.md` / `self-qa.md`) appear in `git diff --name-only origin/<default_branch>...HEAD` or staged changes, then read the newest `## Run` in `<work-folder>/self-qa.md` (or the legacy `QA.md` when only it exists). Then check that the newest run is a pass for HEAD: its `Result` is `pass`, and its `Commit` is HEAD, or an ancestor of HEAD (`git merge-base --is-ancestor <commit> HEAD`) where each commit in `git rev-list <commit>..HEAD` touches only files under `<work-folder>/` or `<specs.path>/` (`git diff --name-only <sha>^1 <sha>`), or carries the trailer `SDLC-Docs-Only: true` or `SDLC-Spec-Archive: true` (`git log -1 --format='%(trailers:key=SDLC-Docs-Only,key=SDLC-Spec-Archive,valueonly)' <sha>`). If the diff is clean of ephemeral work files and the newest run is a pass for HEAD, go to step 4. If not, go to step 6.
-4. **Write body** - Fill `assets/pr_body.md` in a temporary file outside the repository (never commit it). Take the evidence from the newest run in `<work-folder>/self-qa.md`. Keep the `Local review: ran before QA.` line only when `<work-folder>/self-review.md` exists, its `Status` is `passed`, and its `Reviewed` commit is `HEAD` or an ancestor of `HEAD` (`git merge-base --is-ancestor <reviewed> HEAD`); remove it in every other case. Include `Spec: <spec-path>` when a spec file exists, and leave out `Closes #<task>` for XS work.
+4. **Write body** - Fill `assets/pr_body.md` in a temporary file outside the repository (never commit it). Take the evidence from the newest run in `<work-folder>/self-qa.md`. Keep the `Local review: ran before QA.` line only when `<work-folder>/self-review.md` exists, its `Status` is `passed`, and its `Reviewed` commit is `HEAD` or an ancestor of `HEAD` (`git merge-base --is-ancestor <reviewed> HEAD`); remove it in every other case. Include `Spec: <spec-path>` when a spec file exists, and leave out `Closes #<task>` for a no-ticket fix.
 5. **Open PR** - Run `git push -u origin HEAD`. Run `gh pr create --base <default_branch> --body-file <tmp-file>` with an imperative title. Give the PR link.
 6. **Stop** - Open no PR. Say why: no settings, tracked/committed ephemeral files under `<work.path>/`, or why the newest run is not a pass for HEAD. Say `Run /setup first.` when the settings are missing. If ephemeral files under `<work.path>/` are tracked or committed, say to remove them from git and run `open-pr` again.
 
