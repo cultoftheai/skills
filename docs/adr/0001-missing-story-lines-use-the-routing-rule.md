@@ -10,13 +10,13 @@ Accepted
 
 ## Decision
 
-Step 1 of the playbook uses the rule of routing state 4 word for word: a line is missing when it names neither the number or key of a child issue nor its title, ignoring case. A child counts whether it is open or closed. Rule 1 creates one story for each missing line and none for a line that names a child.
+Step 1 of the playbook uses the rule of routing state 4 word for word: a line is missing when it neither holds the number or key of a child issue as a whole reference (so `#42` does not hold `#4`) nor is the whole title of a child issue, ignoring case (so the line "Login with SSO" is not the title "Login"). A child counts whether it is open or closed. Rule 1 creates one story for each missing line and none for a line that names a child.
 
-The title of a new story is the line text without its bullet. After the stories are created, each line names its child, so a second run finds no missing line.
+The title of a new story is the story line, the text after its bullet. After the stories are created, each line names its child, so a second run finds no missing line.
 
 ## Rejected alternatives
 
-- An exact title match of its own in the playbook. Routing and the playbook would then read the same epic differently.
+- A matching rule of the playbook's own. Routing and the playbook would then read the same epic differently.
 
 ## Consequences
 
