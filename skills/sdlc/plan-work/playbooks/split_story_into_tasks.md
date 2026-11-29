@@ -1,0 +1,32 @@
+# Split a story into tasks
+
+State: `story to split`. The input is an open story with acceptance criteria and no sub-issues.
+
+## Steps
+
+1. **Draft tasks** - From the title, body and comments of the story in the state read, draft the tasks with their blocking edges:
+   - A good task:
+     - It is a small, independent vertical slice A–Z. It cuts through every layer needed for one narrow outcome, so someone can deliver, use, and demo it alone even before full feature completeness.
+     - Avoid horizontal layer-only slices (such as backend-only or UI-only tasks), except for the shared foundations below.
+     - One developer can build it in one context window and ship it as one PR.
+     - It does not depend on a later task to be useful. It can depend on an earlier foundation or blocker through a blocking edge.
+   - Order:
+     - Shared data model or schema foundation comes first as its own blocking task whenever multiple slices share new or changed entities, schemas, or migrations. Dependent slices block on it with native blocking links.
+     - Prefactoring that makes the change easy comes first, as its own task. It changes no behaviour.
+     - A wide mechanical change that cannot land in one slice gets three tasks in sequence: expand (add the new form next to the old one), migrate (move each user to the new form), contract (remove the old form).
+     - Add a blocking edge only when a task cannot start before the other one merges. Independent vertical slices have no edge between them and can run in parallel.
+   - Task body:
+     - Fill in the template at `templates.task`. If that file does not exist, use the skill's `assets/templates/task.md` and say so in the report.
+     - The blocking edges are native tracker links, not text in the body.
+2. **One task?** - If the breakdown has one task, create no task, say in the report to run `to-spec` on the story, and go to SKILL.md step 6. If not, go to step 3.
+3. **Approved?** - Show the breakdown: each task's title, goal, criteria and blockers. If the person changes it, go to step 1. If the person approves, go to step 4.
+4. **Create tasks** - Create the tasks under the story in blocking order, so that each blocker exists first, each with its blocking links. Do this as the tracker reference says. Go to SKILL.md step 6.
+
+## Rules
+
+1. Never write how to build a task. That is the spec, and `to-spec` writes it when the task is picked up.
+2. Put each acceptance criterion of the story in exactly one task.
+
+## Output
+
+- Task sub-issues of the story, with native blocking links, and for the report: each task with its blockers, or the one-task result.

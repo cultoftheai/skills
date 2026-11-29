@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, to-ticket, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, plan-work, to-ticket, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -75,6 +75,7 @@ flowchart LR
 | Skill | Use it when |
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
+| `plan-work` | A brief or an issue must be planned and you do not know which planning step comes next. Names the tracker state and runs the one playbook for it. |
 | `to-ticket` | A raw request must become a story, or an epic of stories. |
 | `to-tasks` | A story must be split into tasks, one PR each. |
 | `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
@@ -91,6 +92,26 @@ flowchart LR
 | `root-cause` | Something breaks and you are about to fix it. |
 | `orchestrator` | A skill hands work to a subagent. |
 | `create-skill` | You want to add a new skill to this repository. |
+
+### Planning with `plan-work`
+
+`/sdlc:plan-work <description|issue>` takes a loose description, or the number or key of an issue. On an issue it reads the type, the parent, the sub-issues, the blocked-by links and, on a story, whether it has an `## Acceptance criteria` section. It names the state before it changes anything on the tracker, and runs at most one playbook. The first state that matches wins:
+
+| State | Playbook |
+| --- | --- |
+| `invalid shape`: a parent and sub-issue pair that is not a story under an epic or a task under a story | `report_invalid_shape.md`: names each broken pair, changes nothing |
+| `closed` | none |
+| `raw description`: loose text, or an issue with no kind | `frame_raw_description.md` |
+| `epic with missing stories`: a `## Stories` line that names no child issue by number, key or whole title | `create_missing_stories.md`: names the lines, creates nothing |
+| `epic complete` | none, next: `plan-work` on each story |
+| `story without criteria` | `complete_story.md` |
+| `story with tasks` | none, next: `to-spec` on each task |
+| `story to split` | `split_story_into_tasks.md` |
+| `task in place` | none, next: `to-spec` on the task |
+
+The kind comes from `issue.types`. When the type gives no single kind (Linear, an issue with no type, a type that two kinds share), it comes from the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task.
+
+The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for each state. They have no frontmatter and no slash command, and are not skills. `plan-work` also ships the epic, story and task templates, so `setup` offers them with or without `to-ticket` and `to-tasks`.
 
 ## Renamed skills
 
