@@ -5,7 +5,7 @@ Size: S, kept. The owner overrides the L triggers in the issue. 11 skills and RE
 Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the label commands this task removes. Paths and steps below are as on #142's tree. Start only after it merges, and re-check each cited step then.
 
 ## Data shape
-- The size is only the `## Size` line in the issue body. For the `document` XS check, a task with no `## Size` line takes the line of its parent story. `retro` handles it as its Files entry says.
+- The size is only the `## Size` line in the issue body. For `document`, a task with no `## Size` line is not XS. `retro` handles it as its Files entry says.
 - Settings keys stay. No skill reads `issue.stages`, `issue.size_field` or `guides.labeling`, and `setup` no longer asks them. Their defaults in `setup/references/settings.json` stay.
 
 ## Seam
@@ -23,7 +23,7 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - `open-pr/SKILL.md` description ("moves the issue to review") and step 5: drop the `review` stage.
 - `merge-pr/SKILL.md` step 5 and Output ("the stage set on each issue"); `references/after_merge.md`: delete the stage bullets and the "Set a stage" paragraph, and the "skips a stage that is set" sentence. Keep the `gh pr view` read and the stop when not `MERGED`, under `## Cleanup PR`. The cleanup runs for a Code PR that closes issues, not one that "set `done`".
 - `verify-spec/SKILL.md` step 3: drop `labels` from the issue read.
-- `document/SKILL.md` gh dependency, steps 2 and 3: XS from the task's `## Size` line, or its parent story's when the task has none.
+- `document/SKILL.md` gh dependency, steps 2 and 3: XS only when the task's `## Size` line says XS.
 - `retro/SKILL.md` gh dependency and step 6: compare the task's own `## Size` line with the merged PR. When the task has none, compare the parent story's line with all merged PRs of the story's tasks. When neither has one, skip the check and say so.
 - `setup/SKILL.md`: description without stage and size labels, steps 3 to 5 and Rule 2 leave `issue.stages`, `issue.size_field` and `guides.labeling` out of the check, detection and questions: an existing value is kept as it is, a missing one gets its default from `references/settings.json` without asking, delete step 7 (Offer labels), renumber, and fix the step references this shifts (step 2 "go to step 9"; `walkthrough.md` "go to step 9", "step 8 copies in"; `auto_mode.md` "Skip steps 7 and 8", "step 9 report"), drop "labels" from the gh dependency and Output. `references/trackers.md`: drop the `issue.stages` and `issue.size_field` fills, the label lines and the label table. `references/walkthrough.md`: drop `guides.labeling`, `issue.stages`, `issue.size_field`; `issue.estimation` defaults to `tshirt` with no `gh label list`, and its question says "sizes XS to XL", not "size labels". `auto_mode.md`: drop labels.
 - `README.md`: setup step and migration note without labels, `implement-spec` row without "shaped", flow diagram edge `retro -->|next ready task|` without "ready". Delete `LABELING.md`. Set `guides.labeling` to `null` in this repo's `.sdlc/settings.json`.
