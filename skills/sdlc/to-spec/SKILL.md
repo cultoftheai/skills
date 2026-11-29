@@ -4,6 +4,10 @@ description: Use when a task is picked up and needs its spec before the build. R
 argument-hint: "<issue> [--auto]"
 ---
 
+## Dependencies
+
+- **(skill) `research`** [Optional] - From the misc plugin. Answers one question from outside the code. Without it, read the primary source yourself.
+
 ## Args
 
 - **issue** [Must] - Number or key of a task, or of a story with no tasks.
@@ -48,7 +52,7 @@ flowchart TD
 2. **Read the issue** - Read the issue with its title, body, state, parent and sub-issues, as the tracker reference says. Read the parent story, if there is one.
 3. **Can to-spec?** - If the issue is not open, is a story with task sub-issues (tell the user to spec its tasks), or already has a merged spec, go to step 9 and name the cause. A story with no task sub-issues is its own task. A merged spec is `<specs.path>/<issue>-*.md` (excluding `<specs.archive_path>/`) or the legacy `<task.path>/<issue>/SPEC.md` on `origin/<default_branch>`. When `specs.delivery` is `direct`, the `## SPEC.md` comment on the issue (when `spec.storage` is `issue_comment`) also counts, and so does the spec file on a local `spec/<issue>-*` branch. If not, go to step 4.
 4. **Create the branch** - Read `references/delivery.md`. When `specs.delivery` is `pr`, or `spec.storage` is `local` or `both`, fetch `origin <default_branch>` and switch to `spec/<issue>-<slug>` from `origin/<default_branch>` (or create it).
-5. **Read the code** - Read the code that the work touches. When a decision needs an outside fact that the code cannot give, run the `research` skill with that one question.
+5. **Read the code** - Read the code that the work touches. When a decision needs an outside fact that the code cannot give, run the `research` skill with that one question when it is in your skill list. If it is not, read the primary source yourself and link it in the spec.
 6. **Write spec** - Read `references/spec.md` and write `<specs.path>/<issue>-<slug>.md` from `templates.spec` (or `assets/templates/spec.md` if missing, and note that in the report), storing it as `references/delivery.md` and `spec.storage` say. On a hard stop that `references/spec.md` names, write no spec and go to step 9.
 7. **Approved?** - If `spec.review` is `auto` (or `--auto` is passed when `spec.review` is not `pr`), run `verify-spec` on the spec and apply each blocking finding. If `spec.review` is `manual`, show the spec to the person; if changes are requested, go to step 6. If approved, `spec.review` is `off`, or `spec.review` is `pr` (reviewed on the Spec PR), go to step 8.
 8. **Deliver spec** - Follow `references/delivery.md`: when `specs.delivery` is `pr`, commit `<specs.path>/<issue>-<slug>.md`, push `spec/<issue>-<slug>`, and open a Spec PR (`Spec for #<issue>`). When `specs.delivery` is `direct`, commit the file (if `local` or `both`) and post or update the `## SPEC.md` comment (if `issue_comment` or `both`).
