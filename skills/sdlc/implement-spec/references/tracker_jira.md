@@ -4,12 +4,10 @@ Do each operation with the Jira tool that is connected in the session. If no Jir
 
 ## Read
 
-Get the issue with its title, description, status, labels and comments.
+Get the issue with its title, description, status and comments.
+
+An issue is open when its status category is not `done`.
 
 ## Comment
 
 Add a comment to the issue. To update a comment, edit your own last comment.
-
-## Stage
-
-Move the issue to the status that `issue.stages` gives for the stage. When it gives `null`, add the stage label instead. Then remove every other stage label: `ready`, `shaped`, `in-progress`, `review`, `done`, `blocked`. The stage of an issue is the stage whose status it has, or else its stage label.
