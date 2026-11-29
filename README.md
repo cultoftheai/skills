@@ -59,8 +59,8 @@ flowchart LR
     qa -->|fail| implementSpec
     qa -->|pass| openPr[open-pr<br/>open PR]
     openPr --> review[review<br/>fresh subagent]
-    review -->|findings| respond[respond]
-    respond --> review
+    review -->|findings| handleReview[handle-review]
+    handleReview --> review
     review -->|clean, XS| mergePr
     review -->|clean| document[document<br/>docs + ADR]
     document --> mergePr[merge-pr<br/>merge]
@@ -80,13 +80,15 @@ flowchart LR
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
 | `to-ticket` | A raw request must become a sized story (XS to XL). |
+| `design` | An L story needs an architecture design before it is split into tasks. |
 | `to-tasks` | A story (M, or L with its design) must be split into tasks, one PR each. |
 | `to-spec` | A task needs its `SPEC.md`. |
+| `verify-spec` | A spec, a design, or their PR needs a check from a fresh context. |
 | `implement-spec` | A shaped task, or an XS edit, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `open-pr` | A proven change needs a PR. |
 | `review` | A PR, a branch before its PR, spec or design needs a review from a fresh context. |
-| `respond` | A PR has review threads to answer. |
+| `handle-review` | A PR has review threads to answer. |
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
