@@ -6,7 +6,7 @@ argument-hint: "<pr | task | spec-path | -> [--level ultra|high] [--local] [--ve
 
 ## Dependencies
 
-- **(skill) `orchestrator`** [Must] - Says how to start and brief the reviewers.
+- **(skill) `orchestrator`** [Optional] - Says how to start and brief the reviewers and the spec verifier. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result.
 - **(skill) `qa`** [Optional] - The `feedback` playbook runs local self-QA (`qa --local`) after code changes on a Code PR.
 - **(cli tool) gh** [Must] - Reads the PR and the issue, posts the review, and reads and answers the review threads. Needs a logged-in user.
 - **(cli tool) git** [Must] - Fetches the PR head commit, or the default branch for the branch diff, and commits and pushes the fixes of the `feedback` playbook.

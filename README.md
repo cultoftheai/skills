@@ -8,8 +8,8 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, retro, orchestrator | The delivery workflow. |
-| `misc` | create-skill, root-cause, research | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
+| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, retro | The delivery workflow. |
+| `misc` | create-skill, root-cause, research, orchestrator | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
 
 ## Install
 
@@ -63,7 +63,7 @@ flowchart LR
     retro -->|next task| planWork
 
     subgraph helpers [Helpers used by other skills]
-        orchestrator[orchestrator<br/>subagent rules]
+        orchestrator[orchestrator<br/>misc, subagent rules]
         research[research<br/>misc, outside facts]
         rootcause[root-cause<br/>misc, fix at the source]
     end
@@ -85,7 +85,7 @@ flowchart LR
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `research` | `plan-work` or `to-spec` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
 | `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` applies it when it is installed. |
-| `orchestrator` | A skill hands work to a subagent. |
+| `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa` and `review` follow it when it is installed. |
 | `create-skill` | You want to add a new skill to this repository. |
 
 ### Planning with `plan-work`
@@ -145,6 +145,8 @@ The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no f
 `root-cause` moved from `sdlc` to `misc`, so it is now `/misc:root-cause`. Install `misc` to keep it.
 
 `research` moved from `sdlc` to `misc`, so it is now `/misc:research`. Install `misc` to keep it. `to-spec` runs without it.
+
+`orchestrator` moved from `sdlc` to `misc`, so it is now `/misc:orchestrator`. Install `misc` to keep it. `implement-spec`, `qa` and `review` run without it.
 
 Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working.
 
