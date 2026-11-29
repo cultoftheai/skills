@@ -47,7 +47,7 @@ flowchart TD
    | 1 | `invalid shape` | The pair of the issue under its parent, or of any sub-issue under the issue, is not a story under an epic or a task under a story | `playbooks/report_invalid_shape.md` |
    | 2 | `closed` | The issue is closed | none |
    | 3 | `raw description` | The input is a loose description, or an issue with no kind | `playbooks/frame_raw_description.md` |
-   | 4 | `epic with missing stories` | An epic has a story line that holds neither the number or key of a child issue (such as `#42` or `ABC-12`) nor its title, ignoring case | `playbooks/create_missing_stories.md` |
+   | 4 | `epic with missing stories` | An epic has a story line that holds neither the number or key of a child issue as a whole reference (such as `#42` or `ABC-12`, so `#42` does not hold `#4`) nor its title, ignoring case | `playbooks/create_missing_stories.md` |
    | 5 | `epic complete` | Any other epic | none |
    | 6 | `story without criteria` | A story has no `## Acceptance criteria` heading | `playbooks/complete_story.md` |
    | 7 | `story with tasks` | A story with criteria has task sub-issues | none |
