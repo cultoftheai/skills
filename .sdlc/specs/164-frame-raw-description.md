@@ -6,7 +6,7 @@ Written against `163-plan-work-skill` at aed825d (stacked on the open Code PR of
 ## Data shape
 - Input, from `plan-work` SKILL.md steps 2 and 3 in state `raw description`: loose text, or an issue with no kind (and so, by the `invalid shape` rule, with no parent and no sub-issues) and its title, body and comments.
 - Draft, shown before any write: one story (title and a body from `templates.story`, every heading kept and filled, about 30 lines at most), or an epic (title and a body from `templates.epic`, no `## Acceptance criteria`, each `## Stories` line the exact title of one child) plus one child per outcome (title, and a body with only `## Problem` and `## Outcome` from the story template). For an issue framed again, the draft keeps that issue's title and names it as the one edited in place.
-- Report data: each issue created or edited, with its link and which of the two, and the duplicate found, or that none was found.
+- Report data: each issue created or edited, with its link and which of the two, the duplicate found, or that none was found, and the next step.
 
 ## Seam
 - SKILL.md step 5 reads `playbooks/frame_raw_description.md` and runs its steps; its last step goes to SKILL.md step 6, which prints the playbook's Output. Format stays as #163 set it: `# <Title>`, `State:` line, `## Steps`, `## Rules`, `## Output`, no frontmatter. Tracker calls stay "as the tracker reference says" (`## Search`, `## Create`, `## Edit`); the playbook names no tracker command.
@@ -21,7 +21,7 @@ Written against `163-plan-work-skill` at aed825d (stacked on the open Code PR of
   - Step 6: show the whole draft (the story, or the epic and every child, and the issue edited in place); a correction goes to step 3 and a new draft is shown (AC7).
   - Step 7: for an issue framed again, edit that issue's body in place (`## Edit`), so it becomes the story or the epic, create no copy of it, and create each child under it with its parent set (`## Create`); add no blocked-by links. For loose text, create the story, or the epic and then each child under it (AC5, AC6).
   - Rules: add "Create or edit nothing on the tracker before the person approves the draft" (AC7) and "Never create a copy of an issue that you frame again" (AC6).
-  - Output: link every issue created or edited and say which; name the duplicate found, or say none was found; say when a fallback template was used (AC8).
+  - Output: link every issue created or edited and say which; name the duplicate found, or say none was found; say when a fallback template was used (AC8); give the next step: `plan-work` on the story after one story is written, `plan-work` on each child story after an epic is written, and `plan-work` again when the input changes after a stop for a duplicate or for missing criteria, or after a decline.
 
 ## Test plan
 - Dry run, loose text "let clients export invoices as CSV", with an open issue "Export invoices as CSV" in the described search results: the first tracker call is the `## Search` command with `--state all`; the run names that issue, drafts nothing, plans no create or edit, and the report names it. With only a closed match, the run goes on (AC1, AC8).
