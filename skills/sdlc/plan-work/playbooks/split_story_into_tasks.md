@@ -7,9 +7,13 @@ State: `story to split`. The input is an open story with acceptance criteria and
 1. **Draft tasks** - From the title, body and comments of the story in the state read, draft the tasks with their blocking edges:
    - A good task:
      - It is a small, independent vertical slice A–Z. It cuts through every layer needed for one narrow outcome, so someone can deliver, use, and demo it alone even before full feature completeness.
-     - Avoid horizontal layer-only slices (such as backend-only or UI-only tasks), except for the shared foundations below.
+     - A task that covers one layer only (such as backend-only or UI-only) is allowed only as a shared foundation or a prefactoring that another task builds on.
      - One developer can build it in one context window and ship it as one PR.
      - It does not depend on a later task to be useful. It can depend on an earlier foundation or blocker through a blocking edge.
+   - Criteria:
+     - Put each acceptance criterion of the story, word for word, in exactly one task.
+     - Never split, merge or add a criterion.
+     - A shared foundation or a prefactoring may take no criterion.
    - Order:
      - Shared data model or schema foundation comes first as its own blocking task whenever multiple slices share new or changed entities, schemas, or migrations. Dependent slices block on it with native blocking links.
      - Prefactoring that makes the change easy comes first, as its own task. It changes no behaviour.
@@ -17,6 +21,8 @@ State: `story to split`. The input is an open story with acceptance criteria and
      - Add a blocking edge only when a task cannot start before the other one merges. Independent vertical slices have no edge between them and can run in parallel.
    - Task body:
      - Fill in the template at `templates.task`. If that file does not exist, use the skill's `assets/templates/task.md` and say so in the report.
+     - Put the goal under `## Goal`: what the task delivers, or for a shared foundation or a prefactoring, what it makes possible. Put its criteria under `## Acceptance criteria`, or the line `None: it prepares the tasks it blocks.` when it takes none.
+     - No title or body names a file, class, schema or build step.
      - The blocking edges are native tracker links, not text in the body.
 2. **One task?** - If the breakdown has one task, create no task, say in the report to run `to-spec` on the story, and go to SKILL.md step 6. If not, go to step 3.
 3. **Approved?** - Show the breakdown: each task's title, goal, criteria and blockers. If the person changes it, go to step 1. If the person approves, go to step 4.
