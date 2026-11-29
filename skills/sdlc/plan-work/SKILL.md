@@ -1,6 +1,6 @@
 ---
 name: plan-work
-description: Use when a brief or an issue must be planned and it is not clear which planning step comes next. Reads the tracker state of the issue (type, parent, sub-issues, blocked-by links, acceptance criteria), names the state and runs the one playbook for it - frame a raw description, create missing stories, complete a story, split a story into tasks, or report an invalid shape. Triggers - plan this work, plan this issue, ticket this, split this story, what is next for this epic. Not for writing a spec or for coding a task.
+description: Use when a brief or an issue must be planned and it is not clear which planning step comes next. Reads the tracker state of the issue (type, parent, sub-issues, blocked-by links, acceptance criteria), names the state and runs the one playbook for it - frame a raw description, create missing stories, complete a story, split a story into tasks, or report an invalid shape. Triggers - plan this work, plan this issue, which planning step is next, what is next for this epic. Not for writing a spec or for coding a task.
 argument-hint: "<description|issue>"
 ---
 
