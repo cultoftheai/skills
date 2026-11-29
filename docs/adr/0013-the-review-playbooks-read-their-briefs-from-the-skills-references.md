@@ -1,4 +1,4 @@
-# 12. The review playbooks read their briefs from the skill's references
+# 13. The review playbooks read their briefs from the skill's references
 
 ## Status
 
