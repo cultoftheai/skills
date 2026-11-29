@@ -5,7 +5,26 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
 ## Steps
 
 1. **Find the broken pairs** - From the state read, take the pair of the issue under its parent, and the pair of each sub-issue under the issue, open or closed. A pair is broken when it is not a story under an epic or a task under a story. Check every pair. Do not stop at the first broken one.
-2. **Name the shape** - Name the state as `invalid shape`. Name each broken pair as `<child> (<kind>) under <parent> (<kind>)`, with `no kind` for an issue that has none. Go to SKILL.md step 6.
+2. **Name each pair** - Name the state as `invalid shape`. Write one line for each broken pair: `<child link> (<kind>) under <parent link> (<kind>): expected <shape>. Step: <step>.` Write `no kind` for an issue that has none, and `closed` after the kind of a closed child, as in `(task, closed)`.
+   - Link: the web URL of the issue as the tracker tool gives it (GitHub `url`, which `parent` and `subIssues` carry; Linear `url`; Jira `<site>/browse/<key>`). When the state read lacks it (on GitHub, for the input issue itself), read the issue again for it. That is a read, not a change. When no URL can be had, give the number or key and say that the link is missing.
+   - Expected shape, by the kind of the child:
+     - A task: `a task under a story`.
+     - A story: `a story under an epic`.
+     - An epic: `an epic with no parent`.
+     - No kind: `a story under an epic or a task under a story`.
+   - Step: the first row that matches gives the one step of the pair. Each step, once taken, leaves a valid pair.
+
+     | # | Pair | Step |
+     | --- | --- | --- |
+     | 1 | An epic under any parent | Take it out from under its parent. |
+     | 2 | A child with no kind | Under an epic, make it a story. Under a story, make it a task. Under a task, make it a task and move it under a story. Under a parent with no kind, make the parent an epic and the child a story. |
+     | 3 | A story or a task under a parent with no kind | Make the parent an epic over a story, or a story over a task. |
+     | 4 | A task under an epic | Create a story under the epic and move the task under it. |
+     | 5 | A task under a task | Move it under a story, such as the story of its parent. |
+     | 6 | A story under a story | Make it a task of that story when it is one slice of it, else move it under an epic. |
+     | 7 | A story under a task | Move it under an epic. |
+
+     To make an issue a kind is to set its tracker type. On a tracker with no types, it is to give its body the heading of the kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
 
 ## Rules
 
