@@ -48,7 +48,7 @@ flowchart TD
 
    | # | Playbook | Matches when | File |
    | --- | --- | --- | --- |
-   | 1 | `spec` | The target is a file path that ends in `.md`, or without `--local` it is a Spec PR, or an issue that is not a PR and has a spec: `<specs.path>/<issue>-*.md`, `<task.path>/<issue>/SPEC.md`, or the issue comment starting with `## SPEC.md` when `spec.storage` is `issue_comment` | `playbooks/spec.md` |
+   | 1 | `spec` | The target is a file path that ends in `.md`. Without `--local` only, it may also be a Spec PR, or an issue that is not a PR and has a spec: `<specs.path>/<issue>-*.md`, `<task.path>/<issue>/SPEC.md`, or the issue comment starting with `## SPEC.md` when `spec.storage` is `issue_comment` | `playbooks/spec.md` |
    | 2 | `code` | `--local` is set, or `gh pr view <target>` finds a PR | `playbooks/code.md` |
 
 3. **Playbook found?** - If a row matches, go to step 4. If not, say that `review` only reviews pull requests, specs or `--local` branch diffs, and go to step 5.
