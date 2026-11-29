@@ -35,7 +35,7 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - `/setup` on a scratch repo: no label offer, no labeling, stage or size field question (AC4).
 - `/document` on an XS-sized issue skips; `/retro` reads the `## Size` line (AC6, AC7).
 - `test ! -e skills/sdlc/next` passes (AC5).
-- Gates on scratch issues with no stage labels, with `pr` delivery: `to-spec` on a task with an open Spec PR runs, and after the PR merges it stops; `implement-spec` stops before the spec merges and runs after; `design` on an L story with a merged design stops; `to-tasks` on an L story stops before its Design PR merges; each stops on a closed issue.
+- Gates on scratch issues with no stage labels, with `pr` delivery: `to-spec` on a task with an open Spec PR runs, and after the PR merges it stops; `implement-spec` stops before the spec merges and runs after; `design` on an L story with a merged design stops; `to-tasks` on an L story stops before its Design PR merges; each stops on a closed issue. With `direct` delivery: `to-spec` stops once its spec is committed on `spec/<n>-*`; `to-tasks` runs on that branch's design; with `issue_comment` storage, the `## SPEC.md` comment lets `implement-spec` run.
 - The PR description lists each removed behaviour (AC9).
 
 ## Assumptions
