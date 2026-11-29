@@ -51,7 +51,7 @@ flowchart TD
    | 1 | `code` | `--local` is set, or `gh pr view <target>` finds a PR | `playbooks/code.md` |
 
 3. **Playbook found?** - If a row matches, go to step 4. If not, say that `review` only reviews pull requests or `--local` branch diffs (use `verify-spec` for specs), and go to step 5.
-4. **Run playbook** - Read the file of the row and run its steps with the target and the flags. A `references/` path in a playbook is relative to the directory of this SKILL.md, and `<skill-dir>` is that directory.
+4. **Run playbook** - Read the file of the row and run its steps with the target and the flags. A `references/` path in a playbook is relative to the directory of this SKILL.md, and `<skill-dir>` is that directory. The `code` playbook reads `references/reviewer_brief.md` and `references/verify_brief.md`.
 5. **Report** - Give the report from the Output section.
 
 ## Rules
