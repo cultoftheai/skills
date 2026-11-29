@@ -1,4 +1,4 @@
-# 41. A framed issue is edited in place, body only
+# 1. A framed issue is edited in place, body only
 
 ## Status
 
