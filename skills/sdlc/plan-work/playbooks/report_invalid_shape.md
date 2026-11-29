@@ -12,7 +12,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
      - A story: `a story under an epic`.
      - An epic: `an epic with no parent`.
      - No kind: `a story under an epic or a task under a story`.
-   - Step: the first row that matches gives the one step of the pair. Each step, once taken, leaves a valid pair.
+   - Step: the first row that matches gives the one step of the pair. Each step, once taken, leaves that pair valid. It can break another pair, such as the pair of the changed issue under its own parent. The next run of `plan-work` names that pair.
 
      | # | Pair | Step |
      | --- | --- | --- |
@@ -25,6 +25,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
      | 7 | A story under a task | Move it under an epic. |
 
      To make an issue a kind is to set its tracker type: the value of `issue.types` for that kind, or of `subtask` for a task under a story. Where SKILL.md step 2 takes the kind from the body (a tracker with no types, or a type that two kinds share), it is also to give its body the heading of the kind and take out the heading of any other kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
+   - Conflict: when the steps of two lines make one issue two different kinds, add one line after them: `Conflict: <issue link> is made a <kind> in one step and a <kind> in another. Take one of the two steps, then run plan-work again.`
 3. **Report** - Add the line `Nothing was changed on the tracker.` and the next step: take the steps, then run `plan-work` on the issue again. Go to SKILL.md step 6.
 
 ## Rules
@@ -34,4 +35,4 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
 
 ## Output
 
-- For the report: the state `invalid shape`, one line for each broken pair, the line `Nothing was changed on the tracker.`, and the next step.
+- For the report: the state `invalid shape`, one line for each broken pair, a conflict line for each issue that two steps make two kinds, the line `Nothing was changed on the tracker.`, and the next step.
