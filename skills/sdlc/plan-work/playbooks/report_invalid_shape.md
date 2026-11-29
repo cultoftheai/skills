@@ -24,7 +24,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
      | 6 | A story under a story | Make it a task of that story when it is one slice of it, else move it under an epic. |
      | 7 | A story under a task | Move it under an epic. |
 
-     To make an issue a kind is to set its tracker type: the value of `issue.types` for that kind, or of `subtask` for a task under a story. On a tracker with no types, it is to give its body the heading of the kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
+     To make an issue a kind is to set its tracker type: the value of `issue.types` for that kind, or of `subtask` for a task under a story. Where SKILL.md step 2 takes the kind from the body (a tracker with no types, or a type that two kinds share), it is also to give its body the heading of the kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
 3. **Report** - Add the line `Nothing was changed on the tracker.` and the next step: take the steps, then run `plan-work` on the issue again. Go to SKILL.md step 6.
 
 ## Rules
