@@ -4,7 +4,7 @@ State: `raw description`. The input is loose text, or an issue with no kind that
 
 ## Steps
 
-1. **Find duplicates** - Search open and closed issues for the key terms of the input, as the tracker reference says. Skip the issue that you frame again.
+1. **Find duplicates** - Before you draft or write anything, search open and closed issues for the key terms of the input, as `## Search` in the tracker reference says. Skip the issue that you frame again.
 2. **Duplicate?** - An open issue with the same outcome is a duplicate. If there is one, name it and go to SKILL.md step 6. If not, go to step 3.
 3. **Ask questions** - Suggest a depth from the input: light (1 to 5 questions), medium (6 to 10) or deep (more than 10). Ask the person to confirm or change it. Then ask questions up to that depth, only those whose answer changes the scope or an acceptance criterion. Stop early when no open question changes the scope. Read the code only to learn how the system behaves now, never to design.
 4. **Write the story** - Decide between one story and an epic, and write the issue bodies:
