@@ -20,15 +20,15 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - `to-spec/SKILL.md` description, args, steps 2, 3, 9 and Output; `references/delivery.md` Spec PR and Direct delivery bullets: no stage, no "keep `ready`".
 - `design/SKILL.md` description, args, steps 2, 3, 9 and Output; `references/delivery.md` Design PR and Direct delivery bullets.
 - `implement-spec/SKILL.md` description, args, step 2 and Output (no "task `in-progress`").
-- `open-pr/SKILL.md` step 5: drop the `review` stage sentence.
-- `merge-pr/SKILL.md` step 5 and Output; `references/after_merge.md`: delete `## Stage`. The cleanup runs for a Code PR that closes issues, not one that "set `done`".
+- `open-pr/SKILL.md` description ("moves the issue to review") and step 5: drop the `review` stage.
+- `merge-pr/SKILL.md` step 5 and Output ("the stage set on each issue"); `references/after_merge.md`: delete `## Stage` and the "skips a stage that is set" sentence. The cleanup runs for a Code PR that closes issues, not one that "set `done`".
 - `document/SKILL.md` gh dependency, steps 2 and 3: XS from the task's `## Size` line, or its parent story's when the task has none.
 - `retro/SKILL.md` gh dependency and step 6: compare the task's `## Size` line (or its parent story's) with the merged PR.
-- `setup/SKILL.md`: delete step 7 (Offer labels), renumber, drop "labels" from the gh dependency and Output. `references/trackers.md`: drop the `issue.stages` and `issue.size_field` fills, the label lines and the label table. `references/walkthrough.md`: drop `guides.labeling`, `issue.stages`, `issue.size_field`; `issue.estimation` defaults to `tshirt` with no `gh label list`. `auto_mode.md`: drop labels.
+- `setup/SKILL.md`: description without stage and size labels, step 3 without `issue.stages` and `issue.size_field`, delete step 7 (Offer labels), renumber, drop "labels" from the gh dependency and Output. `references/trackers.md`: drop the `issue.stages` and `issue.size_field` fills, the label lines and the label table. `references/walkthrough.md`: drop `guides.labeling`, `issue.stages`, `issue.size_field`; `issue.estimation` defaults to `tshirt` with no `gh label list`, and its question says "sizes XS to XL", not "size labels". `auto_mode.md`: drop labels.
 - `README.md`: setup step and migration note without labels, `implement-spec` row without "shaped". Delete `LABELING.md`. Set `guides.labeling` to `null` in this repo's `.sdlc/settings.json`.
 
 ## Test plan
-- ``grep -rnE 'label|issue\.stages|size_field|`(ready|shaped|in-progress|blocked)`' skills README.md --exclude=settings.json`` lists only `create-skill` flow-graph node-label rules, research's "Label findings" and `document` rule 4 (AC1-4, AC8).
+- ``grep -rnE 'label|issue\.stages|size_field|`(ready|shaped|in-progress|review|done|blocked)` stage|stage (is set|set on|to)|set the stage|moves the issue' skills README.md --exclude=settings.json`` lists only `create-skill` flow-graph node-label rules, research's "Label findings" and `document` rule 4 (AC1-4, AC8).
 - `/to-ticket`, `/to-tasks`, `/to-spec`, `/design`, `/implement-spec` on a scratch GitHub issue: its labels match before and after (AC1). One resize updates only the `## Size` line.
 - Read the Jira and Linear `tracker_*.md`: no status, estimate or label write is left (AC2).
 - `/setup` on a scratch repo: no label offer, no labeling, stage or size field question (AC4).
