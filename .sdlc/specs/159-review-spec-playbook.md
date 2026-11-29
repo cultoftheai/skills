@@ -1,7 +1,7 @@
 # Spec: Fold verify-spec into review as the spec playbook
 
 Task: #159. Story: none (the task sits directly under epic #151). Epic: #151.
-Written against `158-review-playbooks` (Code PR #196 of #158) at 3952c28.
+Written against `main` at d7d081a (after #158 and #157 merged).
 
 ## Data shape
 - No type, record or setting changes. `review` keeps its name, flags, dependencies and the `code` row; `verify-spec` stops being a skill.
@@ -27,15 +27,14 @@ Written against `158-review-playbooks` (Code PR #196 of #158) at 3952c28.
 ## Test plan
 - `test ! -e` on `skills/sdlc/verify-spec`, `.agents/skills/verify-spec` and `.claude/skills/verify-spec`; `claude plugin validate skills/sdlc` passes and lists no `sdlc:verify-spec`; `grep -rn verify-spec` outside `.sdlc/specs/` and `.sdlc/task/` finds only the README "Renamed skills" row (AC4).
 - `ls skills/sdlc/review/playbooks` lists `code.md` and `spec.md`, neither with frontmatter; the create-skill lint rules hold for `review/SKILL.md`, and each `references/` path named in it exists (AC1).
-- A script compares `verify-spec/SKILL.md` steps 1 to 7 at 3952c28 with `spec.md` steps 1 to 7: the only differences are the edits allowed in Seam; `git diff -M --stat` shows `spec_brief.md` as a 100% rename (AC2).
+- A script compares `verify-spec/SKILL.md` steps 1 to 7 at d7d081a with `spec.md` steps 1 to 7: the only differences are the edits allowed in Seam; `git diff -M --stat` shows `spec_brief.md` as a 100% rename (AC2).
 - A fresh agent dry-runs the router from the branch: a spec path (with and without `--local`), a Spec PR and an issue with a spec select `spec`; a Code PR, the spec cleanup PR #197 and `<task> --local` select `code`; a number that is neither a PR nor an issue with a spec gets the no-match message (AC1).
 - A real run of `review <spec-path> --local` verifies this spec with a fresh verifier and posts nothing; a real run on a Spec PR posts one `[spec]` comment review (AC1, AC2).
 - `grep -n -E 'git commit|git push|gh issue create|resolveReviewThread|--add-label' skills/sdlc/review/playbooks/spec.md` finds nothing, and its Rules forbid commit, opening an issue and resolving a thread (AC3).
-- `git diff --stat origin/158-review-playbooks...HEAD` touches only the files listed here.
+- `git diff --stat origin/main...HEAD` touches only the files listed here.
 
 ## Assumptions
 - Autonomous run (owner's order): the choices a person would make are the most conservative reading of #159.
-- Stacked delivery (orchestrator decision): the spec branch starts from `origin/158-review-playbooks`, not `origin/main`, so its diff holds only this task.
 - An issue number still names a spec, as `verify-spec <issue>` did, but only without `--local`. `review <task> --local` is the local code review that `implement-spec` runs, so a number with `--local` must stay a `code` task; `verify-spec <issue> --local` becomes `review <spec-path>` (a path never resolves to a PR, so it is verified locally with or without `--local`). Step 2 of `spec.md` stays word for word: its "for an issue number" branch still runs for an issue without `--local` that is not a PR.
 - `--level` and `--verify` do not apply to `spec` (`verify-spec` had neither); a Spec PR selects `spec` with any flag.
 - `verify-spec` mentions in shipped specs and task records under `.sdlc/specs/` and `.sdlc/task/` are history and stay; `code.md` already leaves `[spec]` reviews out of its round count and is not changed.
