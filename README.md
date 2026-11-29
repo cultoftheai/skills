@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, to-ticket, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, plan-work, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -32,7 +32,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 ## How we use it
 
 1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json` and adds the templates.
-2. Give a raw request to `/sdlc:to-ticket`. It writes the story.
+2. Give a raw request to `/sdlc:plan-work`. It writes the story.
 3. Run each next skill directly, for example `/sdlc:review 42`.
 
 People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge (unless `--auto`). In a solo-maintainer repository, `merge-pr --auto` also counts as the PR approval and records that on the PR.
@@ -41,12 +41,11 @@ People stay in the loop at these points: they approve the story, approve the PR,
 
 ```mermaid
 flowchart LR
-    setup([setup]) --> toTicket[to-ticket<br/>story]
+    setup([setup]) --> planWork[plan-work<br/>stories, tasks]
     fix([fix, no ticket]) --> implementSpec
 
-    toTicket -->|epic| toTicket
-    toTicket --> toTasks[to-tasks<br/>tasks]
-    toTasks --> toSpec[to-spec<br/>SPEC.md]
+    planWork -->|epic| planWork
+    planWork --> toSpec[to-spec<br/>SPEC.md]
     toSpec --> implementSpec[implement-spec]
 
     implementSpec --> localreview[review --local<br/>ultra, fresh subagent]
@@ -61,7 +60,7 @@ flowchart LR
     review -->|clean| document[document<br/>docs + ADR]
     document --> mergePr[merge-pr<br/>merge]
     mergePr --> retro[retro]
-    retro -->|next task| toTicket
+    retro -->|next task| planWork
 
     subgraph helpers [Helpers used by other skills]
         orchestrator[orchestrator<br/>subagent rules]
@@ -75,9 +74,7 @@ flowchart LR
 | Skill | Use it when |
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
-| `plan-work` | A brief or an issue must be planned and you do not know which planning step comes next. Names the tracker state and runs the one playbook for it. |
-| `to-ticket` | A raw request must become a story, or an epic of stories. |
-| `to-tasks` | A story must be split into tasks, one PR each. |
+| `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
 | `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
 | `verify-spec` | A spec or its PR needs a check from a fresh context. |
 | `implement-spec` | A task with a merged spec, or a fix with no ticket, must be coded. Runs the local review before `qa`. |
@@ -88,7 +85,7 @@ flowchart LR
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
-| `research` | `to-ticket` or `to-spec` needs a fact from outside the code. |
+| `research` | `plan-work` or `to-spec` needs a fact from outside the code. |
 | `root-cause` | Something breaks and you are about to fix it. |
 | `orchestrator` | A skill hands work to a subagent. |
 | `create-skill` | You want to add a new skill to this repository. |
@@ -111,14 +108,16 @@ flowchart LR
 
 The kind comes from `issue.types`. When the type gives no single kind (Linear, an issue with no type, a type that two kinds share), it comes from the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task.
 
-The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for each state. They have no frontmatter and no slash command, and are not skills. `plan-work` also ships the epic, story and task templates, so `setup` offers them with or without `to-ticket` and `to-tasks`.
+The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for each state. They have no frontmatter and no slash command, and are not skills. `plan-work` also ships the epic, story and task templates, so `setup` offers them.
 
 ## Renamed skills
 
 | Old name | New name |
 | --- | --- |
-| `frame` | `to-ticket` |
-| `slice` | `to-tasks` |
+| `frame` | `plan-work` |
+| `slice` | `plan-work` |
+| `to-ticket` | `plan-work` |
+| `to-tasks` | `plan-work` |
 | `shape` | `to-spec` |
 | `build` | `implement-spec` |
 | `prove` | `qa` |
