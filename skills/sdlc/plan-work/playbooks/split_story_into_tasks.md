@@ -25,14 +25,16 @@ State: `story to split`. The input is an open story with acceptance criteria and
      - The blocking edges are native tracker links, not text in the body.
    - Check: before step 2, check that every criterion of the story is in exactly one task and no task has a criterion that the story lacks, that each task that covers one layer only is a shared foundation or a prefactoring that blocks another task, and that each blocking edge joins two tasks where one cannot start before the other merges. Redraft until all of them hold.
 2. **One task?** - If the breakdown has one task, create no task, say in the report to run `to-spec` on the story, and go to SKILL.md step 6. If not, go to step 3.
-3. **Approved?** - Show the breakdown: each task's title, goal, criteria and blockers. If the person changes it, go to step 1. If the person approves, go to step 4.
-4. **Create tasks** - Create the tasks under the story in blocking order, so that each blocker exists first, each with its blocking links. Do this as the tracker reference says. Go to SKILL.md step 6.
+3. **Approved?** - Show the breakdown: each task's title, goal, criteria and blockers, with each blocker named by its title. If the person changes it, go to step 1. If the person declines it, create nothing, say in the report that the breakdown was declined, and go to SKILL.md step 6. If the person approves, go to step 4.
+4. **Create tasks** - Create each task as a sub-issue of the story, with the type of the `subtask` kind and its blocked-by links, as `## Create` in the tracker reference says. Create the blockers first, so that each blocker exists before the tasks it blocks. Keep the link of each new task for the report. If a create fails, create no more tasks. Go to SKILL.md step 6.
 
 ## Rules
 
-1. Never write how to build a task. That is the spec, and `to-spec` writes it when the task is picked up.
-2. Put each acceptance criterion of the story in exactly one task.
+1. Never write how to build a task: no files, class names, schema or steps. That is the spec, and `to-spec` writes it when the task is picked up.
+2. Put each acceptance criterion of the story in exactly one task, and add no criterion that the story lacks.
+3. Create nothing on the tracker before the person approves the breakdown.
 
 ## Output
 
-- Task sub-issues of the story, with native blocking links, and for the report: each task with its blockers, or the one-task result.
+- Task sub-issues of the story, with native blocked-by links.
+- For the report: each task with its link and its blockers, or the one-task result, or the declined breakdown, or after a failed create the tasks created with their links and the tasks not created with their criteria. Name the fallback template when it was used. Give the next step: `to-spec` on each task, `to-spec` on the story for one task, or `plan-work` on the story again after a decline.
