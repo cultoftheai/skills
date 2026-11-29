@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: Use when a skill or a long session is about to hand work to a subagent, or wants a fresh view on its own output. Decides when to delegate, how to brief a worker, what the worker returns and who checks the result. Triggers - delegate this, use a subagent, run workers in parallel, get a fresh context. Not for picking the next workflow skill, which is what next does.
+description: Use when a skill or a long session is about to hand work to a subagent, or wants a fresh view on its own output. Decides when to delegate, how to brief a worker, what the worker returns and who checks the result. Triggers - delegate this, use a subagent, run workers in parallel, get a fresh context. Not for picking the next workflow skill.
 type: principle
 ---
 
