@@ -44,7 +44,7 @@ flowchart TD
 
 1. **Load settings** - If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `issue.*` and `templates.task`. Read the reference for `issue.tracker`: `references/tracker_github.md`, `references/tracker_jira.md` or `references/tracker_linear.md`. If `--auto` is passed, read `references/auto_mode.md`.
 2. **Read the story** - Read the story with its title, body, state and comments, as the tracker reference says.
-3. **Can to-tasks?** - The story must be open. If it is not, go to step 8 and name the cause. If not, go to step 4.
+3. **Can to-tasks?** - The story must be open. If it is open, go to step 4. If not, go to step 8 and name the cause.
 4. **Draft tasks** - Read `references/slicing.md` and draft the tasks with their blocking edges.
 5. **One task?** - If the breakdown has one task, create no task, say in the report to run `to-spec` on the story, and go to step 8. If not, go to step 6.
 6. **Approved?** - Show the breakdown: each task's title, goal, criteria and blockers. If the person changes it, go to step 4. If the person approves, go to step 7.
