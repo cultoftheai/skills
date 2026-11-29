@@ -38,10 +38,10 @@ pr() {
            reviewThreads: {nodes: $o.threads}}')"
 }
 
-# Fail the test when the ship gates output does not lead to the expected line after a failed ship of PR #9.
+# Fail the test when the ship_gates.sh output does not lead to the expected line after a failed merge-pr of PR #9.
 assert_gate() {
     fake_gates "$1"
-    assert_eq "$(next_line 9 --after ship --result fail)" "$2"
+    assert_eq "$(next_line 9 --after merge-pr --result fail)" "$2"
 }
 
 test_missing_settings_points_to_setup() {
@@ -52,19 +52,19 @@ test_missing_settings_points_to_setup() {
 
 test_auto_is_added_to_commands_and_waits() {
     issue 5 in-progress
-    assert_eq "$(next_line 5 --after qa --auto)" "Next: /sdlc:submit 5 --auto"
+    assert_eq "$(next_line 5 --after qa --auto)" "Next: /sdlc:open-pr 5 --auto"
     pr 9 5
     fake_gates "approval: fail - no approval from a person"
-    assert_eq "$(next_line 9 --after ship --result fail --auto)" \
-        "Next: wait for a person to approve PR #9 (no approval from a person), then run /sdlc:ship 9 --auto"
+    assert_eq "$(next_line 9 --after merge-pr --result fail --auto)" \
+        "Next: wait for a person to approve PR #9 (no approval from a person), then run /sdlc:merge-pr 9 --auto"
 }
 
 test_codex_form_from_flag_and_environment() {
     issue 5 in-progress
-    assert_eq "$(next_line 5 --after qa --harness codex)" 'Next: $submit 5'
-    assert_eq "$(CODEX_SANDBOX=seatbelt "$SH" "$NEXT_STEP" 5 --after qa)" 'Next: $submit 5'
-    assert_eq "$(CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after qa)" "Next: /sdlc:submit 5"
-    assert_eq "$(SDLC_HARNESS=codex CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after qa)" 'Next: $submit 5'
+    assert_eq "$(next_line 5 --after qa --harness codex)" 'Next: $open-pr 5'
+    assert_eq "$(CODEX_SANDBOX=seatbelt "$SH" "$NEXT_STEP" 5 --after qa)" 'Next: $open-pr 5'
+    assert_eq "$(CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after qa)" "Next: /sdlc:open-pr 5"
+    assert_eq "$(SDLC_HARNESS=codex CLAUDECODE=1 "$SH" "$NEXT_STEP" 5 --after qa)" 'Next: $open-pr 5'
 }
 
 test_bad_arguments_exit_2() {
@@ -76,7 +76,7 @@ test_bad_arguments_exit_2() {
 
 test_hash_ref_is_a_number() {
     issue 5 in-progress
-    assert_eq "$(next_line '#5' --after qa)" "Next: /sdlc:submit 5"
+    assert_eq "$(next_line '#5' --after qa)" "Next: /sdlc:open-pr 5"
 }
 
 test_unknown_number_prints_a_next_line_and_exits_1() {
@@ -179,20 +179,20 @@ test_after_prove() {
     issue 5 in-progress
     pr 9 5
     pr 10 - '{body: "small fix"}'
-    assert_eq "$(next_line 5 --after qa --result pass)" "Next: /sdlc:submit 5"
-    assert_eq "$(next_line - --after qa --result pass)" "Next: /sdlc:submit"
+    assert_eq "$(next_line 5 --after qa --result pass)" "Next: /sdlc:open-pr 5"
+    assert_eq "$(next_line - --after qa --result pass)" "Next: /sdlc:open-pr"
     assert_eq "$(next_line 5 --after qa --result fail)" "Next: /sdlc:implement-spec 5"
     assert_eq "$(next_line - --after qa --result fail)" 'Next: /sdlc:implement-spec "<the edit in words>"'
     assert_eq "$(next_line 9 --after qa --result pass)" "Next: /sdlc:document 5"
-    assert_eq "$(next_line 10 --after qa --result pass)" "Next: /sdlc:ship 10"
+    assert_eq "$(next_line 10 --after qa --result pass)" "Next: /sdlc:merge-pr 10"
     assert_eq "$(next_line 9 --after qa --result fail)" "Next: /sdlc:implement-spec 5"
     assert_eq "$(next_line 10 --after qa --result fail)" 'Next: /sdlc:implement-spec "<the edit in words>"'
 }
 
-test_after_submit() {
-    assert_eq "$(next_line 9 --after submit)" "Next: /sdlc:review 9"
-    assert_eq "$(next_line 5 --after submit --result fail)" "Next: /sdlc:qa 5"
-    assert_eq "$(next_line - --after submit --result fail)" "Next: /sdlc:qa"
+test_after_open_pr() {
+    assert_eq "$(next_line 9 --after open-pr)" "Next: /sdlc:review 9"
+    assert_eq "$(next_line 5 --after open-pr --result fail)" "Next: /sdlc:qa 5"
+    assert_eq "$(next_line - --after open-pr --result fail)" "Next: /sdlc:qa"
 }
 
 test_after_review_of_a_pr() {
@@ -236,7 +236,7 @@ test_after_review_of_a_local_review() {
 test_after_verify_spec() {
     pr 12 - '{body: "Spec for #5"}'
     pr 13 - '{body: "Design for #87", requests: ["alice"]}'
-    assert_eq "$(next_line 12 --after verify-spec --result pass)" "Next: /sdlc:ship 12"
+    assert_eq "$(next_line 12 --after verify-spec --result pass)" "Next: /sdlc:merge-pr 12"
     assert_eq "$(next_line 12 --after verify-spec --result fail)" "Next: /sdlc:handle-review 12"
     assert_eq "$(next_line 13 --after verify-spec --result pass)" \
         "Next: wait for review from @alice on PR #13, then run /sdlc:next 13"
@@ -254,28 +254,28 @@ test_after_handle_review() {
 }
 
 test_after_document() {
-    assert_eq "$(next_line 9 --after document)" "Next: /sdlc:ship 9"
+    assert_eq "$(next_line 9 --after document)" "Next: /sdlc:merge-pr 9"
 }
 
-test_after_ship_pass() {
+test_after_merge_pr_pass() {
     pr 9 5 '{state: "MERGED"}'
     pr 7 - '{state: "MERGED"}'
     issue 30 ready,size:M
     fake_ready 30
-    assert_eq "$(next_line 9 --after ship --result pass)" "Next: /sdlc:retro 5"
-    assert_eq "$(next_line 7 --after ship --result pass)" "Next: /sdlc:to-tasks 30"
+    assert_eq "$(next_line 9 --after merge-pr --result pass)" "Next: /sdlc:retro 5"
+    assert_eq "$(next_line 7 --after merge-pr --result pass)" "Next: /sdlc:to-tasks 30"
 }
 
-test_after_ship_fail_names_the_gate() {
+test_after_merge_pr_fail_names_the_gate() {
     pr 9 5
     assert_gate "threads: fail - 1 unanswered: url" "Next: /sdlc:handle-review 9"
     assert_gate "qa: fail - no Official QA comment found; run qa 9 first" "Next: /sdlc:qa 9"
-    assert_gate "qa: fail - local HEAD a is not the PR head b" "Next: check out the head of PR #9, then run /sdlc:ship 9"
-    assert_gate "checks: fail - failed: lint" "Next: fix the failed checks on PR #9 (failed: lint), then run /sdlc:ship 9"
+    assert_gate "qa: fail - local HEAD a is not the PR head b" "Next: check out the head of PR #9, then run /sdlc:merge-pr 9"
+    assert_gate "checks: fail - failed: lint" "Next: fix the failed checks on PR #9 (failed: lint), then run /sdlc:merge-pr 9"
     assert_gate "approval: fail - no approval from a person" \
-        "Next: wait for a person to approve PR #9 (no approval from a person), then run /sdlc:ship 9"
-    assert_gate "checks: fail - pending: test" "Next: wait for CI on PR #9 (pending: test), then run /sdlc:ship 9"
-    assert_gate "approval: pass - approved by alice" "Next: /sdlc:ship 9"
+        "Next: wait for a person to approve PR #9 (no approval from a person), then run /sdlc:merge-pr 9"
+    assert_gate "checks: fail - pending: test" "Next: wait for CI on PR #9 (pending: test), then run /sdlc:merge-pr 9"
+    assert_gate "approval: pass - approved by alice" "Next: /sdlc:merge-pr 9"
 }
 
 test_after_retro() {
@@ -297,7 +297,7 @@ test_route_issue_stages() {
     assert_eq "$(next_line 2)" "Next: wait until a person unblocks #2, then run /sdlc:next 2"
     assert_eq "$(next_line 3)" "Next: /sdlc:implement-spec 3"
     assert_eq "$(next_line 4)" "Next: /sdlc:implement-spec 4"
-    assert_eq "$(next_line 5)" "Next: /sdlc:submit 5"
+    assert_eq "$(next_line 5)" "Next: /sdlc:open-pr 5"
     assert_eq "$(next_line 6)" "Next: /sdlc:to-spec 8"
 }
 
@@ -323,12 +323,12 @@ test_route_pull_request_states() {
     pr 14 - '{state: "CLOSED"}'
     assert_eq "$(next_line 4)" "Next: /sdlc:review 9"
     assert_eq "$(next_line 10)" "Next: /sdlc:handle-review 10"
-    assert_eq "$(next_line 11)" "Next: /sdlc:ship 11"
+    assert_eq "$(next_line 11)" "Next: /sdlc:merge-pr 11"
     assert_eq "$(next_line 12)" "Next: wait for review from @alice on PR #12, then run /sdlc:next 12"
     assert_eq "$(next_line 13)" "Next: /sdlc:qa 13"
     assert_eq "$(next_line 16)" "Next: /sdlc:document 4"
     assert_eq "$(next_line 17)" "Next: /sdlc:verify-spec 17"
-    assert_eq "$(next_line 18)" "Next: /sdlc:ship 18"
+    assert_eq "$(next_line 18)" "Next: /sdlc:merge-pr 18"
     assert_eq "$(next_line 19)" "Next: /sdlc:review 19"
     assert_eq "$(next_line 14)" "Next: reopen PR #14 or open a new one, then run /sdlc:next 14"
 }
@@ -343,16 +343,16 @@ solo_repo() {
     fake_collaborators '[{"login":"dev","type":"User","permissions":{"push":true}},{"login":"dependabot","type":"Bot","permissions":{"push":true}},{"login":"reader","type":"User","permissions":{"push":false,"pull":true}}]'
 }
 
-test_solo_approved_prs_route_to_ship() {
+test_solo_approved_prs_route_to_merge_pr() {
     solo_repo
     pr 20 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment("LGTM")]}'
     pr 21 - '{body: "Spec for #4", reviews: [review("COMMENTED"; "dev"; "User")], requests: ["alice"], comments: [comment("/approve")]}'
     pr 22 - '{body: "Design for #87", reviews: [review("COMMENTED"; "dev"; "User")], requests: ["alice"], comments: [comment("Approved!")]}'
-    assert_eq "$(next_line 20)" "Next: /sdlc:ship 20"
-    assert_eq "$(next_line 21)" "Next: /sdlc:ship 21"
-    assert_eq "$(next_line 22)" "Next: /sdlc:ship 22"
-    assert_eq "$(next_line 21 --after verify-spec --result pass)" "Next: /sdlc:ship 21"
-    assert_eq "$(next_line 22 --after verify-spec --result pass)" "Next: /sdlc:ship 22"
+    assert_eq "$(next_line 20)" "Next: /sdlc:merge-pr 20"
+    assert_eq "$(next_line 21)" "Next: /sdlc:merge-pr 21"
+    assert_eq "$(next_line 22)" "Next: /sdlc:merge-pr 22"
+    assert_eq "$(next_line 21 --after verify-spec --result pass)" "Next: /sdlc:merge-pr 21"
+    assert_eq "$(next_line 22 --after verify-spec --result pass)" "Next: /sdlc:merge-pr 22"
 }
 
 test_solo_approval_uses_the_review_prefix() {
@@ -360,7 +360,7 @@ test_solo_approval_uses_the_review_prefix() {
     printf '{"review":{"prefix":":bot:"}}\n' > .sdlc/settings.json
     pr 20 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment(":bot: [approval] approved in chat by @dev")]}'
     pr 21 4 '{reviews: [review("COMMENTED"; "dev"; "User")], comments: [comment(":robot: [approval] approved in chat by @dev")]}'
-    assert_eq "$(next_line 20)" "Next: /sdlc:ship 20"
+    assert_eq "$(next_line 20)" "Next: /sdlc:merge-pr 20"
     assert_eq "$(next_line 21)" "Next: /sdlc:qa 21"
 }
 
@@ -372,9 +372,9 @@ test_solo_prs_without_approval_keep_their_route() {
     pr 23 - '{body: "Design for #87", reviews: [review("COMMENTED"; "dev"; "User")]}'
     assert_eq "$(next_line 20)" "Next: /sdlc:qa 20"
     assert_eq "$(next_line 21)" "Next: /sdlc:document 4"
-    assert_eq "$(next_line 4 --after document)" "Next: /sdlc:ship 4"
-    assert_eq "$(next_line 22)" "Next: /sdlc:ship 22"
-    assert_eq "$(next_line 23 --after verify-spec --result pass)" "Next: /sdlc:ship 23"
+    assert_eq "$(next_line 4 --after document)" "Next: /sdlc:merge-pr 4"
+    assert_eq "$(next_line 22)" "Next: /sdlc:merge-pr 22"
+    assert_eq "$(next_line 23 --after verify-spec --result pass)" "Next: /sdlc:merge-pr 23"
 }
 
 test_blocking_reviews_stop_solo_approval() {
@@ -412,18 +412,18 @@ test_two_writers_keep_the_current_routes() {
     assert_eq "$(gh_calls 'api repos')" ""
 }
 
-test_after_ship_fail_asks_the_solo_maintainer_to_approve() {
+test_after_merge_pr_fail_asks_the_solo_maintainer_to_approve() {
     pr 9 5
     assert_gate "approval: fail - no solo approval from dev" \
-        "Next: approve PR #9 (no solo approval from dev), then run /sdlc:ship 9"
+        "Next: approve PR #9 (no solo approval from dev), then run /sdlc:merge-pr 9"
     assert_gate "$(printf 'approval: fail - no solo approval from dev\nchecks: fail - pending: test')" \
-        "Next: wait for CI on PR #9 (pending: test), then run /sdlc:ship 9"
+        "Next: wait for CI on PR #9 (pending: test), then run /sdlc:merge-pr 9"
     assert_gate "$(printf 'approval: fail - no approval from a person\nchecks: fail - pending: test')" \
-        "Next: wait for a person to approve PR #9 (no approval from a person), then run /sdlc:ship 9"
+        "Next: wait for a person to approve PR #9 (no approval from a person), then run /sdlc:merge-pr 9"
     assert_gate "approval: fail - changes requested by lead" \
-        "Next: wait for a person to approve PR #9 (changes requested by lead), then run /sdlc:ship 9"
+        "Next: wait for a person to approve PR #9 (changes requested by lead), then run /sdlc:merge-pr 9"
     assert_gate "approval: fail - GitHub review decision is REVIEW_REQUIRED" \
-        "Next: wait for a person to approve PR #9 (GitHub review decision is REVIEW_REQUIRED), then run /sdlc:ship 9"
+        "Next: wait for a person to approve PR #9 (GitHub review decision is REVIEW_REQUIRED), then run /sdlc:merge-pr 9"
 }
 
 test_person_approval_uses_latest_reviews_and_blocking_reviews() {

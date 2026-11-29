@@ -1,6 +1,6 @@
 ---
-name: submit
-description: Use when a built and locally proven change is ready for review and needs a pull request. Checks that self-qa.md holds a pass for the head commit and no ephemeral work files are in the diff, then opens a clean Code PR with the goal, spec link, visual, evidence, risk and Closes #N, and moves the issue to review. Triggers - open the PR, submit the task, create a pull request. Not for reviewing a PR or running QA.
+name: open-pr
+description: Use when a built and locally proven change is ready for review and needs a pull request. Checks that self-qa.md holds a pass for the head commit and no ephemeral work files are in the diff, then opens a clean Code PR with the goal, spec link, visual, evidence, risk and Closes #N, and moves the issue to review. Triggers - open the PR, open a PR for the task, create a pull request. Not for reviewing a PR or running QA.
 argument-hint: "[task] [--auto]"
 ---
 
@@ -45,8 +45,8 @@ flowchart TD
 3. **Evidence for head?** - Verify that zero files under `<work.path>/` (or `self-review.md` / `self-qa.md`) appear in `git diff --name-only origin/<default_branch>...HEAD` or staged changes, then run `sh .sdlc/scripts/qa_check.sh <work-folder>`. If the diff is clean of ephemeral work files and `qa_check.sh` exits 0, go to step 4. If not, go to step 6.
 4. **Write body** - Fill `assets/pr_body.md` in a temporary file outside the repository (never commit it). Take the evidence from the newest run in `<work-folder>/self-qa.md`. Keep the `Local review: ran before QA.` line only when `<work-folder>/self-review.md` exists, its `Status` is `passed`, and its `Reviewed` commit is `HEAD` or an ancestor of `HEAD` (`git merge-base --is-ancestor <reviewed> HEAD`); remove it in every other case. Include `Spec: <spec-path>` when a spec file exists, and leave out `Closes #<task>` for XS work.
 5. **Open PR** - Run `git push -u origin HEAD`. Run `gh pr create --base <default_branch> --body-file <tmp-file>` with an imperative title. Then run `sh .sdlc/scripts/stage.sh <task> review`, except for XS work. Go to step 7.
-6. **Stop** - Open no PR. Say why: no settings, tracked/committed ephemeral files under `<work.path>/`, or the reason that `qa_check.sh` printed. Print `Next: /setup` when the settings are missing. If ephemeral files under `<work.path>/` are tracked or committed, print `Next: remove <work.path>/ files from git, then run /sdlc:submit <task>` (omitting `<task>` for XS, using `$submit` in Codex, with `--auto` when passed). If not, run `sh .sdlc/scripts/next_step.sh <task or -> --after submit --result fail`, with `--auto` when this run has it, and print its output as the last line.
-7. **Hand off** - Run `sh .sdlc/scripts/next_step.sh <pr> --after submit`, with `--auto` when this run has it. Print its output as the last line.
+6. **Stop** - Open no PR. Say why: no settings, tracked/committed ephemeral files under `<work.path>/`, or the reason that `qa_check.sh` printed. Print `Next: /setup` when the settings are missing. If ephemeral files under `<work.path>/` are tracked or committed, print `Next: remove <work.path>/ files from git, then run /sdlc:open-pr <task>` (omitting `<task>` for XS, using `$open-pr` in Codex, with `--auto` when passed). If not, run `sh .sdlc/scripts/next_step.sh <task or -> --after open-pr --result fail`, with `--auto` when this run has it, and print its output as the last line.
+7. **Hand off** - Run `sh .sdlc/scripts/next_step.sh <pr> --after open-pr`, with `--auto` when this run has it. Print its output as the last line.
 
 ## Rules
 

@@ -7,7 +7,7 @@
 # Usage: on_merge.sh <pr>
 #
 # Run from the repository root by .github/workflows/sdlc-on-merge.yml when a PR is merged, and
-# by ship when that workflow is not installed. Calls the sibling script stage.sh and makes the
+# by merge-pr when that workflow is not installed. Calls the sibling script stage.sh and makes the
 # cleanup commit in a temporary git worktree, so a second run is safe. The cleanup is skipped
 # without .sdlc/settings.json, when nothing matches on the base branch, or when the cleanup PR
 # is already open.

@@ -27,7 +27,7 @@ set -u
 
 HERE=$(dirname "$0")
 SETTINGS=.sdlc/settings.json
-SKILLS='setup to-ticket design to-tasks to-spec implement-spec qa submit review verify-spec handle-review document ship retro'
+SKILLS='setup to-ticket design to-tasks to-spec implement-spec qa open-pr review verify-spec handle-review document merge-pr retro'
 DEFAULT_REVIEW_PREFIX=':robot:'
 DEFAULT_SPECS_PATH=.sdlc/specs
 DEFAULT_WORK_PATH=.sdlc/work
@@ -294,7 +294,7 @@ route_stage() {
     elif [ "$2" = in-progress ]; then
         skill implement-spec "$issue_number"
     else
-        skill submit "$issue_number"
+        skill open-pr "$issue_number"
     fi
 }
 
@@ -329,15 +329,15 @@ route_pr() {
             skill review "$pr_number"
         fi
     elif is_approved "$1"; then
-        skill ship "$pr_number"
+        skill merge-pr "$pr_number"
     elif holds "$1" 'requested_reviewers | length > 0'; then
         wait_for_review "$1"
     elif holds "$1" is_spec_pr; then
-        skill ship "$pr_number"
+        skill merge-pr "$pr_number"
     elif ! holds "$1" has_official_qa_pass; then
         skill qa "$pr_number"
     else
-        document_or_ship "$1"
+        document_or_merge_pr "$1"
     fi
 }
 
@@ -359,13 +359,13 @@ wait_for_review() {
     wait_then "wait for review from $logins on PR #$pr_number" "next $pr_number"
 }
 
-# Print document for the task that the pull request closes, or ship for XS work.
-document_or_ship() {
+# Print document for the task that the pull request closes, or merge-pr for XS work.
+document_or_merge_pr() {
     task=$(get "$1" closing_issue)
     if [ -n "$task" ]; then
         skill document "$task"
     else
-        skill ship "$(get "$1" .number)"
+        skill merge-pr "$(get "$1" .number)"
     fi
 }
 
@@ -455,7 +455,7 @@ after_implement_spec() {
     esac
 }
 
-# qa: local goes to submit or back to implement-spec; Official PR QA goes to document/ship or back to implement-spec.
+# qa: local goes to open-pr or back to implement-spec; Official PR QA goes to document/merge-pr or back to implement-spec.
 after_qa() {
     if [ -n "$REF" ]; then
         proved=$(item "$REF") || exit 1
@@ -464,7 +464,7 @@ after_qa() {
                 task=$(get "$proved" closing_issue)
                 skill implement-spec "${task:-$EDIT}"
             else
-                document_or_ship "$proved"
+                document_or_merge_pr "$proved"
             fi
             return
         fi
@@ -472,12 +472,12 @@ after_qa() {
     if [ -n "$FAILED" ]; then
         skill implement-spec "${REF:-$EDIT}"
     else
-        skill submit ${REF:+"$REF"}
+        skill open-pr ${REF:+"$REF"}
     fi
 }
 
-# submit: review the new PR; a stop means no QA evidence for the head, so run qa again.
-after_submit() {
+# open-pr: review the new PR; a stop means no QA evidence for the head, so run qa again.
+after_open_pr() {
     if [ -n "$FAILED" ]; then
         skill qa ${REF:+"$REF"}
     else
@@ -485,7 +485,7 @@ after_submit() {
     fi
 }
 
-# review: findings go to handle-review, a clean Code PR to Official qa (or document/ship if QA passed); a spec with findings goes back to its author; a local review goes to qa or back to implement-spec.
+# review: findings go to handle-review, a clean Code PR to Official qa (or document/merge-pr if QA passed); a spec with findings goes back to its author; a local review goes to qa or back to implement-spec.
 after_review() {
     if [ -z "$REF" ]; then
         after_local_review "$EDIT" "${WORK_PREFIX}xs/self-review.md"
@@ -506,7 +506,7 @@ after_review() {
     elif ! holds "$reviewed" has_official_qa_pass; then
         skill qa "$REF"
     else
-        document_or_ship "$reviewed"
+        document_or_merge_pr "$reviewed"
     fi
 }
 
@@ -519,17 +519,17 @@ after_local_review() {
     fi
 }
 
-# verify-spec: findings go to handle-review, a clean Spec/Design PR waits for a reviewer or goes to ship.
+# verify-spec: findings go to handle-review, a clean Spec/Design PR waits for a reviewer or goes to merge-pr.
 after_verify_spec() {
     verified=$(item "$REF") || exit 1
     if [ -n "$FAILED" ]; then
         skill handle-review "$REF"
     elif is_approved "$verified"; then
-        skill ship "$REF"
+        skill merge-pr "$REF"
     elif holds "$verified" 'requested_reviewers | length > 0'; then
         wait_for_review "$verified"
     else
-        skill ship "$REF"
+        skill merge-pr "$REF"
     fi
 }
 
@@ -547,13 +547,13 @@ after_handle_review() {
     fi
 }
 
-# document: ship the PR.
+# document: merge the PR with merge-pr.
 after_document() {
-    skill ship ${REF:+"$REF"}
+    skill merge-pr ${REF:+"$REF"}
 }
 
-# ship: a merge goes to retro; a failed gate names who clears it.
-after_ship() {
+# merge-pr: a merge goes to retro; a failed gate names who clears it.
+after_merge_pr() {
     pull=$(item "$REF") || exit 1
     task=$(get "$pull" closing_issue)
     if [ -n "$FAILED" ]; then
@@ -565,7 +565,7 @@ after_ship() {
     fi
 }
 
-# Print the step that clears the first failed gate in the ship_gates.sh output, or ship again when none failed.
+# Print the step that clears the first failed gate in the ship_gates.sh output, or merge-pr again when none failed.
 gate_step() {
     pr_number=$(get "$1" .number)
     qa=$(gate_detail "$2" qa)
@@ -574,19 +574,19 @@ gate_step() {
     if gate_failed "$2" threads; then
         skill handle-review "$pr_number"
     elif gate_failed "$2" qa && starts_with "$qa" "local HEAD"; then
-        wait_then "check out the head of PR #$pr_number" "ship $pr_number"
+        wait_then "check out the head of PR #$pr_number" "merge-pr $pr_number"
     elif gate_failed "$2" qa; then
         skill qa "$pr_number"
     elif gate_failed "$2" checks && starts_with "$checks" failed; then
-        wait_then "fix the failed checks on PR #$pr_number ($checks)" "ship $pr_number"
+        wait_then "fix the failed checks on PR #$pr_number ($checks)" "merge-pr $pr_number"
     elif gate_failed "$2" approval && ! starts_with "$approval" "no solo approval from "; then
-        wait_then "wait for a person to approve PR #$pr_number ($approval)" "ship $pr_number"
+        wait_then "wait for a person to approve PR #$pr_number ($approval)" "merge-pr $pr_number"
     elif gate_failed "$2" checks; then
-        wait_then "wait for CI on PR #$pr_number ($checks)" "ship $pr_number"
+        wait_then "wait for CI on PR #$pr_number ($checks)" "merge-pr $pr_number"
     elif gate_failed "$2" approval; then
-        wait_then "approve PR #$pr_number ($approval)" "ship $pr_number"
+        wait_then "approve PR #$pr_number ($approval)" "merge-pr $pr_number"
     else
-        skill ship "$pr_number"
+        skill merge-pr "$pr_number"
     fi
 }
 
