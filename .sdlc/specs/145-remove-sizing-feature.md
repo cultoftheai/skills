@@ -2,7 +2,7 @@
 
 Task: #145 (a story with no tasks, built as one task). Story: #145. Design: none.
 Size: S, kept. The owner overrides the L triggers in the issue: 14 skills plus README, templates and plugin manifests, about 450 changed lines, mostly deleted (the `design` skill alone is 239). No risk path.
-Written against `main` at 7636461. Build this before #141 (owner, 2026-11-29): #141 rewrites the same tracker `## Size` sections, `document` step 3 and `retro` step 6, and its spec drops that work after this merges.
+Written against `main` at 7636461. Blocked by #141 (owner, 2026-11-29): build this on #141's tree and re-check each cited step there. Delete the size work #141 adds too: the `## Size` line writes in each tracker `## Size` section, the `## Size` reads in `document` step 3, `retro` step 6 and the `design`/`to-tasks` L gates. Labels and stages stay as #141 leaves them.
 
 ## Data shape
 - A no-ticket fix replaces XS everywhere. Its ref stays `-`; its work folder becomes `<work.path>/fix/` (was `xs/`). Its only condition is that it changes no behaviour. The file, line and risk-path limits go.
