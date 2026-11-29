@@ -39,7 +39,7 @@ flowchart TD
    - Its blocked-by links.
    - On a story, whether the body has an `## Acceptance criteria` heading.
    - On an epic, its story lines: the text after the `- ` of each bullet after `## Stories`, up to the next heading or the first line that is neither a bullet nor blank.
-   - Kind: the key of `issue.types` whose value is the tracker type of the issue (`subtask` is a task too). When no kind or more than one kind matches (Linear, a repository with no types, an issue with no type, or a type that two kinds share), take the kind from the body by checking these headings in this order, wherever they stand in the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task. A body with none of them has no kind.
+   - Kind: one of three kinds, epic, story or task. The key of `issue.types` whose value is the tracker type of the issue gives the kind. The keys `task` and `subtask` both give the kind task, so a type that only those two keys share gives one kind. When the type gives no kind or more than one of the three kinds (Linear, a repository with no types, an issue with no type, or a type that two of the three kinds share), take the kind from the body by checking these headings in this order, wherever they stand in the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task. A body with none of them has no kind.
 3. **Name the state** - Take the first state in this order that matches, and tell the person the state before any change on the tracker:
 
    | # | State | Matches when | Playbook |
