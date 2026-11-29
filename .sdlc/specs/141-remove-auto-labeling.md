@@ -1,0 +1,44 @@
+# Spec: Revert all auto-labeling features from skills
+
+Task: #141 (an S story, one task). Story: #141. Design: none.
+Size: S, kept. The owner overrides the L triggers in the issue. 10 skills and README, about 200 changed lines, mostly deleted. No risk path.
+Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the label commands this task removes. Paths and steps below are as on #142's tree. Start only after it merges, and re-check each cited step then.
+
+## Data shape
+- The size is only the `## Size` line in the issue body. A task with no `## Size` line takes the line of its parent story.
+- Settings keys stay. No skill reads `issue.stages`, `issue.size_field` or `guides.labeling`, and `setup` no longer asks them. Their defaults in `setup/references/settings.json` stay.
+
+## Seam
+- Each `## Size` section in a `tracker_*.md` (to-ticket, to-tasks, to-spec, design) says to rewrite the `## Size` line in the body (`gh issue edit --body-file`; on Jira and Linear, update the description). It sets no label and no estimate. Every caller that raises a size keeps working through this.
+- Each `## Stage` section in a `tracker_*.md` (to-ticket, to-tasks, to-spec, design, implement-spec) is deleted, with every step that calls it. Each "Add labels" sentence goes too. Issue reads drop `labels` from the fields and from each "Read the issue with its title, body, labels" step.
+- Gates read structure, not stages. `design`: an L story by its `## Size` line, with no sub-issues. `to-tasks`: an L story needs a merged design, any other story may run. `to-spec`: a task, or an S story with no sub-issues (see Assumptions). `implement-spec`: a merged spec. `auto_mode.md` files follow.
+- Stage words go from args, descriptions and README rows: "a `shaped` task" becomes "a task with a merged spec", "a shaped L story" becomes "an L story with a merged design", "a `ready` task" becomes "a task".
+
+## Files
+- `to-ticket/SKILL.md` steps 1 and 9, Output: no labeling guide, no labels, no size or stage set. The `## Size` line in the body stays.
+- `to-tasks/SKILL.md` description, args, steps 1, 2, 3, 5, 7 and Output; `references/slicing.md` (M story over `m_max_tasks`), `auto_mode.md`. Step 5 and slicing set the story's `## Size` line.
+- `to-spec/SKILL.md` description, args, steps 2, 3, 9 and Output; `references/delivery.md` Spec PR and Direct delivery bullets: no stage, no "keep `ready`".
+- `design/SKILL.md` description, args, steps 2, 3, 9 and Output; `references/delivery.md` Design PR and Direct delivery bullets.
+- `implement-spec/SKILL.md` description, args, step 2 and Output (no "task `in-progress`").
+- `open-pr/SKILL.md` step 5: drop the `review` stage sentence.
+- `merge-pr/SKILL.md` step 5 and Output; `references/after_merge.md`: delete `## Stage`. The cleanup runs for a Code PR that closes issues, not one that "set `done`".
+- `document/SKILL.md` gh dependency, steps 2 and 3: XS from the `## Size` line.
+- `retro/SKILL.md` gh dependency and step 6: compare the `## Size` line with the merged PR.
+- `setup/SKILL.md`: delete step 7 (Offer labels), renumber, drop "labels" from the gh dependency and Output. `references/trackers.md`: drop the `issue.stages` and `issue.size_field` fills, the label lines and the label table. `references/walkthrough.md`: drop `guides.labeling`, `issue.stages`, `issue.size_field`; `issue.estimation` defaults to `tshirt` with no `gh label list`. `auto_mode.md`: drop labels.
+- `README.md`: setup step and migration note without labels, `implement-spec` row without "shaped". Delete `LABELING.md`. Set `guides.labeling` to `null` in this repo's `.sdlc/settings.json`.
+
+## Test plan
+- ``grep -rnE 'label|issue\.stages|size_field|`(ready|shaped|in-progress|blocked)`' skills README.md --exclude=settings.json`` lists only `create-skill` flow-graph node-label rules, research's "Label findings" and `document` rule 4 (AC1-4, AC8).
+- `/to-ticket`, `/to-tasks`, `/to-spec`, `/design`, `/implement-spec` on a scratch GitHub issue: its labels match before and after (AC1). One resize updates only the `## Size` line.
+- Read the Jira and Linear `tracker_*.md`: no status, estimate or label write is left (AC2).
+- `/setup` on a scratch repo: no label offer, no labeling, stage or size field question (AC4).
+- `/document` on an XS-sized issue skips; `/retro` reads the `## Size` line (AC6, AC7).
+- `/to-spec` on an S story with no sub-issues writes a spec; on an M story it stops and names `to-tasks`.
+- The PR description lists each removed behaviour and the `to-spec` gate change (AC9).
+
+## Assumptions
+- PR #142 merges first. It deletes `next`, so AC5 holds with no change here.
+- `to-spec` accepting an S story is a named change. `to-tasks` step 5 already keeps a one-task story as an S with no task, and today's routing sends it to `to-spec`, which then rejects it.
+
+## Open questions
+- None.
