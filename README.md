@@ -115,7 +115,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 
 | Target | Playbook |
 | --- | --- |
-| A spec file path, or without `--local` a Spec PR (every changed path under the specs folder) or an issue that has a spec | `spec.md`: verifies the spec in one fresh verifier subagent against the five spec questions and every cited path, symbol and seam, and posts one comment review on a Spec PR. It never commits, opens an issue or resolves a thread. |
+| A spec file path, or without `--local` a Spec PR (every changed path under the specs folder, and a spec added or changed outside its archive folder) or an issue that has a spec | `spec.md`: verifies the spec in one fresh verifier subagent against the five spec questions and every cited path, symbol and seam, and posts one comment review on a Spec PR. It never commits, opens an issue or resolves a thread. |
 | A PR, or with `--local` a task or `-` for a no-ticket fix | `code.md`: reviews the code diff in fresh reviewer subagents and posts one comment review on a PR. It never commits, opens an issue or resolves a thread. |
 
 The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no frontmatter and no slash command, and are not skills.
@@ -136,6 +136,8 @@ The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no f
 | `ship` | `merge-pr` |
 
 `plan-work` also starts on the phrases that started `to-ticket` and `to-tasks`, such as "ticket this", "write a user story", "split the story into tasks" and "break this down".
+
+`verify-spec` is now the `spec` playbook of `review`: run `/sdlc:review <spec-path | spec-pr | issue>`. To verify a spec locally, give its path, as `/sdlc:review <task> --local` reviews the code of the branch.
 
 `root-cause` moved from `sdlc` to `misc`, so it is now `/misc:root-cause`. Install `misc` to keep it.
 
