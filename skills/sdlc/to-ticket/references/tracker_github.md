@@ -20,7 +20,3 @@ gh issue list --state all --search "<terms>" --json number,title,state,url --lim
 ## Comment
 
 `gh issue comment <issue> --body-file <file>`. Update your own last comment with `--edit-last`.
-
-## Size
-
-Rewrite the `## Size` line in the body, or append a `## Size` section when the body has none, with `gh issue edit <issue> --body-file <file>`.

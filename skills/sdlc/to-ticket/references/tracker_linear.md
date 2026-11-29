@@ -20,7 +20,3 @@ Update the description of the issue.
 ## Comment
 
 Add a comment to the issue. To update a comment, edit your own last comment.
-
-## Size
-
-Rewrite the `## Size` line in the description, or append a `## Size` section when the description has none, and update the description.
