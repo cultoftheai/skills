@@ -1,6 +1,6 @@
 ---
 name: review
-description: Use when a pull request, a spec or a branch before its PR needs a review from a fresh context, or a PR has review threads to answer. Selects the playbook for the target and runs it. The code playbook starts up to three reviewer subagents with no memory of the build, checks a code diff against the acceptance criteria and the code review guide, and reports findings by severity. With --local, it reviews the branch before a PR exists and posts nothing. With --verify, it only checks that earlier findings were fixed. The spec playbook starts one verifier subagent that checks a spec file or a Spec PR against the five spec questions and every cited file path, symbol and seam. The feedback playbook triages each thread to answer, applies and verifies the accepted changes, and replies. Triggers - review this PR, review the diff, review the branch, verify this spec, check this spec PR, review this spec, handle review, respond to review, address PR comments, fix review feedback, answer review threads.
+description: Use when a pull request, a spec or a branch before its PR needs a review from a fresh context, or your own PR has review threads to answer. Selects the playbook for the target and runs it. The code playbook starts up to three reviewer subagents with no memory of the build, checks a code diff against the acceptance criteria and the code review guide, and reports findings by severity. With --local, it reviews the branch before a PR exists and posts nothing. With --verify, it only checks that earlier findings were fixed. The spec playbook starts one verifier subagent that checks a spec file or a Spec PR against the five spec questions and every cited file path, symbol and seam. The feedback playbook triages each thread to answer, applies and verifies the accepted changes, and replies. Triggers - review this PR, review the diff, review the branch, verify this spec, check this spec PR, review this spec, handle review, respond to review, address PR comments, fix review feedback, answer review threads.
 argument-hint: "<pr | task | spec-path | -> [--level ultra|high] [--local] [--verify] [--auto]"
 ---
 
@@ -13,7 +13,7 @@ argument-hint: "<pr | task | spec-path | -> [--level ultra|high] [--local] [--ve
 
 ## Args
 
-- **target** [Must] - A PR number, the path of a spec file, or without `--local` the number of an issue that has a spec. With `--local`, a task number or `-` for a no-ticket fix. A PR with review threads that someone else opened and that wait for the `gh` user runs the `feedback` playbook.
+- **target** [Must] - A PR number, the path of a spec file, or without `--local` the number of an issue that has a spec. With `--local`, a task number or `-` for a no-ticket fix. A PR of the `gh` user with review threads to answer runs the `feedback` playbook.
 
 Ask interactively if any **Must** arg is missing.
 
@@ -48,7 +48,7 @@ flowchart TD
 
    | # | Playbook | Matches when | File |
    | --- | --- | --- | --- |
-   | 1 | `feedback` | Without `--local` and `--verify`, `gh pr view <target>` finds a PR, listing its threads as `references/threads.md` says gives one with `needs_reply` true whose first comment is not from the `gh` user (`gh api user --jq .login`) | `playbooks/feedback.md` |
+   | 1 | `feedback` | Without `--local` and `--verify`, `gh pr view <target>` finds a PR, listing its threads as `references/threads.md` says gives one with `needs_reply` true, and the `gh` user (`gh api user --jq .login`) is the PR author (`gh pr view <target> --json author`) | `playbooks/feedback.md` |
    | 2 | `spec` | The target is a file path that ends in `.md`. Without `--local` only, it may also be a Spec PR, or an issue that is not a PR and has a spec: `<specs.path>/<issue>-*.md`, `<task.path>/<issue>/SPEC.md`, or the issue comment starting with `## SPEC.md` when `spec.storage` is `issue_comment` | `playbooks/spec.md` |
    | 3 | `code` | `--local` is set, or `gh pr view <target>` finds a PR | `playbooks/code.md` |
 

@@ -114,7 +114,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 
 | Target | Playbook |
 | --- | --- |
-| Without `--local` and `--verify`, a PR with a review thread to answer: someone else opened it, and its last comment is not from the `gh` user | `feedback.md`: triages each thread to answer, applies the accepted changes as commits, verifies them (`qa --local` on a Code PR), replies on every thread, resolves the fixed threads when `review.resolve` is `author`, and asks for re-review once. It writes the triage log to `review-triage.md` in the work folder and never commits it. It is the only playbook that commits, pushes, opens an issue or resolves a thread. |
+| Without `--local` and `--verify`, a PR of the `gh` user with a review thread to answer (its last comment is from someone else) | `feedback.md`: triages each thread to answer, applies the accepted changes as commits, verifies them (`qa --local` on a Code PR), replies on every thread, resolves the fixed threads when `review.resolve` is `author`, and asks for re-review once. It writes the triage log to `review-triage.md` in the work folder and never commits it. It is the only playbook that commits, pushes, opens an issue or resolves a thread. |
 | A spec file path, or without `--local` a Spec PR (every changed path under the specs folder, and one of them, outside its archive folder, adds lines) or an issue that has a spec | `spec.md`: verifies the spec in one fresh verifier subagent against the five spec questions and every cited path, symbol and seam, and posts one comment review on a Spec PR. It never commits, opens an issue or resolves a thread. |
 | A PR, or with `--local` a task or `-` for a no-ticket fix | `code.md`: reviews the code diff in fresh reviewer subagents and posts one comment review on a PR. It never commits, opens an issue or resolves a thread. |
 
@@ -140,7 +140,7 @@ The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no f
 
 `verify-spec` is now the `spec` playbook of `review`: run `/sdlc:review <spec-path | spec-pr | issue>`. To verify a spec locally, give its path, as `/sdlc:review <task> --local` reviews the code of the branch.
 
-`handle-review` is now the `feedback` playbook of `review`: run `/sdlc:review <pr>` on a PR with review threads to answer. On a PR with no thread to answer, the same command reviews the PR.
+`handle-review` is now the `feedback` playbook of `review`: run `/sdlc:review <pr>` on your own PR when it has review threads to answer. On a PR with no thread to answer, the same command reviews the PR.
 
 `root-cause` moved from `sdlc` to `misc`, so it is now `/misc:root-cause`. Install `misc` to keep it.
 
