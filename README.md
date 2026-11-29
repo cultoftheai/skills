@@ -54,7 +54,7 @@ flowchart LR
     qa -->|fail| implementSpec
     qa -->|pass| openPr[open-pr<br/>open PR]
     openPr --> review[review<br/>fresh subagent]
-    review -->|findings| feedback[review<br/>feedback playbook]
+    review -->|threads to answer| feedback[review<br/>feedback playbook]
     feedback --> review
     review -->|clean, no ticket| mergePr
     review -->|clean| document[document<br/>docs + ADR]
