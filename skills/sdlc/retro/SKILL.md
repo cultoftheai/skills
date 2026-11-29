@@ -63,7 +63,7 @@ flowchart TD
 
 ## Rules
 
-1. Never open a transcript file. Read chats only through the script output.
+1. Never read a transcript file directly. Read chats only through the filters in `references/harness.md`.
 2. Write each lesson in your own words. Never copy chat or review text into a file.
 3. Change no file other than the target `retro.md` under `<work.path>` before the user accepts the change, and never stage or commit files under `<work.path>/`.
 
