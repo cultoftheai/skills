@@ -21,7 +21,7 @@ Written against `main` at d7d081a (after #158 and #157 merged).
 - `skills/sdlc/review/references/spec_brief.md` - moved from `verify-spec/references/`, unchanged.
 - `skills/sdlc/verify-spec/`, `.agents/skills/verify-spec`, `.claude/skills/verify-spec` - removed.
 - `skills/sdlc/to-spec/SKILL.md` step 7 and `references/auto_mode.md` - "run `verify-spec` on the spec" becomes "run `review` on the spec file (its `spec` playbook)".
-- `skills/sdlc/handle-review/SKILL.md` step 6 and `references/standalone.md` - `verify-spec <spec-path> --local` becomes `review <spec-path> --local`; nothing else in handle-review changes (#161 folds it).
+- `skills/sdlc/handle-review/SKILL.md` step 6 - `verify-spec <spec-path> --local` becomes `review <spec-path> --local`. `references/standalone.md` - "run `verify-spec --local` if available" becomes "run `review <spec-path> --local` if available". A standalone run has no settings, and `review` stops without them as `verify-spec` did, so there it stays not available and the step is skipped, as today. Nothing else in handle-review changes (#161 folds it).
 - `README.md` - drop `verify-spec` from the `sdlc` row of Plugins and its row in "What each skill does"; the `review` row adds "`spec` verifies a spec or a Spec PR"; "Reviewing with `review`" adds the `spec` row above `code` and the spec path to its command line; "Renamed skills" adds `verify-spec` -> `review` and one note: `verify-spec` is now the `spec` playbook, and a spec is verified locally by its path, as `review <task> --local` reviews the code of the branch.
 
 ## Test plan
