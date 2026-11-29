@@ -1,6 +1,6 @@
 ---
 name: research
-description: Use when a skill such as plan-work or to-spec needs one fact from outside the code, for example how a library, API or service behaves. Answers one question from primary sources with the search engine set in the SDLC settings file, or the built-in web search when there is none, and writes the findings with links, read dates and a label to RESEARCH.md in the task folder. Triggers - research this question, look up in the docs, check the changelog. Not for questions that the code can answer. Do not start it by default.
+description: Use when a skill such as plan-work or to-spec needs one fact from outside the code, for example how a library, API or service behaves. Answers one question from primary sources with the search engine set in the SDLC settings file, or the built-in web search when there is none. Returns the findings with links, read dates and a label, and with an issue and the settings file also writes them to RESEARCH.md in the task folder. Triggers - research this question, look up in the docs, check the changelog. Not for questions that the code can answer. Do not start it by default.
 argument-hint: "<question> [issue]"
 ---
 
