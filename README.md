@@ -80,7 +80,7 @@ flowchart LR
 | `implement-spec` | A task with a merged spec, or a fix with no ticket, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `open-pr` | A proven change needs a PR. |
-| `review` | A PR or a branch before its PR needs a review from a fresh context. |
+| `review` | A PR or a branch before its PR needs a review from a fresh context. Selects the playbook for the target; `code` reviews a code diff. |
 | `handle-review` | A PR has review threads to answer. |
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
@@ -109,6 +109,16 @@ flowchart LR
 The kind comes from `issue.types`. When the type gives no single kind (Linear, an issue with no type, a type that two kinds share), it comes from the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task.
 
 The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for each state. They have no frontmatter and no slash command, and are not skills. `plan-work` also ships the epic, story and task templates, so `setup` offers them.
+
+### Reviewing with `review`
+
+`/sdlc:review <pr | task | -> [--level ultra|high] [--local] [--verify] [--auto]` selects one playbook for the target and runs it. The first row that matches wins:
+
+| Target | Playbook |
+| --- | --- |
+| A PR, or with `--local` a task or `-` for a no-ticket fix | `code.md`: reviews the code diff in fresh reviewer subagents and posts one comment review on a PR. It never commits, opens an issue or resolves a thread. |
+
+The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no frontmatter and no slash command, and are not skills.
 
 ## Renamed skills
 
