@@ -5,5 +5,4 @@ Path: `<work.path>/<task>/retro.md` for a feature retro (fallback `.sdlc/work/<t
 Fill in the template at `templates.retro`. If that setting or file does not exist, use `assets/templates/retro.md` and say so in the report.
 
 - Start each lesson line with its status in brackets. The next retro finds the rejected lessons with `grep -rh '^- \[rejected\]' <work.path>` (and `<task.path>` when present).
-- A sizing proposal uses the form `setting`. It names the key, the old value and the new value.
 - A person changes `proposed` to `accepted` or `rejected` later.
