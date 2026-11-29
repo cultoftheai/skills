@@ -1,11 +1,11 @@
 # Spec: Create missing stories under an epic
 
 Task: #165 (a story with no tasks, built as one task). Story: #165. Epic: #162.
-Written against `163-plan-work-skill` at aed825d (the open Code PR #171 of #163). The playbook is run by `skills/sdlc/plan-work/SKILL.md` step 5 for the state `epic with missing stories` (routing table row 4).
+Written against `163-plan-work-skill` at 610cfbb (the open Code PR #171 of #163). The playbook is run by `skills/sdlc/plan-work/SKILL.md` step 5 for the state `epic with missing stories` (routing table row 4).
 
 ## Data shape
-- Missing line: a story line of the epic (SKILL.md step 2) that holds neither the number or key of a child issue (such as `#42` or `ABC-12`) nor its title, ignoring case. This is the rule of routing row 4, word for word, so routing and playbook agree on which lines are missing. A child counts open or closed.
-- Draft story, one for each missing line: the title is the line text without the `- ` bullet; the body has exactly two sections, `## Problem` and `## Outcome`, written from the epic's title, body and comments; blockers are other stories of the epic, drafts or existing children.
+- Missing line: a story line of the epic (SKILL.md step 2, the text after the `- ` of its bullet) that neither holds the number or key of a child issue as a whole reference (such as `#42` or `ABC-12`, so `#42` does not hold `#4`) nor is the whole title of a child issue, ignoring case (so the line "Login with SSO" is not the title "Login"). This is the rule of routing row 4, word for word, so routing and playbook agree on which lines are missing. A child counts open or closed.
+- Draft story, one for each missing line: the title is the story line; the body has exactly two sections, `## Problem` and `## Outcome`, written from the epic's title, body and comments; blockers are other stories of the epic, drafts or existing children.
 - A body with `## Problem` reads as a story by the kind rule of SKILL.md step 2 even with no tracker type (Linear), and with no `## Acceptance criteria` it routes to `story without criteria`, which #166 owns.
 
 ## Seam
@@ -25,6 +25,7 @@ Written against `163-plan-work-skill` at aed825d (the open Code PR #171 of #163)
 Dry run: a fresh agent runs `/plan-work <epic>` by the text of `plan-work/SKILL.md` and this playbook on a described tracker state, reports each tracker call it would make, and makes none.
 - Epic with three lines, one naming child `#10` and two with no child: the draft and the planned creates are two stories with `--parent <epic>` and `--type Story`, none for the `#10` line (AC1).
 - A line `- frame a RAW description` with a child titled "Frame a raw description" and no number on the line: no story for it (AC2).
+- A line `- Login with SSO` with a child titled "Login", and a line holding `#42` with only a child `#4`: both lines are missing and get a story (AC1, AC2).
 - Each planned body has only `## Problem` and `## Outcome`, each from the epic text (AC3).
 - No planned `gh issue edit` or `gh issue comment` on the epic or a child; no planned `--blocked-by` on an existing child (AC4).
 - Two lines where the second needs the first merged, and a third that does not: only the second gets `--blocked-by`, on the first, which is created first (AC5).
@@ -35,7 +36,7 @@ Dry run: a fresh agent runs `/plan-work <epic>` by the text of `plan-work/SKILL.
 ## Assumptions
 - Stacked delivery (orchestrator decision): no PR of epic #162 is merged yet, and this run may not merge or approve. This branch starts from `origin/163-plan-work-skill`, not `origin/main`, and the Spec PR targets `163-plan-work-skill`.
 - Orchestrator decisions: this story owns only `create_missing_stories.md`; `plan-work/SKILL.md`, the other playbooks, the tracker references, the templates and the README stay unchanged (#164 to #168 each build one playbook in parallel, #169 owns the README). The playbook keeps #163's format and carries what it needs itself. No `--auto` flag, no unattended mode, no pointer to `to-ticket` or `to-tasks`.
-- "Already has a child issue with the same title" uses routing row 4's rule (title held in the line ignoring case, or the child's number or key), not an exact title match, so the playbook never disagrees with the router. Changing the rule would need a SKILL.md change.
+- "Already has a child issue with the same title" uses routing row 4's rule (the line is the whole title of a child ignoring case, or holds the child's number or key as a whole reference), so the playbook never disagrees with the router. Changing the rule would need a SKILL.md change.
 - The two-section body stays apart from `templates.story` and `assets/templates/story.md` (five sections), as AC3 asks; the playbook carries it.
 - A new story may be blocked by an existing child, set on the new story when it is created. The tracker then also shows that child as blocking the new story; that is the new story's link. The child's title, body and own blocked-by links stay, which is how AC4 is read. An existing child never gets a new blocker.
 - The title is the line text, so the epic's line then names its child and a second run finds nothing missing.
