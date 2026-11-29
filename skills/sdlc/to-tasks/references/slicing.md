@@ -17,7 +17,7 @@
 ## Re-size
 
 - One task: the story is an S (step 5).
-- On an M story, more tasks than `sizing.m_max_tasks`: the story is an L. Set the size of the story to L as the tracker reference says, create no task, and stop. An L story needs a design before `to-tasks`, so end the run with `next_step.sh <story> --after to-tasks --result fail`.
+- On an M story, more tasks than `sizing.m_max_tasks`: the story is an L. Set the size of the story to L as the tracker reference says, create no task, and stop. An L story needs a design before `to-tasks`: say so in the report.
 
 ## Task body
 

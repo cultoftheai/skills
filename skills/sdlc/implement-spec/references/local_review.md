@@ -12,7 +12,7 @@ The folder is `<work.path>/<task>/` (fallback `.sdlc/work/<task>/`), or `<work.p
 8. **Verify** - With at least one `fix` row, follow `orchestrator` to start one fresh subagent that runs `review <ref> --local --verify`. Write each result in the `Verify` column, add each new finding as a new row with Axis `verify`, its recommendation from step 3, and a Decision (`skip` when its recommendation is `skip`, `stop` otherwise), and write the short head SHA after `Verified:`.
 9. **Result** - If a `fix` row is not `fixed`, or a row that verify added has the Decision `stop`, set `Status` to `stopped`, name them in the report, and stop for review. Otherwise set `Status` to `passed` and continue to step 8 of `implement-spec`.
 
-A review stop hands off through step 9 of `implement-spec` (`sh .sdlc/scripts/next_step.sh <ref> --after review --result fail`, with `--auto` when passed). Run one review and one verify per round.
+A review stop goes to step 9 of `implement-spec`. Run one review and one verify per round.
 
 To settle `self-review.md` after a stop, a person changes the Decision of each `stop` row to `fix` or `skip`. For each row that is not `fixed` after a verify, they change the Decision to `skip`, or keep `fix` and clear its `Fix` and `Verify` to try again. Then they run `implement-spec` again.
 

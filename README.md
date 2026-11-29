@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. The size of a req
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, to-ticket, to-tasks, to-spec, implement-spec, qa, open-pr, review, respond, document, merge-pr, retro, next, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, to-ticket, to-tasks, to-spec, implement-spec, qa, open-pr, review, respond, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -31,10 +31,9 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 
 ## How we use it
 
-1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, creates the stage and size labels, and adds the scripts.
+1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, creates the stage and size labels, and adds the templates.
 2. Give a raw request to `/sdlc:to-ticket`. It writes the story and sets the size.
-3. Run `/sdlc:next`. It reads where the issue or PR stands and runs the skill that comes next. Add `--run` to continue until a person must act, or `--auto` to skip the questions at each gate.
-4. You can also type any skill directly, for example `/sdlc:review 42`. Every skill ends with a `Next:` line that names the command to run after it.
+3. Run each next skill directly, for example `/sdlc:review 42`.
 
 People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge (unless `--auto`). In a solo-maintainer repository, `merge-pr --auto` also counts as the PR approval and records that on the PR.
 
@@ -69,7 +68,6 @@ flowchart LR
     retro -->|next ready task| toTicket
 
     subgraph helpers [Helpers used by other skills]
-        next[next<br/>runs the next skill]
         orchestrator[orchestrator<br/>subagent rules]
         research[research<br/>outside facts]
         rootcause[root-cause<br/>fix at the source]
@@ -92,7 +90,6 @@ flowchart LR
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
-| `next` | You want the flow to move on without naming the skill. |
 | `research` | `to-ticket` or `to-spec` needs a fact from outside the code. |
 | `root-cause` | Something breaks and you are about to fix it. |
 | `orchestrator` | A skill hands work to a subagent. |
@@ -110,4 +107,4 @@ flowchart LR
 | `submit` | `open-pr` |
 | `ship` | `merge-pr` |
 
-Existing repositories must run `/sdlc:setup` again. Until then, the installed `.sdlc/scripts/next_step.sh` rejects the new `--after` names. Issues already in flight keep working, and the stage labels do not change.
+Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working, and the stage labels do not change.

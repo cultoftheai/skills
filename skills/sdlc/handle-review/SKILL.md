@@ -31,7 +31,7 @@ flowchart TD
     F{6. Change verified?}
     G[7. Reply]
     H[8. Resolve and re-request]
-    I[9. Hand off]
+    I[9. Report]
 
     A --> B
     B -->|Yes| C
@@ -56,7 +56,7 @@ flowchart TD
 6. **Change verified?** - On a Code PR where step 5 changed code, run `qa <id> --local` (use `-` when `<id>` is `pr-<pr>`). If it fails, go to step 5 and fix the failure. On a Spec/Design PR (all PR diff paths under `<specs.path>/`), skip app `qa` (and run `verify-spec <spec-or-design-path> --local` if step 5 changed the spec or design). When verification passes or no file changed, push the branch and go to step 7.
 7. **Reply** - For each kept thread, write the reply to a temporary file and post it as `references/threads.md` says. A `fix` or `fix differently` reply gives the commit SHA. A `decline` gives the reason and the evidence: a file and line, a test, or the spec/design. A `needs-you` reply names the decision that a person must make. A `follow-up` reply links the issue. A reply is posted only when GitHub returns its URL. If a reply fails, list the threads again and retry only the threads where `needs_reply` is still true.
 8. **Resolve and re-request** - If `review.resolve` is `author`, resolve each fixed thread as `references/threads.md` says. List the threads again. If no thread has `needs_reply` true, re-request review once from each human reviewer of the answered threads with `gh pr edit <pr> --add-reviewer <login>`.
-9. **Hand off** - Run `sh .sdlc/scripts/next_step.sh <pr> --after handle-review`, with `--auto` if it was passed. Print its output as the last line.
+9. **Report** - Give the report from the Output section.
 
 ## Rules
 
@@ -68,4 +68,3 @@ flowchart TD
 
 - Commits on the pull request branch, `<work.path>/<id>/review-triage.md` (uncommitted), and one reply on each thread that needed one.
 - A report to the user: the PR type (Design, Spec, or Code), each thread with its outcome and reply URL, the `review-triage.md` path, and the `needs-you` threads.
-- The `Next:` line as the last line.
