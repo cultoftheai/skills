@@ -36,4 +36,4 @@ State: `raw description`. The input is loose text, or an issue with no kind that
 
 ## Output
 
-- The issues created or edited, and for the report: a link to each issue with whether it was created or edited, each duplicate found or that none was found, and each fallback template used.
+- The issues created or edited, and for the report: a link to each issue with whether it was created or edited, each duplicate found or that none was found, each fallback template used, and the next step: after one story is written, run `plan-work` on the story, which splits it into tasks; after an epic is written, run `plan-work` on each child story to complete it; after a stop for a duplicate or for missing criteria, or after a decline, nothing was written, so run `plan-work` again when the input changes.
