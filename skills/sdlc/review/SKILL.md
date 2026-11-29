@@ -44,11 +44,11 @@ flowchart TD
 ## Flow steps
 
 1. **Check settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and stop.
-2. **Select playbook** - Read the target. With `--auto`, no target and no `--local`, the target is the PR of the current branch from `gh pr view`. Read `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `<specs.path>/archived`), `task.path` (fallback `.sdlc/task`) and `spec.storage` (default `local`) from `.sdlc/settings.json`. A Spec PR is a PR whose `gh pr view <pr> --json files` lists at least one file, every path under `<specs.path>/`, and one path outside `<specs.archive_path>/` with `additions` above 0. Take the first row that matches:
+2. **Select playbook** - Read the target. With `--auto`, no target and no `--local`, the target is the PR of the current branch from `gh pr view`. Read `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`) and `spec.storage` (default `local`) from `.sdlc/settings.json`. A Spec PR is a PR whose `gh pr view <pr> --json files` lists at least one file, every path under `<specs.path>/`, and one path outside `<specs.archive_path>/` with `additions` above 0. Take the first row that matches:
 
    | # | Playbook | Matches when | File |
    | --- | --- | --- | --- |
-   | 1 | `spec` | The target is the path of a file, or without `--local` it is a Spec PR, or an issue that is not a PR and has a spec: `<specs.path>/<issue>-*.md`, `<task.path>/<issue>/SPEC.md`, or the issue comment starting with `## SPEC.md` when `spec.storage` is `issue_comment` | `playbooks/spec.md` |
+   | 1 | `spec` | The target is a file path that ends in `.md`, or without `--local` it is a Spec PR, or an issue that is not a PR and has a spec: `<specs.path>/<issue>-*.md`, `<task.path>/<issue>/SPEC.md`, or the issue comment starting with `## SPEC.md` when `spec.storage` is `issue_comment` | `playbooks/spec.md` |
    | 2 | `code` | `--local` is set, or `gh pr view <target>` finds a PR | `playbooks/code.md` |
 
 3. **Playbook found?** - If a row matches, go to step 4. If not, say that `review` only reviews pull requests, specs or `--local` branch diffs, and go to step 5.
