@@ -6,7 +6,7 @@ State: `story without criteria`. The input is an open story with no `## Acceptan
 
 1. **Find duplicates** - Search open and closed issues for the key terms of the story, as the tracker reference says. Skip the story itself.
 2. **Duplicate?** - An open issue with the same outcome is a duplicate. If there is one, name it and go to SKILL.md step 6. If not, go to step 3.
-3. **Ask questions** - Suggest a depth from the input: light (1 to 5 questions), medium (6 to 10) or deep (more than 10). Ask the person to confirm or change it. Then ask questions up to that depth, only those whose answer changes the scope or an acceptance criterion. Stop early when no open question changes the scope. Read the code only to learn how the system behaves now, never to design.
+3. **Ask questions** - Ask only questions whose answer changes an acceptance criterion or the out-of-scope list. Ask none when there is no such question. Stop early when no open question changes a criterion or the out-of-scope list. Read the code only to learn how the system behaves now, never to design.
 4. **Write the story** - Write the body of the story:
    - Fill in the template at `templates.story`. If that file does not exist, use the skill's `assets/templates/story.md` and say so in the report.
    - At most about 30 lines. Use the project's own terms from the request and the code. Every acceptance criterion is behaviour that someone can observe without reading the code.
