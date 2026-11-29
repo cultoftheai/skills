@@ -2,7 +2,7 @@
 
 Agent skills for Claude Code and Codex. They take a request from a raw idea to merged, documented code.
 
-GitHub issues (or Jira or Linear) hold the record of the work. A one-line fix skips the story, the spec and the docs. A feature gets a story, tasks, a spec for each task and an ADR.
+GitHub issues (or Jira or Linear) hold the record of the work. A fix that changes no behaviour skips the ticket, the spec and the docs. A feature gets a story, a spec for each task and an ADR. A story that does not split into tasks is its own task.
 
 ## Plugins
 
@@ -105,3 +105,9 @@ flowchart LR
 | `ship` | `merge-pr` |
 
 Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working.
+
+## Removed: sizing and `design`
+
+The skills no longer size work. No skill writes or reads a `## Size` section, a size label or a size field, and no skill routes or stops on a size. The `design` skill is gone.
+
+In an existing repository, `/sdlc:setup` names the old keys `sizing`, `issue.estimation`, `issue.size_field` and `templates.design` as unknown. Delete them, and delete `.sdlc/templates/design.md`.
