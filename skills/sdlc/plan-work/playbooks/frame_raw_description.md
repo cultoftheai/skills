@@ -20,12 +20,19 @@ State: `raw description`. The input is loose text, or an issue with no kind that
      - Give each child story only a title and a body with the `## Problem` and `## Outcome` sections of the story template. Its own `plan-work` run adds the rest.
      - Write each story line under `## Stories` as the exact title of its child story.
 5. **Criteria written?** - For an epic, go to step 6. For a single story, if no acceptance criterion can be written as observable behaviour, say what is missing and go to SKILL.md step 6. Otherwise go to step 6.
-6. **Approved?** - Show the stories. If the person corrects a story, go to step 3. If the person approves, go to step 7.
-7. **Create issues** - Create one story for one outcome. For outcomes that can ship alone, create an epic with one child issue for each story. Rewrite an existing issue in place by editing its body. Do each of these as the tracker reference says. Go to SKILL.md step 6.
+6. **Approved?** - Show the whole draft: the story, or the epic and every child story. For an issue that you frame again, say that it is the issue edited in place and that it keeps its title. If the person corrects the draft, go to step 3 and show a new draft. If the person approves, go to step 7.
+7. **Create issues** - Write the approved draft to the tracker, as the tracker reference says:
+   - Loose text: create the story, or create the epic and then each child story under it (`## Create`).
+   - An issue that you frame again: edit its body in place (`## Edit`), so that it becomes the story or the epic. Create no copy of it. For an epic, create each child story under that issue, with that issue as its parent (`## Create`).
+   - Add no blocked-by links.
+
+   Go to SKILL.md step 6.
 
 ## Rules
 
 1. Never put implementation detail in a story: no class names, files, schema or how to build it.
+2. Create or edit nothing on the tracker before the person approves the draft.
+3. Never create a copy of an issue that you frame again.
 
 ## Output
 
