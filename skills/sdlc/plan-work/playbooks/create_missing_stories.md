@@ -4,7 +4,7 @@ State: `epic with missing stories`. The input is an open epic with a story line 
 
 ## Steps
 
-1. **Find the missing lines** - Take each story line of the epic from the state read. A line is missing when it holds neither the `#<n>` of a child issue nor the title of one, ignoring case.
+1. **Find the missing lines** - Take each story line of the epic from the state read. A line is missing when it holds neither the number or key of a child issue (such as `#42` or `ABC-12`) nor its title, ignoring case.
 2. **Name them** - Name each missing line as the epic writes it. Go to SKILL.md step 6.
 
 ## Rules
