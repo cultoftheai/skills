@@ -51,7 +51,7 @@ flowchart TD
 5. **Write the story** - Read `references/story.md`, decide between one story and an epic as it says, and write the issue bodies.
 6. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, go to step 9 and say what is missing. If not, go to step 7.
 7. **Approved?** - Show the stories. If the person corrects a story, go to step 4. If the person approves, go to step 8.
-8. **Create issues** - Create one story for one outcome. For more than one outcome, create an epic with one child issue for each story. Rewrite an existing issue in place by editing its body. Do each of these as the tracker reference says.
+8. **Create issues** - Create one story for one outcome. For outcomes that can ship alone, create an epic with one child issue for each story. Rewrite an existing issue in place by editing its body. Do each of these as the tracker reference says.
 9. **Report** - Give the report from the Output section.
 
 ## Rules
