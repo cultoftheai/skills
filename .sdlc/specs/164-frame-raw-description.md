@@ -6,7 +6,7 @@ Written against `163-plan-work-skill` at aed825d (stacked on the open Code PR of
 ## Data shape
 - Input, from `plan-work` SKILL.md steps 2 and 3 in state `raw description`: loose text, or an issue with no kind (and so, by the `invalid shape` rule, with no parent and no sub-issues) and its title, body and comments.
 - Draft, shown before any write: one story (title and a body from `templates.story`, every heading kept and filled, about 30 lines at most), or an epic (title and a body from `templates.epic`, no `## Acceptance criteria`, each `## Stories` line the exact title of one child) plus one child per outcome (title, and a body with only `## Problem` and `## Outcome` from the story template). For an issue framed again, the draft keeps that issue's title and names it as the one edited in place.
-- Report data: each issue created or edited, with its link and which of the two, and the duplicate found, or that none was found.
+- Report data: each issue created or edited, with its link and which of the two, the duplicate found, or that none was found, and the next step.
 
 ## Seam
 - SKILL.md step 5 reads `playbooks/frame_raw_description.md` and runs its steps; its last step goes to SKILL.md step 6, which prints the playbook's Output. Format stays as #163 set it: `# <Title>`, `State:` line, `## Steps`, `## Rules`, `## Output`, no frontmatter. Tracker calls stay "as the tracker reference says" (`## Search`, `## Create`, `## Edit`); the playbook names no tracker command.
@@ -21,11 +21,11 @@ Written against `163-plan-work-skill` at aed825d (stacked on the open Code PR of
   - Step 6: show the whole draft (the story, or the epic and every child, and the issue edited in place); a correction goes to step 3 and a new draft is shown (AC7).
   - Step 7: for an issue framed again, edit that issue's body in place (`## Edit`), so it becomes the story or the epic, create no copy of it, and create each child under it with its parent set (`## Create`); add no blocked-by links. For loose text, create the story, or the epic and then each child under it (AC5, AC6).
   - Rules: add "Create or edit nothing on the tracker before the person approves the draft" (AC7) and "Never create a copy of an issue that you frame again" (AC6).
-  - Output: link every issue created or edited and say which; name the duplicate found, or say none was found; say when a fallback template was used (AC8).
+  - Output: link every issue created or edited and say which; name the duplicate found, or say none was found; say when a fallback template was used (AC8); give the next step: `plan-work` on the story after one story is written, `plan-work` on each child story after an epic is written, and `plan-work` again when the input changes after a stop for a duplicate or for missing criteria, or after a decline.
 
 ## Test plan
 - Dry run, loose text "let clients export invoices as CSV", with an open issue "Export invoices as CSV" in the described search results: the first tracker call is the `## Search` command with `--state all`; the run names that issue, drafts nothing, plans no create or edit, and the report names it. With only a closed match, the run goes on (AC1, AC8).
-- Dry run on "export invoices as CSV and email them each month": each question asked names the outcome count or what one outcome covers; there is no depth question. On "add a CSV download button to the invoice list": no question (AC2).
+- Dry run on "export invoices as CSV and email them each month": each question asked names the outcome count or what one outcome covers; there is no depth question. On "add a CSV download button to the invoice list": no depth question, and each question asked, if any, changes what the one outcome covers (AC2).
 - Dry run where CSV and PDF export each help alone: an epic with two children. Where a download button is no use without the export: one story (AC3).
 - The one-story draft has every heading of `.sdlc/templates/story.md`, no `<...>` placeholder, and about 30 lines at most (AC4).
 - The epic draft has no `## Acceptance criteria`; each child body has exactly the headings `## Problem` and `## Outcome`; each `## Stories` line equals a child title (AC5).
@@ -40,6 +40,7 @@ Written against `163-plan-work-skill` at aed825d (stacked on the open Code PR of
 - The duplicate is an open issue with the same outcome, as in #163; closed matches do not stop the run and are not reported as duplicates.
 - An edit in place changes only the body, as `## Edit` in each tracker reference gives it; the title and the tracker type stay. An issue reaches this playbook only when its type gives no single kind, so SKILL.md step 2 then takes its kind from the new body (`## Problem` a story, `## Stories` an epic). Changing the type was dropped after verify-spec: it would put tracker commands in the playbook, and Jira does not allow a change to Epic by edit.
 - A correction goes back to step 3, as in #163; with the AC2 rule, step 3 asks nothing new unless the correction changes the outcomes.
+- The Test plan first expected no question at all on a one-line brief. AC2 allows a question that changes what the outcome covers, and fresh agents ask one about which invoices the file holds, so the line now checks the kind of question, not the count (orchestrator decision in place of the person, after an Official QA run failed on that line alone).
 
 ## Open questions
 - On Jira, an edited issue keeps its type, and Jira's hierarchy can refuse a story whose parent is not an Epic, so the children of an epic framed in place may fail to create there. Fixing it needs a type change (a Jira Move) that no tracker reference gives - the maintainer, when Jira is in use. GitHub and Linear are not affected.
