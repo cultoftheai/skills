@@ -2,13 +2,13 @@
 
 Agent skills for Claude Code and Codex. They take a request from a raw idea to merged, documented code.
 
-GitHub issues (or Jira or Linear) hold the record of the work. The size of a request (XS to XL) sets how much process it gets. A one-line fix skips the story, the spec and the docs. A large feature gets a design, tasks and an ADR.
+GitHub issues (or Jira or Linear) hold the record of the work. A one-line fix skips the story, the spec and the docs. A feature gets a story, tasks, a spec for each task and an ADR.
 
 ## Plugins
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, to-ticket, design, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, to-ticket, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -32,7 +32,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 ## How we use it
 
 1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json` and adds the templates.
-2. Give a raw request to `/sdlc:to-ticket`. It writes the story and sets the size.
+2. Give a raw request to `/sdlc:to-ticket`. It writes the story.
 3. Run each next skill directly, for example `/sdlc:review 42`.
 
 People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge (unless `--auto`). In a solo-maintainer repository, `merge-pr --auto` also counts as the PR approval and records that on the PR.
@@ -41,16 +41,12 @@ People stay in the loop at these points: they approve the story, approve the PR,
 
 ```mermaid
 flowchart LR
-    setup([setup]) --> toTicket[to-ticket<br/>story + size]
+    setup([setup]) --> toTicket[to-ticket<br/>story]
+    fix([fix, no ticket]) --> implementSpec
 
-    toTicket -->|XS| implementSpec
-    toTicket -->|S| toSpec
-    toTicket -->|M| toTasks
-    toTicket -->|L| design[design<br/>DESIGN.md]
-    toTicket -->|XL: epic| toTicket
-
-    design --> toTasks
-    toTasks[to-tasks<br/>tasks] --> toSpec[to-spec<br/>SPEC.md]
+    toTicket -->|epic| toTicket
+    toTicket --> toTasks[to-tasks<br/>tasks]
+    toTasks --> toSpec[to-spec<br/>SPEC.md]
     toSpec --> implementSpec[implement-spec]
 
     implementSpec --> localreview[review --local<br/>ultra, fresh subagent]
@@ -61,7 +57,7 @@ flowchart LR
     openPr --> review[review<br/>fresh subagent]
     review -->|findings| handleReview[handle-review]
     handleReview --> review
-    review -->|clean, XS| mergePr
+    review -->|clean, no ticket| mergePr
     review -->|clean| document[document<br/>docs + ADR]
     document --> mergePr[merge-pr<br/>merge]
     mergePr --> retro[retro]
@@ -79,15 +75,14 @@ flowchart LR
 | Skill | Use it when |
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
-| `to-ticket` | A raw request must become a sized story (XS to XL). |
-| `design` | An L story needs an architecture design before it is split into tasks. |
-| `to-tasks` | A story (M, or L with its design) must be split into tasks, one PR each. |
-| `to-spec` | A task needs its `SPEC.md`. |
-| `verify-spec` | A spec, a design, or their PR needs a check from a fresh context. |
-| `implement-spec` | A task with a merged spec, or an XS edit, must be coded. Runs the local review before `qa`. |
+| `to-ticket` | A raw request must become a story, or an epic of stories. |
+| `to-tasks` | A story must be split into tasks, one PR each. |
+| `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
+| `verify-spec` | A spec or its PR needs a check from a fresh context. |
+| `implement-spec` | A task with a merged spec, or a fix with no ticket, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `open-pr` | A proven change needs a PR. |
-| `review` | A PR, a branch before its PR, spec or design needs a review from a fresh context. |
+| `review` | A PR or a branch before its PR needs a review from a fresh context. |
 | `handle-review` | A PR has review threads to answer. |
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
