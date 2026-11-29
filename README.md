@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, to-ticket, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, plan-work, to-ticket, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
@@ -75,6 +75,7 @@ flowchart LR
 | Skill | Use it when |
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
+| `plan-work` | A brief or an issue must be planned and you do not know which planning step comes next. Names the tracker state and runs the one playbook for it. |
 | `to-ticket` | A raw request must become a story, or an epic of stories. |
 | `to-tasks` | A story must be split into tasks, one PR each. |
 | `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
