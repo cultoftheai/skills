@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. The size of a req
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, to-ticket, to-tasks, to-spec, implement-spec, qa, open-pr, review, respond, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
+| `sdlc` | setup, to-ticket, design, to-tasks, to-spec, verify-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro, research, root-cause, orchestrator | The delivery workflow. |
 | `misc` | create-skill | Writes new skills in the house format of this repository. |
 
 ## Install
