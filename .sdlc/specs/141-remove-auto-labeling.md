@@ -29,7 +29,7 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - `README.md`: setup step and migration note without labels, `implement-spec` row without "shaped", flow diagram edge `retro -->|next ready task|` without "ready". Delete `LABELING.md`. Set `guides.labeling` to `null` in this repo's `.sdlc/settings.json`.
 
 ## Test plan
-- ``grep -rnE 'label|issue\.stages|size_field|\b(shaped|in-progress)\b|`(ready|blocked)`|`(review|done)` stage|at `done`|stage (is set|set on|to)|set the stage|moves the issue' skills README.md --exclude=settings.json`` lists only `create-skill` flow-graph node-label rules, research's description and "Label findings", `document` rule 4, and the `setup/SKILL.md` lines that leave the three kept keys out (AC1-4, AC8).
+- ``grep -rnE 'label|issue\.stages|size_field|\b(shaped|in-progress)\b|`(ready|blocked)`|`(review|done)` stage|at `done`|stage (is set|set on|to)|set the stage|moves the issue|\bready (L |M |S |user )?(story|task)|issue stage|size and stage' skills README.md --exclude=settings.json`` lists only `create-skill` flow-graph node-label rules, research's description and "Label findings", `document` rule 4, and the `setup/SKILL.md` lines that leave the three kept keys out (AC1-4, AC8).
 - `/to-ticket`, `/to-tasks`, `/to-spec`, `/design`, `/implement-spec` on a scratch GitHub issue: its labels match before and after (AC1). One resize updates only the `## Size` line.
 - Read the Jira and Linear `tracker_*.md`: no status, estimate or label write is left (AC2).
 - `/setup` on a scratch repo: no label offer, no labeling, stage or size field question (AC4).
