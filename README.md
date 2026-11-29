@@ -31,7 +31,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 
 ## How we use it
 
-1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, creates the stage and size labels, and adds the templates.
+1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json` and adds the templates.
 2. Give a raw request to `/sdlc:to-ticket`. It writes the story and sets the size.
 3. Run each next skill directly, for example `/sdlc:review 42`.
 
@@ -65,7 +65,7 @@ flowchart LR
     review -->|clean| document[document<br/>docs + ADR]
     document --> mergePr[merge-pr<br/>merge]
     mergePr --> retro[retro]
-    retro -->|next ready task| toTicket
+    retro -->|next task| toTicket
 
     subgraph helpers [Helpers used by other skills]
         orchestrator[orchestrator<br/>subagent rules]
@@ -84,7 +84,7 @@ flowchart LR
 | `to-tasks` | A story (M, or L with its design) must be split into tasks, one PR each. |
 | `to-spec` | A task needs its `SPEC.md`. |
 | `verify-spec` | A spec, a design, or their PR needs a check from a fresh context. |
-| `implement-spec` | A shaped task, or an XS edit, must be coded. Runs the local review before `qa`. |
+| `implement-spec` | A task with a merged spec, or an XS edit, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `open-pr` | A proven change needs a PR. |
 | `review` | A PR, a branch before its PR, spec or design needs a review from a fresh context. |
@@ -109,4 +109,4 @@ flowchart LR
 | `submit` | `open-pr` |
 | `ship` | `merge-pr` |
 
-Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working, and the stage labels do not change.
+Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working.

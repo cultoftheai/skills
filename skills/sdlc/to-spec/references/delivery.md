@@ -2,8 +2,8 @@
 
 - File path: `<specs.path>/<issue>-<slug>.md` (default `.sdlc/specs/<issue>-<slug>.md`), directly under `<specs.path>/`.
 - Branch: `git fetch origin <default_branch>`, then `git switch -c spec/<issue>-<slug> origin/<default_branch>`. If the branch already exists, switch to it.
-- Spec PR (`specs.delivery` = `pr`): commit `<specs.path>/<issue>-<slug>.md`, push `spec/<issue>-<slug>`, and open a PR whose body contains `Spec for #<issue>` (never `Closes #<issue>`, `Fixes #<issue>`, or `Resolves #<issue>`, so merging the spec does not close the task). Keep the task `ready` until the Spec PR merges; once merged, the task moves to `shaped`.
-- Direct delivery (`specs.delivery` = `direct`): commit `<specs.path>/<issue>-<slug>.md` directly on the branch (or `<default_branch>`) and set the task stage to `shaped`.
+- Spec PR (`specs.delivery` = `pr`): commit `<specs.path>/<issue>-<slug>.md`, push `spec/<issue>-<slug>`, and open a PR whose body contains `Spec for #<issue>` (never `Closes #<issue>`, `Fixes #<issue>`, or `Resolves #<issue>`, so merging the spec does not close the task).
+- Direct delivery (`specs.delivery` = `direct`): commit `<specs.path>/<issue>-<slug>.md` directly on the branch (or `<default_branch>`).
 
 ## `spec.storage`
 

@@ -4,7 +4,9 @@ Do each operation with the Jira tool that is connected in the session. If no Jir
 
 ## Read
 
-Get the issue with its title, description, status, labels and comments.
+Get the issue with its title, description, status and comments.
+
+An issue is open when its status category is not `done`.
 
 ## Create
 
@@ -12,7 +14,7 @@ Create the issue in the project `issue.project`, with the type that `issue.types
 
 ## Edit
 
-Update the description of the issue. Add labels to the issue. A Jira label has no spaces.
+Update the description of the issue.
 
 ## Comment
 
@@ -20,8 +22,4 @@ Add a comment to the issue. To update a comment, edit your own last comment.
 
 ## Size
 
-Add the label `size:<size>` and remove every other size label: `size:XS`, `size:S`, `size:M`, `size:L`, `size:XL`.
-
-## Stage
-
-Move the issue to the status that `issue.stages` gives for the stage. When it gives `null`, add the stage label instead. Then remove every other stage label: `ready`, `shaped`, `in-progress`, `review`, `done`, `blocked`. The stage of an issue is the stage whose status it has, or else its stage label.
+Rewrite the `## Size` line in the description, or append a `## Size` section when the description has none, and update the description.

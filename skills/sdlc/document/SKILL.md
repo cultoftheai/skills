@@ -7,7 +7,7 @@ argument-hint: "[task]"
 ## Dependencies
 
 - **(cli tool) git** [Must] - Reads the diff, commits and pushes the docs.
-- **(cli tool) gh** [Must] - GitHub official CLI. Reads the size label and finds the PR.
+- **(cli tool) gh** [Must] - GitHub official CLI. Reads the `## Size` line of the issue and finds the PR.
 
 ## Args
 
@@ -40,8 +40,8 @@ flowchart TD
 ## Flow steps
 
 1. **Settings exist?** - If `.sdlc/settings.json` exists, go to step 2. If not, stop and say `Run /setup first.`
-2. **Load task** - Read `default_branch` and `task.path` from the settings. Get the PR with `gh pr view --json number,closingIssuesReferences`, then the size label with `gh issue view <task> --json labels`. Read the diff with `git diff origin/<default_branch>...HEAD`, without the task folder. Read `<task.path>/<task>/SPEC.md` and the newest run in `<task.path>/<task>/QA.md`.
-3. **Worth documenting?** - If the label is `size:XS`, or the diff changes nothing a reader would look up (an internal refactor, tests only, build files), note the reason and go to step 8. If not, go to step 4.
+2. **Load task** - Read `default_branch` and `task.path` from the settings. Get the PR with `gh pr view --json number,closingIssuesReferences`, then the `## Size` line of the issue body with `gh issue view <task> --json body`. Read the diff with `git diff origin/<default_branch>...HEAD`, without the task folder. Read `<task.path>/<task>/SPEC.md` and the newest run in `<task.path>/<task>/QA.md`.
+3. **Worth documenting?** - If the `## Size` line says XS (a task with no `## Size` line is not XS), or the diff changes nothing a reader would look up (an internal refactor, tests only, build files), note the reason and go to step 8. If not, go to step 4.
 4. **Compare with spec** - List each point where SPEC.md and the diff or QA.md disagree, for example a dropped option, a renamed setting or a changed default. The diff and QA.md win.
 5. **Edit docs** - Find the docs the project already has: README files, a docs folder and the pages they link to. Write how the change works now: behaviour, configuration and extension points. Edit the page a reader opens first for this topic. Add a page only when no page covers the topic.
 6. **Write ADRs** - Find each decision in SPEC.md that the diff carries out and that names the alternatives it rejected. Write one ADR for each, in the folder and format of the existing ADRs. If there are none, create `docs/adr/NNNN-<slug>.md` with Status, Context, Decision, Rejected alternatives and Consequences.

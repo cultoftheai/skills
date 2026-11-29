@@ -46,7 +46,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `issue.*`, `sizing.*`, `templates.*` and the `guides.labeling` file. If the guide is `null`, say that you run without one. Read the reference for `issue.tracker`: `references/tracker_github.md`, `references/tracker_jira.md` or `references/tracker_linear.md`. If `--auto` is passed, read `references/auto_mode.md`.
+1. **Load settings** - If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `issue.*`, `sizing.*` and `templates.*`. Read the reference for `issue.tracker`: `references/tracker_github.md`, `references/tracker_jira.md` or `references/tracker_linear.md`. If `--auto` is passed, read `references/auto_mode.md`.
 2. **Find duplicates** - Search open and closed issues for the key terms of the request, as the tracker reference says. Skip the issue that you frame again.
 3. **Duplicate?** - An open issue with the same outcome is a duplicate. If there is one, go to step 10 and name it. If not, go to step 4.
 4. **Ask questions** - Suggest a depth from the request: light (1 to 5 questions), medium (6 to 10) or deep (more than 10). Ask the person to confirm or change it. Then ask questions up to that depth, only those whose answer changes the scope or an acceptance criterion. Stop early when no open question changes the scope. Read the code only to learn how the system behaves now, never to design.
@@ -54,7 +54,7 @@ flowchart TD
 6. **Write the story** - Read `references/story.md` and write the issue body. Skip this step for XS.
 7. **Criteria written?** - For XS, go to step 8. If no acceptance criterion can be written as observable behaviour, go to step 10 and say what is missing. If not, go to step 8.
 8. **Approved?** - Show the size line and the story. If the person corrects a signal or the story, go to step 4. If the person approves, go to step 9.
-9. **Create issues** - Create only what the size needs. XS gets nothing, S gets one task, and M and L get one story. XL gets an epic with one child issue for each story. Rewrite an existing issue in place by editing its body. Add the labels that the labeling guide asks for. On each sized issue, set the size and set the stage to `ready`. Do each of these as the tracker reference says. The stories of an epic get no labels until their own `to-ticket` run.
+9. **Create issues** - Create only what the size needs. XS gets nothing, S gets one task, and M and L get one story. XL gets an epic with one child issue for each story. Rewrite an existing issue in place by editing its body. Do each of these as the tracker reference says.
 10. **Report** - Give the report from the Output section.
 
 ## Rules
@@ -63,4 +63,4 @@ flowchart TD
 
 ## Output
 
-- The issues, with their size and stage, and a report: the size line, the issue links, and the duplicates found.
+- The issues and a report: the size line, the issue links, and the duplicates found.

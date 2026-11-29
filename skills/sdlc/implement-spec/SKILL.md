@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: Use when a shaped task is ready to be coded from its merged spec, or when an XS change (one obvious edit, no ticket) must be made. Names the data shape first, works test-first where a seam exists, commits passing units, runs local self-review and local self-QA in .sdlc/work, and stops for a re-size when the diff outgrows the review limit or the spec leaves a decision open. Triggers - implement this task, implement the spec, start coding, make this small fix. Not for writing the spec or opening the PR.
+description: Use when a task with a merged spec is ready to be coded, or when an XS change (one obvious edit, no ticket) must be made. Names the data shape first, works test-first where a seam exists, commits passing units, runs local self-review and local self-QA in .sdlc/work, and stops for a re-size when the diff outgrows the review limit or the spec leaves a decision open. Triggers - implement this task, implement the spec, start coding, make this small fix. Not for writing the spec or opening the PR.
 argument-hint: "<task|xs-edit> [--auto]"
 ---
 
@@ -13,7 +13,7 @@ argument-hint: "<task|xs-edit> [--auto]"
 
 ## Args
 
-- **task** [Must] - Number or key of a `shaped` task, or, for XS work, the edit in words.
+- **task** [Must] - Number or key of a task with a merged spec, or, for XS work, the edit in words.
 
 Ask interactively if any **Must** arg is missing.
 
@@ -54,7 +54,7 @@ flowchart TD
 ## Flow steps
 
 1. **Load settings** - If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `default_branch`, `issue.*`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `work.path` (fallback `.sdlc/work`), `task.path` (fallback `.sdlc/task`), `spec.storage`, `sizing.*`, and the `guides.development` file. If the guide is `null`, say that you run without one. Read the reference for `issue.tracker`: `references/tracker_github.md`, `references/tracker_jira.md`, or `references/tracker_linear.md`. If `--auto` is passed, read `references/auto_mode.md`.
-2. **Can implement-spec?** - A task needs the `shaped` or `in-progress` stage and its merged spec on `origin/<default_branch>` at `<specs.path>/<task>-*.md` (excluding `*-design.md` and `<specs.archive_path>/`), falling back to `<task.path>/<task>/SPEC.md` or the issue comment `## SPEC.md` when `spec.storage` is `issue_comment`. Fetch `origin <default_branch>` and switch to or create `<task>-<slug>` from `origin/<default_branch>` (keep an existing `in-progress` branch for `<task>`). An XS edit needs no ticket and no spec file; it must meet the XS conditions (at most `sizing.xs_max_files` files, about `sizing.xs_max_lines` lines, nothing under `sizing.risk_paths`, and no behaviour change) on a branch from `origin/<default_branch>`. If a condition fails, go to step 9 and name it. Otherwise create `<work.path>/<task>/` (or `<work.path>/xs/` for XS) without staging or committing it (if `git check-ignore -q <work.path>` fails, warn to gitignore `<work.path>/` via `setup`), set the task stage to `in-progress` as the tracker reference says (skip for XS), and go to step 3.
+2. **Can implement-spec?** - A task needs to be open and to have its merged spec on `origin/<default_branch>` at `<specs.path>/<task>-*.md` (excluding `*-design.md` and `<specs.archive_path>/`), falling back to `<task.path>/<task>/SPEC.md` or the issue comment `## SPEC.md` when `spec.storage` is `issue_comment`. Fetch `origin <default_branch>` and switch to or create `<task>-<slug>` from `origin/<default_branch>` (keep an existing `<task>-*` branch). An XS edit needs no ticket and no spec file; it must meet the XS conditions (at most `sizing.xs_max_files` files, about `sizing.xs_max_lines` lines, nothing under `sizing.risk_paths`, and no behaviour change) on a branch from `origin/<default_branch>`. If a condition fails, go to step 9 and name it. Otherwise create `<work.path>/<task>/` (or `<work.path>/xs/` for XS) without staging or committing it (if `git check-ignore -q <work.path>` fails, warn to gitignore `<work.path>/` via `setup`), and go to step 3.
 3. **Name the data shape** - Before any logic, write the types, records or messages that the change adds or changes, as the spec says.
 4. **Build one unit** - Take the next item of the spec's test plan. Where a seam exists, write the test first and see it fail. A bug fix starts with a failing test that shows the bug. When something breaks, apply `root-cause`. End the unit with a passing check and commit it.
 5. **Within the spec?** - Run `git diff --shortstat origin/<default_branch>...HEAD -- . ":!<work.path>"` (also excluding `":!<task.path>"` when set). If inserted plus deleted lines pass `sizing.review_limit`, or the next unit needs a decision that the spec does not cover, stop for a re-size: write the signal in a comment on the issue and go to step 9. If not, go to step 6.
@@ -71,4 +71,4 @@ flowchart TD
 
 ## Output
 
-- Commits on the task branch, `<work.path>/<id>/self-review.md` and `<work.path>/<id>/self-qa.md` (uncommitted), the task `in-progress`, and a report: the commits, the checks run, the diff size against `sizing.review_limit`, each local review finding with its decision and result, the local QA result, and any stop with its reason.
+- Commits on the task branch, `<work.path>/<id>/self-review.md` and `<work.path>/<id>/self-qa.md` (uncommitted), and a report: the commits, the checks run, the diff size against `sizing.review_limit`, each local review finding with its decision and result, the local QA result, and any stop with its reason.
