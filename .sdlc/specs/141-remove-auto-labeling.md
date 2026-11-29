@@ -1,7 +1,7 @@
 # Spec: Revert all auto-labeling features from skills
 
 Task: #141 (an S story, one task). Story: #141. Design: none.
-Size: S, kept. The owner overrides the L triggers in the issue. 10 skills and README, about 200 changed lines, mostly deleted. No risk path.
+Size: S, kept. The owner overrides the L triggers in the issue. 11 skills and README, about 200 changed lines, mostly deleted. No risk path.
 Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the label commands this task removes. Paths and steps below are as on #142's tree. Start only after it merges, and re-check each cited step then.
 
 ## Data shape
@@ -35,6 +35,7 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - `/setup` on a scratch repo: no label offer, no labeling, stage or size field question (AC4).
 - `/document` on an XS-sized issue skips; `/retro` reads the `## Size` line (AC6, AC7).
 - `test ! -e skills/sdlc/next` passes (AC5).
+- Gates on scratch issues with no stage labels: `to-spec` on a task with an open Spec PR runs, and after the PR merges it stops; `implement-spec` stops before the spec merges and runs after; `design` on an L story with a merged design stops; `to-tasks` on an L story stops before its Design PR merges; each stops on a closed issue.
 - The PR description lists each removed behaviour (AC9).
 
 ## Assumptions
