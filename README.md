@@ -115,7 +115,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 
 | Target | Playbook |
 | --- | --- |
-| A spec file path, or without `--local` a Spec PR (every changed path under the specs folder, and a spec added or changed outside its archive folder) or an issue that has a spec | `spec.md`: verifies the spec in one fresh verifier subagent against the five spec questions and every cited path, symbol and seam, and posts one comment review on a Spec PR. It never commits, opens an issue or resolves a thread. |
+| A spec file path, or without `--local` a Spec PR (every changed path under the specs folder, and one of them, outside its archive folder, adds lines) or an issue that has a spec | `spec.md`: verifies the spec in one fresh verifier subagent against the five spec questions and every cited path, symbol and seam, and posts one comment review on a Spec PR. It never commits, opens an issue or resolves a thread. |
 | A PR, or with `--local` a task or `-` for a no-ticket fix | `code.md`: reviews the code diff in fresh reviewer subagents and posts one comment review on a PR. It never commits, opens an issue or resolves a thread. |
 
 The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no frontmatter and no slash command, and are not skills.
