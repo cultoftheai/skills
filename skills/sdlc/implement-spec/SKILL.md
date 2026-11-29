@@ -9,7 +9,7 @@ argument-hint: "<task|fix> [--auto]"
 - **(skill) `root-cause`** [Optional] - Applied when a test, a check, the build, or local QA fails. Ships in the `misc` plugin. When it is not installed, trace the failure to the first place where it went wrong and fix it there.
 - **(skill) `review`** [Must] - Runs the local self-review of the branch and its verify.
 - **(skill) `qa`** [Must] - Runs local self-QA on the running surface.
-- **(skill) `orchestrator`** [Optional] - Says how to start `review` in a fresh subagent. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result. If you cannot start one, stop and say so.
+- **(skill) `orchestrator`** [Optional] - Says how to start `review` in a fresh subagent. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result.
 
 ## Args
 
