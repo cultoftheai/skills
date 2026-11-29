@@ -38,7 +38,7 @@ flowchart TD
    - Its parent with its kind, and each sub-issue with its kind and state.
    - Its blocked-by links.
    - On a story, whether the body has an `## Acceptance criteria` heading.
-   - On an epic, its story lines: the `- ` bullets after `## Stories`, up to the next heading or the first line that is neither a bullet nor blank.
+   - On an epic, its story lines: the text after the `- ` of each bullet after `## Stories`, up to the next heading or the first line that is neither a bullet nor blank.
    - Kind: the key of `issue.types` whose value is the tracker type of the issue (`subtask` is a task too). When no kind or more than one kind matches (Linear, a repository with no types, an issue with no type, or a type that two kinds share), take the kind from the body by checking these headings in this order, wherever they stand in the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task. A body with none of them has no kind.
 3. **Name the state** - Take the first state in this order that matches, and tell the person the state before any change on the tracker:
 
