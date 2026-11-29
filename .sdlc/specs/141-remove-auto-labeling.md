@@ -11,7 +11,7 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 ## Seam
 - Each `## Size` section in a `tracker_*.md` (to-ticket, to-tasks, to-spec, design) says to rewrite the `## Size` line in the body (`gh issue edit --body-file`; on Jira and Linear, update the description). It sets no label and no estimate. Every caller that raises a size keeps working through this.
 - Each `## Stage` section in a `tracker_*.md` (to-ticket, to-tasks, to-spec, design, implement-spec) is deleted, with every step that calls it. Each "Add labels" sentence goes too. Issue reads drop `labels` from the fields and from each "Read the issue with its title, body, labels" step.
-- Gates read structure, not stages. `design`: an L story by its `## Size` line, with no sub-issues. `to-tasks`: an L story needs a merged design, any other story may run. `to-spec`: a task, or an S story with no sub-issues (see Assumptions). `implement-spec`: a merged spec. `auto_mode.md` files follow.
+- Gates read structure, not stages. `design`: an L story by its `## Size` line, with no sub-issues and no `<specs.path>/<n>-*-design.md` on `origin/<default_branch>`. `to-tasks`: an L story needs a merged design, any other story may run. `to-spec`: a task with no `<specs.path>/<n>-*.md` spec on `origin/<default_branch>`. `implement-spec`: a merged spec. A stop names the merged file. `auto_mode.md` files follow.
 - Stage words go from args, descriptions and README rows: "a `shaped` task" becomes "a task with a merged spec", "a shaped L story" becomes "an L story with a merged design", "a `ready` task" becomes "a task".
 
 ## Files
