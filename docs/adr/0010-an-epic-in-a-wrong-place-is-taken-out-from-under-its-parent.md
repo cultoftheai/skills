@@ -1,4 +1,4 @@
-# 31. An epic in a wrong place is taken out from under its parent
+# 10. An epic in a wrong place is taken out from under its parent
 
 ## Status
 

@@ -1,4 +1,4 @@
-# 32. The invalid shape report reads a missing link itself
+# 11. The invalid shape report reads a missing link itself
 
 ## Status
 
