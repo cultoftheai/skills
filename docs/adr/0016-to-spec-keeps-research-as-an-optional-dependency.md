@@ -1,4 +1,4 @@
-# 15. to-spec keeps research as an optional dependency
+# 16. to-spec keeps research as an optional dependency
 
 ## Status
 
