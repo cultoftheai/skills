@@ -6,7 +6,7 @@ argument-hint: "<task|fix> [--auto]"
 
 ## Dependencies
 
-- **(skill) `root-cause`** [Must] - Applied when a test, a check, the build, or local QA fails.
+- **(skill) `root-cause`** [Optional] - Applied when a test, a check, the build, or local QA fails. Ships in the `misc` plugin. When it is not installed, trace the failure to the first place where it went wrong and fix it there.
 - **(skill) `review`** [Must] - Runs the local self-review of the branch and its verify.
 - **(skill) `qa`** [Must] - Runs local self-QA on the running surface.
 - **(skill) `orchestrator`** [Must] - Says how to start `review` in a fresh subagent.
