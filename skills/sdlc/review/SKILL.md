@@ -43,7 +43,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Check settings** - If `.sdlc/settings.json` does not exist, only the `feedback` row can match in step 2 (its playbook reads `references/standalone.md`). If it does not match, say `Run /setup first.` and stop.
+1. **Check settings** - If `.sdlc/settings.json` does not exist, only the `feedback` row can match in step 2 (its playbook reads `references/standalone.md`).
 2. **Select playbook** - Read the target. With `--auto`, no target and no `--local`, the target is the PR of the current branch from `gh pr view`. Read `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`) and `spec.storage` (default `local`) from `.sdlc/settings.json`. A Spec PR is a PR whose `gh pr view <pr> --json files` lists at least one file, every path under `<specs.path>/`, and one path outside `<specs.archive_path>/` with `additions` above 0. Take the first row that matches:
 
    | # | Playbook | Matches when | File |
@@ -52,7 +52,7 @@ flowchart TD
    | 2 | `spec` | The target is a file path that ends in `.md`. Without `--local` only, it may also be a Spec PR, or an issue that is not a PR and has a spec: `<specs.path>/<issue>-*.md`, `<task.path>/<issue>/SPEC.md`, or the issue comment starting with `## SPEC.md` when `spec.storage` is `issue_comment` | `playbooks/spec.md` |
    | 3 | `code` | `--local` is set, or `gh pr view <target>` finds a PR | `playbooks/code.md` |
 
-3. **Playbook found?** - If a row matches, go to step 4. If not, say that `review` only reviews pull requests, specs or `--local` branch diffs, and go to step 5.
+3. **Playbook found?** - If a row matches, go to step 4. If not, say `Run /setup first.` when `.sdlc/settings.json` does not exist, or else that `review` only reviews pull requests, specs or `--local` branch diffs, and go to step 5.
 4. **Run playbook** - Read the file of the row and run its steps with the target and the flags. A `references/` or `assets/` path in a playbook is relative to the directory of this SKILL.md. The `code` playbook reads `references/reviewer_brief.md`, `references/verify_brief.md` and `references/threads.md`. The `spec` playbook reads `references/spec_brief.md`. The `feedback` playbook reads `references/threads.md`, `references/standalone.md`, `references/auto_mode.md`, `references/review_format.md` and `assets/templates/review.md`.
 5. **Report** - Give the report from the Output section.
 
