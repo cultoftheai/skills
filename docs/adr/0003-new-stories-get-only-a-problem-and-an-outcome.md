@@ -1,4 +1,4 @@
-# 2. New stories get only a problem and an outcome
+# 3. New stories get only a problem and an outcome
 
 ## Status
 
