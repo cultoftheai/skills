@@ -1,6 +1,6 @@
 # review-triage.md format
 
-Path: `<work.path>/<id>/review-triage.md` (fallback `.sdlc/work/<id>/review-triage.md`). Never stage or commit this file. `<id>` is the issue linked to the pull request: check `closingIssuesReferences` first, then `Spec for #<id>` or `Design for #<id>` in the PR body (`gh pr view <pr> --json body,closingIssuesReferences`). If the pull request links no issue, use `pr-<pr>` for `<id>`.
+Path: `<work.path>/<id>/review-triage.md` (fallback `.sdlc/work/<id>/review-triage.md`). Never stage or commit this file. `<id>` is the issue linked to the pull request: check `closingIssuesReferences` first, then `Spec for #<id>` in the PR body (`gh pr view <pr> --json body,closingIssuesReferences`). If the pull request links no issue, use `pr-<pr>` for `<id>`.
 
 Put each new round at the top, under the title. Keep the older rounds. Write one row for each thread that the round answered.
 

@@ -14,11 +14,6 @@
 - A wide mechanical change that cannot land in one slice gets three tasks in sequence: expand (add the new form next to the old one), migrate (move each user to the new form), contract (remove the old form).
 - Add a blocking edge only when a task cannot start before the other one merges. Independent vertical slices have no edge between them and can run in parallel.
 
-## Re-size
-
-- One task: the story is an S (step 5).
-- On an M story, more tasks than `sizing.m_max_tasks`: the story is an L. Set the `## Size` line of the story to L as the tracker reference says, create no task, and stop. An L story needs a design before `to-tasks`: say so in the report.
-
 ## Task body
 
 Fill in the template at `templates.task`. If that file does not exist, use `assets/templates/task.md` and say so in the report.

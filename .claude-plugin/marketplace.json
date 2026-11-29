@@ -9,7 +9,7 @@
     {
       "name": "sdlc",
       "source": "./skills/sdlc",
-      "description": "Takes a request from idea to merged, documented code. GitHub issues hold the record, and the size of a request sets how much process it gets.",
+      "description": "Takes a request from idea to merged, documented code. GitHub issues hold the record of the work.",
       "category": "development"
     },
     {

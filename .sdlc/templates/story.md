@@ -12,6 +12,3 @@
 
 ## Out of scope
 - <what a reader might expect that this does not do>
-
-## Size
-<the size line>
