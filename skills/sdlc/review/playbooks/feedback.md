@@ -1,6 +1,6 @@
 # Feedback
 
-Target: a PR of the `gh` user with review threads to answer, selected without `--local` and `--verify`. It triages each unresolved review thread, applies the accepted changes, verifies them, replies on every thread, resolves where allowed, asks for re-review once and records the triage log locally. `--level` does not apply to it: when it is given, say so in the report.
+Target: a PR with review threads that someone else opened and that wait for the `gh` user, selected without `--local` and `--verify`. It triages each unresolved review thread, applies the accepted changes, verifies them, replies on every thread, resolves where allowed, asks for re-review once and records the triage log locally. `--level` does not apply to it: when it is given, say so in the report.
 
 ## Steps
 
