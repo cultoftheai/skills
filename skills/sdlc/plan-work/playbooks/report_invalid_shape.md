@@ -30,7 +30,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
 
 ## Rules
 
-1. Create, edit, move, close, link or comment on no issue. Read only. If the person asks for a fix during the run, do not make it: name the step for them to take.
+1. Create, edit, move, close, link or comment on no issue. Read only. If the person asks for a fix, during the run or in reply to the report, do not make it and do not offer to make it: name the step for them to take on the tracker.
 2. Name every broken pair, not only the first.
 
 ## Output
