@@ -32,11 +32,11 @@ Dry run: a fresh agent runs `/plan-work <story>` by the text of `plan-work/SKILL
 - The same run: each `- [ ]` line of #30 is in exactly one task body, word for word, and no task body has a `- [ ]` line that #30 lacks (AC2).
 - Story #31 whose two criteria both need a new stored invoice field: the breakdown has a foundation task first and both slices plan `--blocked-by` on it; each other task gives a result someone can use or see alone; no task covers one layer only unless it is that foundation (AC3, AC4).
 - Story #30: the CSV and PDF tasks have no blocked-by between them (AC5).
-- A story whose body names a class and a table: no task title or body names a file, class, table, column or build step (AC6).
+- A story whose body names a class and a table: no task title or goal names a file, class, table, column or build step (AC6).
 - A story with a criterion that names a class: the task copies that criterion word for word, and no task title or goal names a file, class, table, column or build step (AC2, AC6).
 - Story #33 with one criterion: no `gh issue create` is planned and the report says to run `to-spec` on #33 (AC7).
 - No create is planned before the approval point; the shown breakdown has each title, goal, criteria and blockers; on #31, "merge the two export tasks" gives a new breakdown of two tasks shown again; on #30, the same change leaves one task and the step 2 result; "no" plans no create (AC7, AC8).
-- After approval on #31: the report lists each task with its link and its blockers, the foundation created before the slices. If the second create fails, the report links the foundation and lists the slices not created with their criteria (AC2, AC9).
+- After approval on #31: the report lists each task with its link and its blockers, the foundation created before the slices. If the second create fails, the report links the foundation and lists the slices not created with their criteria and blockers (AC2, AC9).
 - File checks: `grep -nE -- '--auto|unattended|to-ticket|to-tasks' skills/sdlc/plan-work/playbooks/split_story_into_tasks.md` finds nothing; the file has no `---` line, one `# ` title, a `State:` line, `## Steps`, `## Rules` and `## Output`, and its last step ends with "Go to SKILL.md step 6."; `git diff --name-only origin/163-plan-work-skill...HEAD -- skills README.md` lists only that file.
 
 ## Assumptions
