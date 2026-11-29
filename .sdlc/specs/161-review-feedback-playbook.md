@@ -1,7 +1,7 @@
 # Spec: Fold handle-review into review as the feedback playbook
 
 Task: #161. Story: none (the task sits directly under epic #151). Epic: #151.
-Written against `main` at 2ad25ac (after #159 merged).
+Written against `main` at 77f2f09 (after #159 merged and its spec was archived).
 
 ## Data shape
 - No type, record or setting changes. `review` keeps its name, args and flags, and its `spec` and `code` rows as written; `handle-review` stops being a skill.
@@ -22,11 +22,11 @@ Written against `main` at 2ad25ac (after #159 merged).
 - `skills/sdlc/handle-review/`, `.agents/skills/handle-review`, `.claude/skills/handle-review` - removed.
 - `README.md` - drop `handle-review` from the `sdlc` row of Plugins and its row in "What each skill does"; the `review` row adds "`feedback` answers the review threads of a PR"; the diagram node `handleReview[handle-review]` becomes the `feedback` playbook of `review`; "Reviewing with `review`" adds the `feedback` row above `spec`; "Renamed skills" adds `handle-review` -> `review` and one note: it is now the `feedback` playbook, run `/sdlc:review <pr>` on a PR with review threads to answer.
 - `.sdlc/specs/161-review-feedback-playbook.md` - this spec.
-- `open-pr`, `merge-pr`, `qa` and `implement-spec` name no `handle-review` today (`git grep` at 2ad25ac) and are not changed.
+- `open-pr`, `merge-pr`, `qa` and `implement-spec` name no `handle-review` today (`git grep` at 77f2f09) and are not changed.
 
 ## Test plan
 - `test ! -e` on `skills/sdlc/handle-review`, `.agents/skills/handle-review` and `.claude/skills/handle-review`; `claude plugin validate skills/sdlc` passes and lists no `sdlc:handle-review`; `git grep -n handle-review` outside `.sdlc/specs/`, `.sdlc/task/` and `docs/adr/` finds only the README "Renamed skills" row and note (AC4).
-- `git diff -M --summary origin/main...HEAD` shows the five moved files as 100% renames; a script compares `handle-review/SKILL.md` steps 1 to 9, Rules and Output at 2ad25ac with `feedback.md`: the only difference is the step 9 handoff (AC2).
+- `git diff -M --summary origin/main...HEAD` shows the five moved files as 100% renames; a script compares `handle-review/SKILL.md` steps 1 to 9, Rules and Output at 77f2f09 with `feedback.md`: the only difference is the step 9 handoff (AC2).
 - Lint of `review/SKILL.md` (create-skill rules); each `references/` and `assets/` path it names exists (AC1).
 - A fresh agent dry-runs router steps 1 to 3 from the branch, with the thread listing given as a fixture where a PR's listing must be faked (this repo has one GitHub account, so no real thread has `needs_reply` true): a PR of the `gh` user with a thread to answer selects `feedback`, also a Spec PR; the same PR when the `gh` user is not its author, the same PR with `--verify` or `--local` and a PR with no thread to answer select `code` or `spec` as today; without settings a PR with a thread to answer selects `feedback` and any other target gets `Run /setup first.` (AC1).
 - `grep -n -E 'git commit|git push|gh issue create|resolveReviewThread'` finds nothing in `code.md` and `spec.md`; their Rules forbid commit, opening an issue and resolving a thread; router rule 3 says only `feedback` does (AC3).
