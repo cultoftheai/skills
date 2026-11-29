@@ -25,6 +25,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
      | 7 | A story under a task | Move it under an epic. |
 
      To make an issue a kind is to set its tracker type. On a tracker with no types, it is to give its body the heading of the kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
+3. **Report** - Add the line `Nothing was changed on the tracker.` and the next step: take the steps, then run `plan-work` on the issue again. Go to SKILL.md step 6.
 
 ## Rules
 
@@ -33,4 +34,4 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
 
 ## Output
 
-- For the report: the state `invalid shape` and each pair that breaks it.
+- For the report: the state `invalid shape`, one line for each broken pair, the line `Nothing was changed on the tracker.`, and the next step.
