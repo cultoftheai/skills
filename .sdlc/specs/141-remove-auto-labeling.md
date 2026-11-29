@@ -33,11 +33,11 @@ Blocked by PR #142 (#135): it deletes `next` and the scripts and inlines the lab
 - Read the Jira and Linear `tracker_*.md`: no status, estimate or label write is left (AC2).
 - `/setup` on a scratch repo: no label offer, no labeling, stage or size field question (AC4).
 - `/document` on an XS-sized issue skips; `/retro` reads the `## Size` line (AC6, AC7).
-- `/to-spec` on an S story with no sub-issues writes a spec; on an M story it stops and names `to-tasks`.
+- `test ! -e skills/sdlc/next` passes (AC5).
 - The PR description lists each removed behaviour and the `to-spec` gate change (AC9).
 
 ## Assumptions
-- PR #142 merges first. It deletes `next`, so AC5 holds with no change here.
+- PR #142 merges first. It deletes `next`, so AC5 holds with no change here. If `skills/sdlc/next` still exists when this starts, stop and re-size: AC5 then needs `next_step.sh` changes.
 - `to-spec` accepting an S story is a named change. `to-tasks` step 5 already keeps a one-task story as an S with no task, and today's routing sends it to `to-spec`, which then rejects it.
 
 ## Open questions
