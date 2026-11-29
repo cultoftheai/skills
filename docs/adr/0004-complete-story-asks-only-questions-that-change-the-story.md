@@ -1,4 +1,4 @@
-# 11. Complete a story asks only questions that change the story
+# 4. Complete a story asks only questions that change the story
 
 ## Status
 
@@ -19,4 +19,4 @@ Step 3 asks only questions whose answer changes an acceptance criterion or the o
 ## Consequences
 
 - A story whose criteria follow from its own text gets no question.
-- The run cannot ask about a section other than the criteria and the out-of-scope list. When such a section cannot be filled, the run stops (ADR 12).
+- The run cannot ask about a section other than the criteria and the out-of-scope list. When such a section cannot be filled, the run stops (ADR 5).

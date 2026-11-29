@@ -1,4 +1,4 @@
-# 12. Complete a story stops when a section cannot be filled
+# 5. Complete a story stops when a section cannot be filled
 
 ## Status
 
@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The `complete_story` playbook of `plan-work` rewrites a story in place from the story template. Step 4 fills every section (Problem, Who it is for, Outcome, Acceptance criteria and Out of scope) and leaves no `<...>` placeholder. Each section has its own sources: a missing Outcome comes from the Problem and the parent epic, and a missing Problem, Who it is for or Out of scope comes from the story, its comments, its epic and the answers. Step 3 asks only questions that change a criterion or the out-of-scope list (ADR 11).
+The `complete_story` playbook of `plan-work` rewrites a story in place from the story template. Step 4 fills every section (Problem, Who it is for, Outcome, Acceptance criteria and Out of scope) and leaves no `<...>` placeholder. Each section has its own sources: a missing Outcome comes from the Problem and the parent epic, and a missing Problem, Who it is for or Out of scope comes from the story, its comments, its epic and the answers. Step 3 asks only questions that change a criterion or the out-of-scope list (ADR 4).
 
 ## Decision
 

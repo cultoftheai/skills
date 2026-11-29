@@ -1,4 +1,4 @@
-# 13. Complete a story reads sibling stories through the epic
+# 6. Complete a story reads sibling stories through the epic
 
 ## Status
 
