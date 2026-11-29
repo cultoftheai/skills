@@ -7,11 +7,14 @@ State: `story without criteria`. The input is an open story with no `## Acceptan
 1. **Find duplicates** - Search open and closed issues for the key terms of the story, as the tracker reference says. Skip the story itself.
 2. **Duplicate?** - An open issue with the same outcome is a duplicate. If there is one, name it and go to SKILL.md step 6. If not, go to step 3.
 3. **Ask questions** - Ask only questions whose answer changes an acceptance criterion or the out-of-scope list. Ask none when there is no such question. Stop early when no open question changes a criterion or the out-of-scope list. Read the code only to learn how the system behaves now, never to design.
-4. **Write the story** - Write the body of the story:
-   - Fill in the template at `templates.story`. If that file does not exist, use the skill's `assets/templates/story.md` and say so in the report.
-   - At most about 30 lines. Use the project's own terms from the request and the code. Every acceptance criterion is behaviour that someone can observe without reading the code.
+4. **Write the story** - Write the new body of the story. The title stays.
+   - Fill in every section of the template at `templates.story`, and leave no `<...>` placeholder. If that file does not exist, use the skill's `assets/templates/story.md` and say so in the report.
+   - Keep the meaning of an existing Problem and Outcome, and reword them only to fit the template. Write a missing Outcome from the Problem and the title and body of the parent epic, or from the Problem alone when the story has no epic. Write a missing Problem, Who it is for or Out of scope from the title, body and comments of the story, its epic and the answers. Put other text of the old body into the section where it belongs.
+   - Use the project's own terms from the story, its comments, its epic and the code. Every acceptance criterion is behaviour that someone can observe without reading the code, with no class names, files, schema or how to build it.
    - Test each criterion: could someone who did not write the story say if it holds? If not, rewrite it.
-5. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, say what is missing and go to SKILL.md step 6. If not, go to step 6 of this playbook.
+   - When the story has a parent epic, read the state of the epic as `## Read state` in the tracker reference says. Its other stories, open or closed, are the sibling stories. Drop or rewrite each criterion that checks the same behaviour as a criterion of a sibling story.
+   - At most about 30 lines.
+5. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, or another section cannot be filled from those sources, change nothing on the tracker, say what is missing and go to SKILL.md step 6. If not, go to step 6 of this playbook.
 6. **Approved?** - Show the story. If the person corrects it, go to step 3. If the person approves, go to step 7.
 7. **Edit the story** - Rewrite the story in place by editing its body, as the tracker reference says. Go to SKILL.md step 6.
 
