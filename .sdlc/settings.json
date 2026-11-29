@@ -4,7 +4,7 @@
     "development": "CONTRIBUTING.md",
     "code_review": "REVIEWING.md",
     "qa": "TESTING.md",
-    "labeling": "LABELING.md"
+    "labeling": null
   },
   "templates": {
     "story": ".sdlc/templates/story.md",
