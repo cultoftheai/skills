@@ -102,7 +102,7 @@ flowchart LR
 | `invalid shape`: a parent and sub-issue pair that is not a story under an epic or a task under a story | `report_invalid_shape.md`: names each broken pair, changes nothing |
 | `closed` | none |
 | `raw description`: loose text, or an issue with no kind | `frame_raw_description.md` |
-| `epic with missing stories`: a `## Stories` line that names no child issue by number, key or whole title | `create_missing_stories.md`: names the lines, creates nothing |
+| `epic with missing stories`: a `## Stories` line that names no child issue by number, key or whole title | `create_missing_stories.md`: after approval, creates one story for each such line |
 | `epic complete` | none, next: `plan-work` on each story |
 | `story without criteria` | `complete_story.md` |
 | `story with tasks` | none, next: `to-spec` on each task |
