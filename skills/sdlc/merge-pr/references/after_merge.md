@@ -1,20 +1,12 @@
 # After the merge
 
-Run from the repository root. A second run is safe: it skips a stage that is set and a cleanup PR that is open.
-
-## Stage
-
-Read the PR with `gh pr view <pr> --json state,baseRefName,body,closingIssuesReferences,files`. Stop when `state` is not `MERGED`.
-
-- A Code PR closes issues (`closingIssuesReferences`): set `done` on each of them.
-- Otherwise, a Spec or Design PR names issues with `Spec for #<n>` or `Design for #<n>` in its body, in any case: set `shaped` on each of them.
-- Otherwise there is nothing to do.
-
-Set a stage with `gh issue edit <n> --add-label <stage> --remove-label <other stage labels on the issue>`. The stage labels are `ready`, `shaped`, `in-progress`, `review`, `done` and `blocked`. Read the labels of the issue with `gh issue view <n> --json labels`, and leave out `--remove-label` when it has no other stage label.
+Run from the repository root. A second run is safe: it skips a cleanup PR that is open.
 
 ## Cleanup PR
 
-Open cleanup PRs only for a Code PR that set `done`, when `.sdlc/settings.json` exists, when `specs.on_ship` is `archive` or `delete` or `task.keep` is `false`, and when the PR changes a file outside `<specs.path>/`. Run `git fetch origin <base>`, where `<base>` is `baseRefName`. Then, for each closed issue:
+Read the PR with `gh pr view <pr> --json state,baseRefName,body,closingIssuesReferences,files`. Stop when `state` is not `MERGED`.
+
+Open cleanup PRs only for a Code PR that closes issues (`closingIssuesReferences`), when `.sdlc/settings.json` exists, when `specs.on_ship` is `archive` or `delete` or `task.keep` is `false`, and when the PR changes a file outside `<specs.path>/`. Run `git fetch origin <base>`, where `<base>` is `baseRefName`. Then, for each closed issue:
 
 1. Find the paths on `origin/<base>`:
    - When `specs.on_ship` is `archive` or `delete`: the files `<specs.path>/<issue>-*.md` that `git ls-tree --name-only origin/<base> -- <specs.path>/` lists, without `*-design.md` and without files in a subfolder such as `<specs.archive_path>/`.

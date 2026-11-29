@@ -7,7 +7,7 @@ argument-hint: "[task] [--repo] [--auto]"
 ## Dependencies
 
 - **(cli tool) jq** [Must] - Reads the JSONL transcripts with the filters in `references/harness.md`.
-- **(cli tool) gh** [Must] - Reads the size label of the task and its merged pull request.
+- **(cli tool) gh** [Must] - Reads the `## Size` line of the task and its merged pull request.
 - **(cli tool) zstd** [Optional] - Reads compressed Codex transcripts.
 
 ## Args
@@ -55,7 +55,7 @@ flowchart TD
 3. **Collect repo findings** - Read `references/repo_retro.md` and do what it says. Go to step 7.
 4. **Collect evidence** - Read `references/harness.md`. For each harness in it, read the transcripts with the filter as it says. `<path>` is the worktree of the task when `retro.scope` is `worktree`, and the repo root when it is `repo`. If the worktree is gone, ask the user for its path, or use the repo root with `--auto`. If no harness has a session of the path, there is no chat data: tell the user and use only the review data. Read `<work.path>/<task>/review-triage.md` (falling back to legacy `<task.path>/<task>/REVIEW.md`, or git history if that legacy folder was removed).
 5. **Find repeats** - Group the user messages and review threads by the mistake that they correct. Keep a group only when it holds two or more corrections. Drop each lesson that a `retro.md` under `<work.path>` (or a legacy `RETRO.md` under `<task.path>`) marks as rejected.
-6. **Check sizing** - Compare the size label of the task with the merged pull request: changed files, changed lines, tasks and modules. If the size was wrong, propose a change to one `sizing` key, never more.
+6. **Check sizing** - Compare the `## Size` line in the body of the task with the merged pull request: changed files, changed lines, tasks and modules. When the task has none, compare the `## Size` line of its parent story with all merged pull requests of the story's tasks. When neither has one, skip this check and say so. If the size was wrong, propose a change to one `sizing` key, never more.
 7. **Choose form** - For each lesson, take the cheapest form that stops the repeat: a lint rule or a test, then a line in a guide, then an edit to a skill, then a note. Name the file that the lesson changes.
 8. **Get approval** - Show the proposals. Ask the user to accept or reject each one, and ask for the reason of each rejection. Skip this step with `--auto`.
 9. **Record and apply** - Write `<work.path>/<task>/retro.md` (or `<work.path>/retro.md` for `--repo`) in the format of `references/retro_format.md` without staging or committing it (`mkdir -p`; warn if `git check-ignore -q <work.path>` fails). Apply each accepted lesson. Do not commit.
