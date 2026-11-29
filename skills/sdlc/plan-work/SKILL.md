@@ -38,8 +38,8 @@ flowchart TD
    - Its parent with its kind, and each sub-issue with its kind and state.
    - Its blocked-by links.
    - On a story, whether the body has an `## Acceptance criteria` heading.
-   - On an epic, its story lines: the `- ` bullets after `## Stories`, up to the next heading or the first line that is neither a bullet nor blank.
-   - Kind: the key of `issue.types` whose value is the tracker type of the issue (`subtask` is a task too). When no kind or more than one kind matches (Linear, a repository with no types, an issue with no type, or a type that two kinds share), take the kind from the body, first match wins: `## Stories` is an epic, `## Problem` a story, `## Goal` a task. Anything else has no kind.
+   - On an epic, its story lines: the text after the `- ` of each bullet after `## Stories`, up to the next heading or the first line that is neither a bullet nor blank.
+   - Kind: the key of `issue.types` whose value is the tracker type of the issue (`subtask` is a task too). When no kind or more than one kind matches (Linear, a repository with no types, an issue with no type, or a type that two kinds share), take the kind from the body by checking these headings in this order, wherever they stand in the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task. A body with none of them has no kind.
 3. **Name the state** - Take the first state in this order that matches, and tell the person the state before any change on the tracker:
 
    | # | State | Matches when | Playbook |
@@ -47,7 +47,7 @@ flowchart TD
    | 1 | `invalid shape` | The pair of the issue under its parent, or of any sub-issue under the issue, is not a story under an epic or a task under a story | `playbooks/report_invalid_shape.md` |
    | 2 | `closed` | The issue is closed | none |
    | 3 | `raw description` | The input is a loose description, or an issue with no kind | `playbooks/frame_raw_description.md` |
-   | 4 | `epic with missing stories` | An epic has a story line that holds neither the number or key of a child issue (such as `#42` or `ABC-12`) nor its title, ignoring case | `playbooks/create_missing_stories.md` |
+   | 4 | `epic with missing stories` | An epic has a story line that neither holds the number or key of a child issue as a whole reference (such as `#42` or `ABC-12`, so `#42` does not hold `#4`) nor is the whole title of a child issue, ignoring case (so the line "Login with SSO" is not the title "Login") | `playbooks/create_missing_stories.md` |
    | 5 | `epic complete` | Any other epic | none |
    | 6 | `story without criteria` | A story has no `## Acceptance criteria` heading | `playbooks/complete_story.md` |
    | 7 | `story with tasks` | A story with criteria has task sub-issues | none |
