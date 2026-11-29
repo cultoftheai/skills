@@ -37,4 +37,4 @@ State: `story to split`. The input is an open story with acceptance criteria and
 ## Output
 
 - Task sub-issues of the story, with native blocked-by links.
-- For the report: each task with its link and its blockers, or the one-task result, or the declined breakdown, or after a failed create the tasks created with their links and the tasks not created with their criteria. Name the fallback template when it was used. Give the next step: `to-spec` on each task, `to-spec` on the story for one task, or `plan-work` on the story again after a decline.
+- For the report: each task with its link and its blockers, or the one-task result, or the declined breakdown, or after a failed create the tasks created with their links and the tasks not created with their criteria and blockers. Name the fallback template when it was used. Give the next step: `to-spec` on each task, `to-spec` on the story for one task, or `plan-work` on the story again after a decline.
