@@ -26,7 +26,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
 
      To make an issue a kind is to set its tracker type: the value of `issue.types` for that kind, or of `subtask` for a task under a story. Where SKILL.md step 2 takes the kind from the body (a tracker with no types, or a type that two kinds share), it is also to give its body the heading of the kind and take out the heading of any other kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
    - Conflict: when the steps of two lines make one issue two different kinds, add one line after them: `Conflict: <issue link> is made a <kind> in one step and a <kind> in another. Take one of the two steps, then run plan-work again.`
-3. **Report** - Add the line `Nothing was changed on the tracker.` and the next step: take the steps, then run `plan-work` on the issue again, and on each other issue that a step makes a kind. Go to SKILL.md step 6.
+3. **Report** - Add the line `Nothing was changed on the tracker.` and the next step: take the steps (of a conflict, only one of the two), then run `plan-work` on the issue again, and on each other issue that a step makes a kind. Go to SKILL.md step 6.
 
 ## Rules
 
