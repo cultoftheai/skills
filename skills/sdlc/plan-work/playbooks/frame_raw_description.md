@@ -36,4 +36,4 @@ State: `raw description`. The input is loose text, or an issue with no kind that
 
 ## Output
 
-- The issues, and for the report: the issue links and the duplicates found.
+- The issues created or edited, and for the report: a link to each issue with whether it was created or edited, the duplicate found or that none was found, and each fallback template used.
