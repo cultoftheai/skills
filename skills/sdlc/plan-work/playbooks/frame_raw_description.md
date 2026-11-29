@@ -15,6 +15,7 @@ State: `raw description`. The input is loose text, or an issue with no kind that
      - Test each criterion: could someone who did not write the story say if it holds? If not, rewrite it.
    - Epic:
      - Fill in the template at `templates.epic`. If that file does not exist, use the skill's `assets/templates/epic.md` and say so in the report.
+     - Write each story line as the title of its story, so that the line names the child issue.
      - An epic has no acceptance criteria of its own. Each story under it gets only a title, its problem and its outcome. Its own `plan-work` run adds the rest.
 5. **Criteria written?** - If no acceptance criterion can be written as observable behaviour, say what is missing and go to SKILL.md step 6. If not, go to step 6.
 6. **Approved?** - Show the stories. If the person corrects a story, go to step 3. If the person approves, go to step 7.
