@@ -26,4 +26,4 @@ State: `story without criteria`. The input is an open story with no `## Acceptan
 
 ## Output
 
-- The edited story, and for the report: its link, the duplicate found or none, what is missing when nothing was edited, the fallback template when it was used, and, when the story was edited, the next step: run `plan-work` on the story, which splits it into tasks when it has none.
+- The edited story, and for the report: its link, the duplicate found or none, what is missing when nothing was edited, the fallback template when it was used, and the next step: after an edit, run `plan-work` on the story, which splits it into tasks when it has none; after a stop, settle the duplicate or add what is missing to the story, then run `plan-work` on it again.
