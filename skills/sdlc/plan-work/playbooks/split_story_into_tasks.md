@@ -21,7 +21,7 @@ State: `story to split`. The input is an open story with acceptance criteria and
    - Task body:
      - Fill in the template at `templates.task`. If that file does not exist, use the skill's `assets/templates/task.md` and say so in the report.
      - Put the goal under `## Goal`: what the task delivers, or for a shared foundation or a prefactoring, what it makes possible. Put its criteria under `## Acceptance criteria`, or the line `None: it prepares the tasks it blocks.` when it takes none.
-     - No title or body names a file, class, schema or build step.
+     - No title or goal names a file, class, schema or build step. A criterion keeps the words of the story.
      - The blocking edges are native tracker links, not text in the body.
    - Check: before step 2, check that every criterion of the story is in exactly one task and no task has a criterion that the story lacks, that each task that covers one layer only is a shared foundation or a prefactoring that blocks another task, and that each blocking edge joins two tasks where one cannot start before the other merges. Redraft until all of them hold.
 2. **One task?** - If the breakdown has one task, create no task, say in the report to run `to-spec` on the story, and go to SKILL.md step 6. If not, go to step 3.
@@ -30,7 +30,7 @@ State: `story to split`. The input is an open story with acceptance criteria and
 
 ## Rules
 
-1. Never write how to build a task: no files, class names, schema or steps. That is the spec, and `to-spec` writes it when the task is picked up.
+1. Never write how to build a task: no files, class names, schema or steps. That is the spec, and `to-spec` writes it when the task is picked up. A criterion copied from the story keeps its words.
 2. Put each acceptance criterion of the story in exactly one task, and add no criterion that the story lacks.
 3. Create nothing on the tracker before the person approves the breakdown.
 
