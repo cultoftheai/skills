@@ -1,7 +1,6 @@
 # Spec: <task title>
 
-Task: #<task>. Story: #<story>. Design: <path or none>.
-Size: <the size line, confirmed after reading the code>
+Task: #<task>. Story: #<story>.
 
 ## Data shape
 <the types, records or messages that this task adds or changes>
