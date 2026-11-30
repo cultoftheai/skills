@@ -6,7 +6,7 @@ Fill `<pr>`, `<task>`, `<prefix>` (`review.prefix`) and `<threads>` (the path of
 Goal: fix the review findings on PR <pr> of task <task> that are not fixed yet, so that review <pr> --verify can check them.
 
 1. Check out the PR branch with gh pr checkout <pr> and pull it.
-2. List the threads as <threads> says. Take each blocking or should-fix finding that is not fixed yet: each thread of the newest full review (its body starts with <prefix>, but not with "<prefix> [verify]" or "<prefix> [spec]") with no "[verify]" reply, or whose newest "[verify]" reply is not "fixed", and each new finding of a "<prefix> [verify]" review that is newer than that full review.
+2. List the threads as <threads> says. Take the threads of each blocking or should-fix finding of the newest full review (its body starts with <prefix>, but not with "<prefix> [verify]" or "<prefix> [spec]"), and of each new finding of a "<prefix> [verify]" review that is newer than that full review. Keep each such thread that is not fixed yet: it has no "[verify]" reply, or its newest "[verify]" reply is not "fixed".
 3. Fix each finding in one commit. When a check fails, apply root-cause, or trace the failure to the first place where it went wrong and fix it there.
 4. Run qa <task> --local. When it fails, fix the failure in a commit and run it again, until it passes.
 5. Push the branch.
