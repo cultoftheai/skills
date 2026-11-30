@@ -52,7 +52,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 8. Never run `setup`. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`), `spec.storage`, `review.prefix` (fallback `:robot:`) and `review.max_rounds` (fallback 2).
+1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 8. Never run `setup`. If `issue.tracker` is not `github`, stop with the cause "autonomous runs only on GitHub issues" and go to step 8. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`), `spec.storage`, `review.prefix` (fallback `:robot:`) and `review.max_rounds` (fallback 2).
 2. **Read the target** - Run `gh pr view <task>` to learn if the target is a PR. Read the issue with `gh issue view <task> --json number,title,state`. List the open PRs with `gh pr list --state open --json number,title,body,headRefName,closingIssuesReferences`. Run `git fetch origin <default_branch>`.
 3. **Find the start step** - Take the first row that matches. The run starts at the step of that row and goes on through the step list below.
 
