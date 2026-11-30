@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, handle-review, document, merge-pr, retro | The delivery workflow. |
+| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, retro | The delivery workflow. |
 | `misc` | create-skill, root-cause, research, orchestrator | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
 
 ## Install
@@ -54,8 +54,8 @@ flowchart LR
     qa -->|fail| implementSpec
     qa -->|pass| openPr[open-pr<br/>open PR]
     openPr --> review[review<br/>fresh subagent]
-    review -->|findings| handleReview[handle-review]
-    handleReview --> review
+    review -->|threads to answer| feedback[review --playbook feedback<br/>answer threads]
+    feedback --> review
     review -->|clean, no ticket| mergePr
     review -->|clean| document[document<br/>docs + ADR]
     document --> mergePr[merge-pr<br/>merge]
@@ -79,8 +79,7 @@ flowchart LR
 | `implement-spec` | A task with a merged spec, or a fix with no ticket, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `open-pr` | A proven change needs a PR. |
-| `review` | A PR or a branch before its PR needs a review from a fresh context. Selects the playbook for the target; `code` reviews a code diff, `spec` verifies a spec or a Spec PR. |
-| `handle-review` | A PR has review threads to answer. |
+| `review` | A PR or a branch before its PR needs a review from a fresh context. Selects the playbook for the target; `code` reviews a code diff, `spec` verifies a spec or a Spec PR, `feedback` answers the review threads of a PR. |
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
@@ -111,10 +110,11 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 
 ### Reviewing with `review`
 
-`/sdlc:review <pr | task | spec-path | -> [--level ultra|high] [--local] [--verify] [--auto]` selects one playbook for the target and runs it. The first row that matches wins:
+`/sdlc:review <pr | task | spec-path | -> [--playbook code|spec|feedback] [--level ultra|high] [--local] [--verify] [--auto]` selects one playbook for the target and runs it. With `--playbook`, it runs that playbook when the target fits it, and stops with a message when it does not. Without it, the first row that matches wins:
 
 | Target | Playbook |
 | --- | --- |
+| Without `--local` and `--verify`, a PR of the `gh` user with a review thread to answer (its last comment is from someone else), or any PR with `--playbook feedback` | `feedback.md`: triages each thread to answer, applies the accepted changes as commits, verifies them (`qa --local` on a Code PR), replies on every thread, resolves the fixed threads when `review.resolve` is `author`, and asks for re-review once. It writes the triage log to `review-triage.md` in the work folder and never commits it. It is the only playbook that commits, pushes, opens an issue or resolves a thread. |
 | A spec file path, or without `--local` a Spec PR (every changed path under the specs folder, and one of them, outside its archive folder, adds lines) or an issue that has a spec | `spec.md`: verifies the spec in one fresh verifier subagent against the five spec questions and every cited path, symbol and seam, and posts one comment review on a Spec PR. It never commits, opens an issue or resolves a thread. |
 | A PR, or with `--local` a task or `-` for a no-ticket fix | `code.md`: reviews the code diff in fresh reviewer subagents and posts one comment review on a PR. It never commits, opens an issue or resolves a thread. |
 
@@ -129,6 +129,7 @@ The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no f
 | `to-ticket` | `plan-work` |
 | `to-tasks` | `plan-work` |
 | `verify-spec` | `review` |
+| `handle-review` | `review --playbook feedback` |
 | `shape` | `to-spec` |
 | `build` | `implement-spec` |
 | `prove` | `qa` |
@@ -138,6 +139,8 @@ The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no f
 `plan-work` also starts on the phrases that started `to-ticket` and `to-tasks`, such as "ticket this", "write a user story", "split the story into tasks" and "break this down".
 
 `verify-spec` is now the `spec` playbook of `review`: run `/sdlc:review <spec-path | spec-pr | issue>`. To verify a spec locally, give its path, as `/sdlc:review <task> --local` reviews the code of the branch.
+
+`handle-review` is now the `feedback` playbook of `review`: run `/sdlc:review <pr> --playbook feedback`. It works as `handle-review` did, for any `gh` user, and changes nothing on a PR with no thread to answer. Without `--playbook`, `/sdlc:review <pr>` selects `feedback` only on your own PR with threads to answer, and otherwise reviews the PR.
 
 `root-cause` moved from `sdlc` to `misc`, so it is now `/misc:root-cause`. Install `misc` to keep it.
 

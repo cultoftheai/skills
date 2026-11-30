@@ -1,52 +1,8 @@
----
-name: handle-review
-description: Use when a Spec PR or Code PR has review comments from a person or a bot that need an answer. Triages each unresolved review thread, applies the accepted changes, verifies them (running qa --local on Code PRs and skipping app QA on spec-only PRs), replies on every thread, resolves where allowed, asks for re-review once and records the triage log locally in .sdlc/work. Triggers - handle review, respond to review, address PR comments, fix review feedback, answer review threads. Not for reviewing a pull request or spec yourself.
-argument-hint: "<pr> [--auto]"
----
+# Feedback
 
-## Dependencies
+Target: a PR of the `gh` user with review threads to answer, selected without `--local` and `--verify`, or any PR with `--playbook feedback`. It triages each unresolved review thread, applies the accepted changes, verifies them, replies on every thread, resolves where allowed, asks for re-review once and records the triage log locally. `--level` does not apply to it: when it is given, say so in the report.
 
-- **(cli tool) gh** [Must] - Reads and answers the review threads, and inspects the PR diff and linked issue. Needs a logged-in user.
-- **(skill) `qa`** [Optional] - Runs local self-QA (`qa --local`) after code changes on a Code PR.
-
-## Args
-
-- **pr** [Must] - Number of the pull request.
-
-Ask interactively if any **Must** arg is missing.
-
-## Flags
-
-- **--auto** [Optional] - Do not ask for the triage confirmation. Fix and reply. If absent, the user confirms the triage before any change.
-
-## Flow Graph
-
-```mermaid
-flowchart TD
-    A[1. Load settings]
-    B{2. Threads to answer?}
-    C[3. Triage]
-    D{4. User confirms?}
-    E[5. Apply]
-    F{6. Change verified?}
-    G[7. Reply]
-    H[8. Resolve and re-request]
-    I[9. Report]
-
-    A --> B
-    B -->|Yes| C
-    B -->|No| I
-    C --> D
-    D -->|Change| C
-    D -->|Yes| E
-    E --> F
-    F -->|No| E
-    F -->|Yes| G
-    G --> H
-    H --> I
-```
-
-## Flow steps
+## Steps
 
 1. **Load settings** - Read `default_branch`, `review.prefix`, `review.resolve`, `guides.code_review`, `guides.development`, `specs.path` (fallback `.sdlc/specs`), `work.path` (fallback `.sdlc/work`), `task.path` (fallback `.sdlc/task`), and `templates.review` from `.sdlc/settings.json`. If `.sdlc/settings.json` does not exist, read `references/standalone.md`. Read `references/threads.md`. If `--auto` is passed, read `references/auto_mode.md`. If the relevant guide (`guides.code_review` for Code PRs, `guides.development` for Spec PRs) is null, tell the user that you run without one.
 2. **Threads to answer?** - List the threads as `references/threads.md` says. Keep the threads where `needs_reply` is true. If a thread is kept, go to step 3. If not, go to step 9.
@@ -56,7 +12,7 @@ flowchart TD
 6. **Change verified?** - On a Code PR where step 5 changed code, run `qa <id> --local` (use `-` when `<id>` is `pr-<pr>`). If it fails, go to step 5 and fix the failure. On a Spec PR (all PR diff paths under `<specs.path>/`), skip app `qa` (and run `review <spec-path> --local` if step 5 changed the spec). When verification passes or no file changed, push the branch and go to step 7.
 7. **Reply** - For each kept thread, write the reply to a temporary file and post it as `references/threads.md` says. A `fix` or `fix differently` reply gives the commit SHA. A `decline` gives the reason and the evidence: a file and line, a test, or the spec. A `needs-you` reply names the decision that a person must make. A `follow-up` reply links the issue. A reply is posted only when GitHub returns its URL. If a reply fails, list the threads again and retry only the threads where `needs_reply` is still true.
 8. **Resolve and re-request** - If `review.resolve` is `author`, resolve each fixed thread as `references/threads.md` says. List the threads again. If no thread has `needs_reply` true, re-request review once from each human reviewer of the answered threads with `gh pr edit <pr> --add-reviewer <login>`.
-9. **Report** - Give the report from the Output section.
+9. **Report** - Add the report from the Output section of this file. Go to SKILL.md step 5.
 
 ## Rules
 
