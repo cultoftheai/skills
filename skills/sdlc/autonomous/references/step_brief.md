@@ -6,6 +6,7 @@ Fill `<repo>`, `<skill>`, `<args>` and `<unattended>` (the path of `references/u
 Goal: run the `<skill>` skill as `<skill> <args>` in <repo>, with no person to answer, and report its result.
 
 - Run the skill with exactly these args. Add no flag.
+- Before you start, read <unattended> and apply its overrides for the skill.
 - No person answers. When the skill asks a question or waits for a confirmation, read <unattended> and give the answer of the row for that skill and that point. When no row fits, stop the skill there.
 - Never post a PR approval or an [approval] comment, never merge, and never run merge-pr or setup.
 
