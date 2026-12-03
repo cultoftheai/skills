@@ -32,6 +32,6 @@ Take the first row that matches.
 | 5 | A finding thread is not fixed: its newest `[verify]` reply is not `fixed`, or it has none, no fix reply comes after it, and its newest reply is not a `<prefix> declined:` reply | the fix step, then `review <pr> --verify` |
 | 6 | The newest reply of a finding thread is a fix reply | `review <pr> --verify` |
 | 7 | No PR commit has the trailer `SDLC-Docs-Only: true` | `document <task>` |
-| 8 | A check has the bucket `fail` or `cancel`, or the newest comment that starts with `<prefix> [qa]` is `<prefix> [qa] fail` and its `Commit:` line is `headRefOid` | the repair step |
-| 9 | No `<prefix> [qa] pass` comment counts for the head by the QA-for-head rule of `../merge-pr/references/gates.md` | `qa <pr>` |
+| 8 | A check has the bucket `fail` or `cancel`, or the newest comment that starts with `<prefix> [qa]` is `<prefix> [qa] fail` and its `Commit:` counts for the head by the QA-for-head rule of `../merge-pr/references/gates.md` | the repair step |
+| 9 | The newest comment that starts with `<prefix> [qa]` is not a pass that counts for the head by the same rule, or there is none | `qa <pr>` |
 | 10 | None of these | step 7 of SKILL.md |
