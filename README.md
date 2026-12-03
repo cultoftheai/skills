@@ -35,7 +35,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 2. Give a raw request to `/sdlc:plan-work`. It writes the story.
 3. Run each next skill directly, for example `/sdlc:review 42`.
 
-People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge (unless `--auto`). In a solo-maintainer repository, `merge-pr --auto` also counts as the PR approval and records that on the PR.
+People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge. These three always stay with the person, and no flag skips them. In a solo-maintainer repository, `merge-pr` asks the maintainer to approve the PR in chat and records that approval on the PR.
 
 ## Skill order
 
