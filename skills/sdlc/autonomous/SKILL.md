@@ -52,7 +52,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 8. Never run `setup`. If `issue.tracker` is not `github`, stop with the cause "autonomous runs only on GitHub issues" and go to step 8. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`), `spec.storage`, `review.prefix` (fallback `:robot:`) and `review.max_rounds` (fallback 2).
+1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 8. Never run `setup`. If `issue.tracker` is not `github`, stop with the cause "autonomous runs only on GitHub issues" and go to step 8. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`), `spec.storage`, `work.path` (fallback `.sdlc/work`), `review.prefix` (fallback `:robot:`) and `review.max_rounds` (fallback 2).
 2. **Read the target** - Run `gh pr view <task>` to learn if the target is a PR. Read the issue with `gh issue view <task> --json number,title,state`. List the open PRs with `gh pr list --state open --json number,title,body,headRefName,closingIssuesReferences`. Run `git fetch origin <default_branch>`.
 3. **Find the start step** - Take the first row that matches. The run starts at the step of that row and goes on through the step list below.
 
@@ -66,7 +66,7 @@ flowchart TD
    Step list: `to-spec <task>` → `implement-spec <task> --spec-pr` (without `--spec-pr` when row 2 matched) → `open-pr <task>` → `review <pr>` → `document <task>` → `qa <pr>`. `<pr>` is the Code PR that `open-pr` opened.
 4. **Run the next step** - Read `references/step_brief.md`. For a fix step, also read `references/fix_brief.md`. Fill the brief for the step and follow `orchestrator` to start one fresh subagent with it. Never fork, and never run a step in this session. Read the step result at the end of its reply: keep the PR numbers it opened, and add its `## Assumptions` lines to the run, each with the step name.
 5. **Step stopped?** - If the result is `stop`, or the reply has no step result, keep the cause and the target and go to step 8. If not, go to step 6.
-6. **Steps left?** - After `review <pr>`, read the playbook that ran and its result from the reply. `feedback` ran: the next step is `review <pr>` again. `code` passed: the next step is `document <task>`. `code` failed: the next step is the fix step, then `review <pr> --verify`. A `review <pr> --verify` that passed goes on to `document <task>`; one that failed starts the fix step again. When `review.max_rounds` fix steps ran and the newest verify did not pass, stop with the cause "fix rounds used up" and the target `<pr>`, and go to step 8. After any other step, the next step is the next one in the step list. If a step is left, go to step 4. If not, go to step 7.
+6. **Steps left?** - After `review <pr>`, read the playbook that ran and its result from the reply. `feedback` ran: the next step is `review <pr>` again. `code` passed: the next step is `document <task>`. `code` failed: the next step is the fix step, then `review <pr> --verify`. When a `blocking` or `should-fix` finding of that review is only in the review body, with no thread, `review --verify` cannot check it: stop with the cause "finding with no thread" and the target `<pr>`, and go to step 8. A `review <pr> --verify` that passed goes on to `document <task>`; one that failed starts the fix step again. When `review.max_rounds` fix steps ran and the newest verify did not pass, stop with the cause "fix rounds used up" and the target `<pr>`, and go to step 8. After any other step, the next step is the next one in the step list. If a step is left, go to step 4. If not, go to step 7.
 7. **Check merge-ready** - Wait for the pending checks with `gh pr checks <pr> --watch`. Check out the head of `<pr>` and pull it. Read `../merge-pr/references/gates.md` (relative to the directory of this SKILL.md) and check its `checks`, `threads` and `qa` gates. Give one line for each gate as that file says, and the line `approval: left to the person`. The PR is merge-ready when the three gates pass. When a gate fails, the run stops: the cause is its gate line and the target is `<pr>`.
 8. **Report** - Give the report from the Output section.
 
@@ -76,7 +76,7 @@ flowchart TD
 2. Never pass `--auto` to a skill.
 3. Never post a PR approval or an `[approval]` comment, never merge, and never run `merge-pr` or `setup`.
 4. Run each step in its own fresh subagent.
-5. Change no file in this session. The steps make every change.
+5. Change no file, commit or PR in this session. The steps make every change. Step 7 only checks out the PR head.
 
 ## Output
 
