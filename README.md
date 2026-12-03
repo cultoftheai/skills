@@ -85,8 +85,8 @@ flowchart LR
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `autonomous` | An approved task must become a merge-ready PR with no person at the keyboard. Runs each delivery step in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `to-spec` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
-| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` applies it when it is installed. |
-| `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa` and `review` follow it when it is installed. |
+| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` and the fix step of `autonomous` apply it when it is installed. |
+| `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa`, `review` and `autonomous` follow it when it is installed. |
 | `create-skill` | You want to add a new skill to this repository. |
 
 ### Writing the guides with `setup`
