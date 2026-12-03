@@ -63,13 +63,13 @@ flowchart TD
 
 ## Example
 
-A complete skill that follows the template and `references/guidelines.md`. It loads `references/auto_mode.md`, a file that this example skill would ship.
+A complete skill that follows the template and `references/guidelines.md`.
 
 ````markdown
 ---
 name: address-pr-comments
 description: Use when the user wants the open review comments on a GitHub pull request fixed. Reads each unresolved review thread, changes the code, and replies on the thread. Triggers - address PR comments, fix review feedback, resolve PR threads. Not for reviewing a pull request yourself.
-argument-hint: "<pr-number> [--auto]"
+argument-hint: "<pr-number> [--dry-run]"
 ---
 
 ## Dependencies
@@ -86,32 +86,29 @@ Ask interactively if any **Must** arg is missing.
 
 ## Flags
 
-- **--auto** [Optional] - Fix all threads without asking. If absent, ask the user before each change.
+- **--dry-run** [Optional] - List the fix for each thread and change nothing. If absent, fix each thread and reply on it.
 
 ## Flow Graph
 
 ```mermaid
 flowchart TD
-    A[1. Load auto mode]
-    B[2. Fetch threads]
-    C{3. Threads left?}
-    D[4. Fix thread]
-    E[5. Push and report]
+    A[1. Fetch threads]
+    B{2. Threads left?}
+    C[3. Fix thread]
+    D[4. Push and report]
 
     A --> B
-    B --> C
-    C -->|Yes| D
-    D --> C
-    C -->|No| E
+    B -->|Yes| C
+    C --> B
+    B -->|No| D
 ```
 
 ## Flow steps
 
-1. **Load auto mode** - If `--auto` is passed, read `references/auto_mode.md`.
-2. **Fetch threads** - Use `gh` to list the unresolved review threads of the pull request.
-3. **Threads left?** - If an unresolved thread is left, go to step 4. If not, go to step 5.
-4. **Fix thread** - Change the code for the next thread, commit, and reply on the thread with the commit hash. Go to step 3.
-5. **Push and report** - Push the branch and give the user the report from the Output section.
+1. **Fetch threads** - Use `gh` to list the unresolved review threads of the pull request.
+2. **Threads left?** - If an unresolved thread is left, go to step 3. If not, go to step 4.
+3. **Fix thread** - With `--dry-run`, list the fix for the next thread and go to step 2. If not, change the code for the next thread, commit, and reply on the thread with the commit hash. Go to step 2.
+4. **Push and report** - Push the branch and give the user the report from the Output section.
 
 ## Rules
 
