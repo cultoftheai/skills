@@ -15,7 +15,7 @@
 
 ## Commits and branches
 
-- Work on a branch. Never commit to the default branch.
+- Work on a branch for each change.
 - Write each commit message in the imperative, for example "Add the export button".
 - Each commit leaves the build green.
 
