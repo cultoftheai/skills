@@ -1,4 +1,4 @@
-# 26. Autonomous answers for the person from one table and passes no `--auto`
+# 29. Autonomous answers for the person from one table and passes no `--auto`
 
 ## Status
 
