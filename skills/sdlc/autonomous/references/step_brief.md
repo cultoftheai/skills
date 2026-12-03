@@ -1,6 +1,6 @@
 # Step brief
 
-Fill `<repo>`, `<skill>`, `<args>` and `<unattended>` (the path of `references/unattended.md` in the directory of this skill). For a fix step, the brief is the text of `references/fix_brief.md`, then the bullets below from "No person answers" on, and the lines from "Give the report" on. In those lines, "the skill" is the fix. Put nothing else from this run in the brief: no summary, plan or result of an earlier step.
+Fill `<repo>`, `<skill>`, `<args>` and `<unattended>` (the path of `references/unattended.md` in the directory of this skill). For a fix step or a repair step, the brief is the text of its brief in `references/fix_brief.md`, then the bullets below from "No person answers" on, and the lines from "Give the report" on. In those lines, "the skill" is the fix. Put nothing else from this run in the brief: no summary, plan or result of an earlier step.
 
 ```
 Goal: run the `<skill>` skill as `<skill> <args>` in <repo>, with no person to answer, and report its result.
