@@ -31,7 +31,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 
 ## How we use it
 
-1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json` and adds the templates.
+1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, adds the templates and offers to write the guide files.
 2. Give a raw request to `/sdlc:plan-work`. It writes the story.
 3. Run each next skill directly, for example `/sdlc:review 42`.
 
@@ -87,6 +87,10 @@ flowchart LR
 | `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` applies it when it is installed. |
 | `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa` and `review` follow it when it is installed. |
 | `create-skill` | You want to add a new skill to this repository. |
+
+### Writing the guides with `setup`
+
+After the templates, `/sdlc:setup` offers to write each guide file that `guides.development`, `guides.code_review` or `guides.qa` points to. It does this on every run, also when it keeps every setting. For each guide, it asks a few short questions, reads the repository, and fills the rest from a generic guide in `skills/sdlc/setup/assets/guides/`. It shows the finished file and writes it only after a yes. It does not commit the file. The report says for each guide whether it was written, kept or declined. A guide key that is `null` gets no file. `setup --auto` skips the offer.
 
 ### Planning with `plan-work`
 
