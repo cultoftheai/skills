@@ -8,6 +8,7 @@ The answers a step gives in place of the person. Take the row for the skill and 
 | `implement-spec` | Step 3, the data shape | Yes. |
 | `implement-spec` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
 | `implement-spec` | Local review, step 4 decide | Take each recommendation, also each `fix`. A fix that local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
+| `implement-spec` | Local review, a finding on the spec file that `--spec-pr` merged in | `skip`. The Spec PR merges before the Code PR, so the file leaves the Code PR diff. |
 | `review` | `code` playbook step 1, the round limit | Take the recommended option. |
 | `review` | `feedback` playbook step 4, confirm the triage | Confirm the triage. A `decline` becomes `needs-you`. Change no file for a `needs-you` thread. When a thread is `needs-you`, post the replies, then stop and name each such thread. |
 | any | Any other question | Stop and name the question. |
