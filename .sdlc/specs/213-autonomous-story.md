@@ -1,7 +1,7 @@
 # Spec: Deliver an approved story with `/sdlc:autonomous`
 
 Task: #213. Story: #209. Epic: #154.
-Written against `main` at 725807d, with PR #225 (#211) read from its head 7e0dc35. Builds on #211 and #212 (`autonomous` row 1, continue an open PR); build it after both merge. #216 removes `autonomous` Rule 2.
+Written against `main` at 1848795 (after #216), with PR #225 (#211) read from its head 7e0dc35. Builds on #211 and #212 (`autonomous` row 1, continue an open PR); build it after both merge.
 
 ## Data shape
 - Arg `task` [Must] now takes a task, a story or an open PR. `argument-hint` stays `"<task>"`. No new flag.
@@ -29,7 +29,7 @@ Written against `main` at 725807d, with PR #225 (#211) read from its head 7e0dc3
 - `README.md` - the `autonomous` row in "What each skill does".
 
 ## Test plan
-- Create-skill lint rules hold for `autonomous`; `claude plugin validate skills/sdlc` passes; `grep -rn -- '--auto' skills/sdlc/autonomous` finds only Rule 2, or nothing once #216 has merged.
+- Create-skill lint rules hold for `autonomous`; `claude plugin validate skills/sdlc` passes; the change adds no flag to any skill call.
 - `claude -p "/sdlc:autonomous <story>"` on a scratch story with criteria and two free tasks ends with an open Spec PR and a merge-ready Code PR for each task (all gate lines pass but `approval`), and the report has a block for each task (AC1).
 - A scratch story where task B is blocked by task A: the run gives A merge-ready PRs and names B with its blocker. Merge A, run again: B gets merge-ready PRs and A is skipped as closed (AC1 for chained tasks).
 - `/sdlc:autonomous <n>` on a scratch story without `## Acceptance criteria`, on an epic and on an issue with no kind: the report says to plan and approve it with `plan-work` first; `gh pr list` and `git ls-remote` show no new PR or branch (AC2).
