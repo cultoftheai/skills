@@ -10,7 +10,7 @@ After a failed `code` review, `autonomous` runs a fix subagent and then `review 
 
 ## Decision
 
-The fix subagent fixes each `blocking` or `should-fix` finding that has a thread, one commit each, runs `qa <task> --local`, pushes, and replies `<review.prefix> fixed in <sha>` on the thread. Fix and verify repeat at most `review.max_rounds` times. A `code` review or a verify with a `blocking` or `should-fix` finding only in the review body stops the run with the cause "finding with no thread". A `code` review that fails only on nits goes on to `document`. A finding only on the spec file that `--spec-pr` merged in is skipped in local review and declined on its thread by the fix step, because the Spec PR merges first and a person reviews the spec there. A failed check or a failed Official QA stops the run.
+The fix subagent fixes each `blocking` or `should-fix` finding that has a thread, one commit each, runs `qa <task> --local`, pushes, and replies `<review.prefix> fixed in <sha>` on the thread. Fix and verify repeat at most `review.max_rounds` times. A `code` review or a verify with a `blocking` or `should-fix` finding only in the review body stops the run with the cause "finding with no thread". A `code` review that fails only on nits goes on to `document`. A finding only on the spec file that `--spec-pr` merged in is skipped in local review (a `stop` recommendation still stops) and declined on its thread by the fix step, because the Spec PR merges first. A failed check or a failed Official QA stops the run.
 
 ## Rejected alternatives
 
