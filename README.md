@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, retro | The delivery workflow. |
+| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, retro, autonomous | The delivery workflow. |
 | `misc` | create-skill, root-cause, research, orchestrator | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
 
 ## Install
@@ -76,16 +76,17 @@ flowchart LR
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
 | `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
 | `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
-| `implement-spec` | A task with a merged spec, or a fix with no ticket, must be coded. Runs the local review before `qa`. |
+| `implement-spec` | A task with a merged spec (or, with `--spec-pr`, an open Spec PR), or a fix with no ticket, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `open-pr` | A proven change needs a PR. |
 | `review` | A PR or a branch before its PR needs a review from a fresh context. Selects the playbook for the target; `code` reviews a code diff, `spec` verifies a spec or a Spec PR, `feedback` answers the review threads of a PR. |
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
+| `autonomous` | An approved task must become a merge-ready PR with no person at the keyboard. Runs each delivery step in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `to-spec` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
-| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` applies it when it is installed. |
-| `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa` and `review` follow it when it is installed. |
+| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` and the fix step of `autonomous` apply it when it is installed. |
+| `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa`, `review` and `autonomous` follow it when it is installed. |
 | `create-skill` | You want to add a new skill to this repository. |
 
 ### Writing the guides with `setup`
