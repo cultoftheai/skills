@@ -1,6 +1,6 @@
 # Step brief
 
-Fill `<repo>`, `<skill>`, `<args>` and `<unattended>` (the path of `references/unattended.md` in the directory of this skill). For a fix step, put the text of `references/fix_brief.md` in place of the Goal line. Put nothing else from this run in the brief: no summary, plan or result of an earlier step.
+Fill `<repo>`, `<skill>`, `<args>` and `<unattended>` (the path of `references/unattended.md` in the directory of this skill). For a fix step, put the text of `references/fix_brief.md` in place of the Goal line and the first two bullets. Put nothing else from this run in the brief: no summary, plan or result of an earlier step.
 
 ```
 Goal: run the `<skill>` skill as `<skill> <args>` in <repo>, with no person to answer, and report its result.
