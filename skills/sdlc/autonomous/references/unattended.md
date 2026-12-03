@@ -1,13 +1,13 @@
 # Unattended answers
 
-The answers a step gives in place of the person. Take the row for the skill and the point where the skill asks. Write one line under `## Assumptions` for each answer, as `<skill> <point>: <answer>`.
+The answers a step gives in place of the person. Take the row for the skill and the point where the skill asks. Write one line under `## Assumptions` for each answer, as `<skill> <point>: <answer>`. When two rows match, take the more specific row.
 
 | Skill | Point | Answer |
 | --- | --- | --- |
 | `to-spec` | Step 7, no Spec PR reviews the spec, so it is shown to the person | Follow `orchestrator` to start one fresh subagent that runs `review <spec-path>`. Apply each blocking finding to the spec. Then approve the spec. |
 | `implement-spec` | Step 3, the data shape | Yes. |
-| `implement-spec` | A choice or decision that the spec does not cover | Stop and name it. |
-| `implement-spec` | Local review, step 4 decide | Take the recommendations. A `stop` row stops the run. |
+| `implement-spec` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
+| `implement-spec` | Local review, step 4 decide | Take each recommendation, also each `fix`. A fix that local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
 | `review` | `code` playbook step 1, the round limit | Take the recommended option. |
 | `review` | `feedback` playbook step 4, confirm the triage | Confirm the triage. A `decline` becomes `needs-you`. Change no file for a `needs-you` thread. When a thread is `needs-you`, post the replies, then stop and name each such thread. |
 | any | Any other question | Stop and name the question. |
