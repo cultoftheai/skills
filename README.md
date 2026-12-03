@@ -76,7 +76,7 @@ flowchart LR
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
 | `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
 | `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
-| `implement-spec` | A task with a merged spec, or a fix with no ticket, must be coded. Runs the local review before `qa`. |
+| `implement-spec` | A task with a merged spec (or, with `--spec-pr`, an open Spec PR), or a fix with no ticket, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
 | `open-pr` | A proven change needs a PR. |
 | `review` | A PR or a branch before its PR needs a review from a fresh context. Selects the playbook for the target; `code` reviews a code diff, `spec` verifies a spec or a Spec PR, `feedback` answers the review threads of a PR. |

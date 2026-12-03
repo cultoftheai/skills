@@ -13,7 +13,7 @@ argument-hint: "<task|fix> [--spec-pr] [--auto]"
 
 ## Args
 
-- **task** [Must] - Number or key of a task with a merged spec, or, for a no-ticket fix, the edit in words.
+- **task** [Must] - Number or key of a task with a merged spec (with `--spec-pr`, an open Spec PR), or, for a no-ticket fix, the edit in words.
 
 Ask interactively if any **Must** arg is missing.
 
