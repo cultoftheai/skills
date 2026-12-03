@@ -1,4 +1,4 @@
-# 31. Autonomous stops where review --verify cannot check a fix
+# 32. Autonomous stops where review --verify cannot check a fix
 
 ## Status
 

@@ -1,4 +1,4 @@
-# 30. implement-spec builds on an open Spec PR only with `--spec-pr`
+# 31. implement-spec builds on an open Spec PR only with `--spec-pr`
 
 ## Status
 
