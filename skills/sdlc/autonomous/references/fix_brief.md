@@ -1,6 +1,6 @@
 # Fix brief
 
-Fill `<pr>`, `<task>`, `<prefix>` (`review.prefix`) and `<threads>` (the path of `../review/references/threads.md`, relative to the directory of this skill). A fix step takes the first brief. A repair step takes the brief under "Repair".
+Fill `<pr>`, `<task>`, `<prefix>` (`review.prefix`) and `<threads>` (the path of `../review/references/threads.md`, relative to the directory of this skill). For a repair step, also fill `<gates>` (the path of `../merge-pr/references/gates.md`). A fix step takes the first brief. A repair step takes the brief under "Repair".
 
 ```
 Goal: fix the review findings on PR <pr> of task <task> that are not fixed yet, so that review <pr> --verify can check them.
@@ -21,7 +21,7 @@ When a fix needs a decision that the spec does not cover, stop and name the find
 Goal: make the failed checks and the failed Official QA of PR <pr> of task <task> pass.
 
 1. Check out the PR branch with gh pr checkout <pr> and pull it.
-2. List the checks with gh pr checks <pr> --json name,bucket,link. Take each check with the bucket fail or cancel, and read its log with gh run view <run-id> --log-failed, with the run id from its link. Take the newest PR comment that starts with "<prefix> [qa]". When it is "<prefix> [qa] fail" and its Commit: line is the PR head, take each failed check in it.
+2. List the checks with gh pr checks <pr> --json name,bucket,link. Take each check with the bucket fail or cancel, and read its log with gh run view <run-id> --log-failed, with the run id from its link. Take the newest PR comment that starts with "<prefix> [qa]". When it is "<prefix> [qa] fail" and its Commit: counts for the PR head by the QA-for-head rule of <gates>, take each failed check in it.
 3. Reproduce each failure you took. Apply root-cause, or trace the failure to the first place where it went wrong, and fix it there in a commit.
 4. Run qa <task> --local. When it fails, fix the failure in a commit and run it again, until it passes.
 5. Push the branch.
