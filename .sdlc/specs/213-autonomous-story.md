@@ -4,13 +4,13 @@ Task: #213. Story: #209. Epic: #154.
 Written against `main` at 1848795 (after #216), with PR #225 (#211) read from its head 7e0dc35. Builds on #211 and #212 (`autonomous` row 1, continue an open PR); build it after both merge.
 
 ## Data shape
-- Arg `task` [Must] now takes a task, a story or an open PR. `argument-hint` stays `"<task>"`. No new flag.
-- State of an issue target: the state that `plan-work` step 3 names, from the read that its step 2 makes. `autonomous` reads that table and never runs `plan-work`.
+- Arg `task` [Must] now takes a task, a story or an open PR. `argument-hint` stays as #212 sets it. No new flag.
+- State of an issue target (also one that an open PR closes): the state that `plan-work` step 3 names, from the read that its step 2 makes. `autonomous` reads that table and never runs `plan-work`.
 - Step 3 gets a paragraph before its table, read after row 1 has not matched (rows 1 to 4 keep their numbers):
   - The state is not `story with tasks`, `story to split` or `task in place` (an epic, an issue with no kind, a closed issue, an invalid shape, or a story without criteria) → stop with "plan and approve it with `plan-work` first", change nothing, go to step 8.
   - `story with tasks` → the task loop.
   - Else → rows 2 to 4, as today. A `story to split` stays its own task, as #211 has it.
-- Task loop: take the task sub-issues in sub-issue order. For each one, step 3 skips it when it is closed or an open issue blocks it, and the report names a blocked one with "blocked by #<n>; start the run again on the story after #<n> merges". Else `<task>` is that task, `<pr>` and the fix-round count of step 6 start again for it, and step 3 takes rows 1 to 4 only (an open Code PR of the task continues as #212 says). Step 7 goes to step 3 with the next task. When no task is left, go to step 8. A stop in any task ends the run; the report names the tasks not started.
+- Task loop: take the task sub-issues in sub-issue order. For each one, step 3 skips it when it is closed or an open issue blocks it, and the report names a blocked one with "blocked by #<n>; start the run again on the story after #<n> merges". Else `<task>` is that task, `<pr>` and the round counts of step 6 start again for it, and step 3 takes rows 1 to 4 only (an open Code PR of the task continues as #212 says). Step 7 goes to step 3 with the next task. When no task is left, go to step 8. A stop in any task ends the run; the report names the tasks not started.
 
 ## Seam
 - `skills/sdlc/autonomous/SKILL.md`:
