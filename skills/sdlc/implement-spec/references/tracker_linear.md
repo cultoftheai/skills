@@ -1,6 +1,6 @@
 # Linear
 
-Do each operation with the Linear tool that is connected in the session. If no Linear tool is connected, ask the person to connect one, and go on after they have. With `--auto`, go to step 7 and name the missing tool.
+Do each operation with the Linear tool that is connected in the session. If no Linear tool is connected, ask the person to connect one, and go on after they have.
 
 ## Read
 

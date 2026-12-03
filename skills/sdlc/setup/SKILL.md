@@ -1,17 +1,12 @@
 ---
 name: setup
 description: Use when a repository has no .sdlc/settings.json, when an SDLC skill says to run /setup first, when the SDLC settings need new keys, or when the team moves to another tracker. Detects the default branch, tracker, guide files and search tools, asks six short groups of questions, then validates and writes the settings file. After that it offers to add the templates and to write the guide files. Triggers - set up sdlc, configure the sdlc skills, create the sdlc settings, run setup again, we are moving from Jira to Linear. Not for changing one setting by hand.
-argument-hint: "[--auto]"
 ---
 
 ## Dependencies
 
 - **(cli tool) git** [Must] - Reads the repository and its remote.
 - **(cli tool) gh** [Must] - Reads the default branch.
-
-## Flags
-
-- **--auto** [Optional] - Accept every detected value and default, and write the settings file only. If absent, ask each group and each change outside the settings file.
 
 ## Flow Graph
 
@@ -41,7 +36,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Check prerequisites** - Record each result for the report: `git rev-parse --show-toplevel` (a Git repo), `gh auth status` (an authenticated `gh`), `git remote get-url origin` (the tracker). If `--auto` is passed, read `references/auto_mode.md`.
+1. **Check prerequisites** - Record each result for the report: `git rev-parse --show-toplevel` (a Git repo), `gh auth status` (an authenticated `gh`), `git remote get-url origin` (the tracker).
 2. **Can continue?** - If there is no Git repo, go to step 9 and name the cause. If not, go to step 3.
 3. **Read current settings** - If `.sdlc/settings.json` does not exist, keep no key and go to step 4. The values in `references/settings.json` are the defaults that step 5 shows. If it exists, check each key by reading. A key that is not in `references/settings.json` is unknown: name it. A missing key is asked. A key whose value is not one that `references/walkthrough.md` allows is asked. Keep every other key and its value. Leave `issue.stages` and `guides.labeling` out of this check, of detection and of the questions: keep an existing value as it is, and give a missing one its default from `references/settings.json` without asking. If the person asks in words to move to another tracker, such as "we are moving from GitHub to Jira", drop the `issue.tracker`, `issue.project` and `issue.types` values. If every key is kept and nothing was dropped, go to step 7.
 4. **Detect values** - Read `references/walkthrough.md`. Detect each key that step 3 did not keep.
@@ -62,4 +57,4 @@ flowchart TD
 ## Output
 
 - `.sdlc/settings.json`, and, when accepted, `.sdlc/templates/`, the specs, archive and work folders, `.sdlc/.gitignore`, and each guide file.
-- A report: each prerequisite and its result (Git repo, `gh` login, tracker, whether a tool for a Jira or Linear tracker is connected, and whether the `research.engine` tool is connected), each key as kept, detected, default or chosen, each offer as done, declined or left to do, and each guide that is not `null` as written, kept or declined.
+- A report: each prerequisite and its result (Git repo, `gh` login, tracker, whether a tool for a Jira or Linear tracker is connected, and whether the `research.engine` tool is connected), each key as kept, detected, default or chosen, each offer as done or declined, and each guide that is not `null` as written, kept or declined.

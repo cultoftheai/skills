@@ -91,7 +91,7 @@ flowchart LR
 
 ### Writing the guides with `setup`
 
-After the templates, `/sdlc:setup` offers to write each guide file that `guides.development`, `guides.code_review` or `guides.qa` points to. It does this on every run, also when it keeps every setting. For each guide, it asks a few short questions, reads the repository, and fills the rest from a generic guide in `skills/sdlc/setup/assets/guides/`. It shows the finished file and writes it only after a yes. It does not commit the file. The report says for each guide whether it was written, kept or declined. A guide key that is `null` gets no file. `setup --auto` skips the offer.
+After the templates, `/sdlc:setup` offers to write each guide file that `guides.development`, `guides.code_review` or `guides.qa` points to. It does this on every run, also when it keeps every setting. For each guide, it asks a few short questions, reads the repository, and fills the rest from a generic guide in `skills/sdlc/setup/assets/guides/`. It shows the finished file and writes it only after a yes. It does not commit the file. The report says for each guide whether it was written, kept or declined. A guide key that is `null` gets no file.
 
 ### Planning with `plan-work`
 
@@ -115,7 +115,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 
 ### Reviewing with `review`
 
-`/sdlc:review <pr | task | spec-path | -> [--playbook code|spec|feedback] [--level ultra|high] [--local] [--verify] [--auto]` selects one playbook for the target and runs it. With `--playbook`, it runs that playbook when the target fits it, and stops with a message when it does not. Without it, the first row that matches wins:
+`/sdlc:review <pr | task | spec-path | -> [--playbook code|spec|feedback] [--level ultra|high] [--local] [--verify]` selects one playbook for the target and runs it. With `--playbook`, it runs that playbook when the target fits it, and stops with a message when it does not. Without it, the first row that matches wins:
 
 | Target | Playbook |
 | --- | --- |

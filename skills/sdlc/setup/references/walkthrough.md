@@ -13,7 +13,7 @@ Detect first. Each question then shows the detected value, or the default in `re
 | `guides.qa` | A file named `QA.md` or `TESTING.md` |
 | `research.engine` | A web search or documentation tool that is connected in this session. Use its name as the harness lists it (see `references/harness.md`). None: `null`. |
 
-- Look for guide files at the repo root and in `.sdlc/`. Compare names without case. When several files match, show all of them. With `--auto`, take the first match in the order above.
+- Look for guide files at the repo root and in `.sdlc/`. Compare names without case. When several files match, show all of them.
 - A path in the settings file is relative to the repo root.
 
 ## Groups

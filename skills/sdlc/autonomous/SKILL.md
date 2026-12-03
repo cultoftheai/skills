@@ -73,10 +73,9 @@ flowchart TD
 ## Rules
 
 1. Never ask the person a question. Answer each question of a step from `references/unattended.md`, or stop and name it.
-2. Never pass `--auto` to a skill.
-3. Never post a PR approval or an `[approval]` comment, never merge, and never run `merge-pr` or `setup`.
-4. Run each step in its own fresh subagent.
-5. Change no file, commit or PR in this session. The steps make every change. Step 7 only checks out the PR head.
+2. Never post a PR approval or an `[approval]` comment, never merge, and never run `merge-pr` or `setup`.
+3. Run each step in its own fresh subagent.
+4. Change no file, commit or PR in this session. The steps make every change. Step 7 only checks out the PR head.
 
 ## Output
 

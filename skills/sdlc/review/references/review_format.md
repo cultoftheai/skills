@@ -8,4 +8,3 @@ Fill in the template at `templates.review`. If that setting or file does not exi
 
 - **Concern.** Write the concern in your own words. Do not copy the comment.
 - **Evidence.** For `fix` and `fix differently`, the commit SHA. For `decline`, the reason. For `needs-you`, the decision that a person must make. For `follow-up`, the issue URL.
-- **Assumptions.** Only `--auto` runs write this section.

@@ -11,14 +11,14 @@ A move to another tracker sets up only the new one. It leaves the old tracker an
 
 ## Jira
 
-Use the Jira tool that is connected in the session. If none is connected, ask the person to connect one. With `--auto`, keep the defaults in `references/settings.json` and list these keys as assumptions.
+Use the Jira tool that is connected in the session. If none is connected, ask the person to connect one.
 
 - `issue.project`: list the projects. Take the only one, or ask which one.
 - `issue.types`: read the issue types of the project. Match epic to `Epic`, story to `Story`, task to `Task`, subtask to `Sub-task` or `Subtask`.
 
 ## Linear
 
-Use the Linear tool that is connected in the session. If none is connected, ask the person to connect one. With `--auto`, keep the defaults in `references/settings.json` and list these keys as assumptions.
+Use the Linear tool that is connected in the session. If none is connected, ask the person to connect one.
 
 - `issue.project`: list the teams and use the team key. Take the only one, or ask which one.
 - `issue.types`: all `null`. Linear has no issue types. An epic or a story is a parent issue.
