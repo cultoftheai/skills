@@ -1,6 +1,6 @@
 ---
 name: autonomous
-description: Use when an approved story or task, or an open pull request, must become a merge-ready pull request (one for each task of a story) with no person at the keyboard. Runs to-spec, implement-spec, open-pr, review, document and qa, each in its own fresh subagent, answers their questions from fixed unattended rules, and stops on any decision that a person must make. Triggers - deliver this task unattended, deliver this story unattended, run the task autonomously, take this task to a PR on its own, continue this PR unattended. Not for merging a PR, approving one, or running one step yourself.
+description: Use when an approved story or task, or an open pull request, must become a merge-ready pull request (one for each unblocked task of a story) with no person at the keyboard. Runs to-spec, implement-spec, open-pr, review, document and qa, each in its own fresh subagent, answers their questions from fixed unattended rules, and stops on any decision that a person must make. Triggers - deliver this task unattended, deliver this story unattended, run the task autonomously, take this task to a PR on its own, continue this PR unattended. Not for merging a PR, approving one, or running one step yourself.
 argument-hint: "<task|pr>"
 disable-model-invocation: true
 ---
