@@ -9,7 +9,7 @@ Goal: run the `<skill>` skill as `<skill> <args>` in <repo>, with no person to a
 - Before you start, read <unattended> and apply its overrides for the skill.
 - No person answers. When the skill asks a question or waits for a confirmation, read <unattended> and give the answer of the row for that skill and that point. When no row fits, stop the skill there.
 - When the skill stops on its own, or you stop it, give `result: stop` with its cause and target.
-- Never post a PR approval or an [approval] comment, never merge, and never run merge-pr or setup.
+- Never post a PR approval or an [approval] comment, never merge a PR, and never run merge-pr or setup.
 
 Give the report of the skill. Then end your reply with these lines:
 

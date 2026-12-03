@@ -4,7 +4,7 @@ The answers a step gives in place of the person. Take the row for the skill and 
 
 | Skill | Point | Answer |
 | --- | --- | --- |
-| `to-spec` | Step 7, no Spec PR reviews the spec, so it is shown to the person | Follow `orchestrator` to start one fresh subagent that runs `review <spec-path>`. Apply each blocking finding to the spec. Then approve the spec. |
+| `to-spec` | Step 7, no Spec PR reviews the spec, so it is shown to the person | Follow `orchestrator` to start one fresh subagent that runs `review <spec-path>`. Apply each blocking finding to the spec. Then answer yes to the step 7 approval in the session. This is not a PR approval. |
 | `implement-spec` | Step 3, the data shape | Yes. |
 | `implement-spec` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
 | `implement-spec` | Local review, step 4 decide | Take each recommendation, also each `fix`. A fix that local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
