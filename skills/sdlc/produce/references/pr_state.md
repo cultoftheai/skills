@@ -22,7 +22,7 @@ Take the first row that matches.
 | R1 | `threads to answer` | An unresolved thread with `needs_reply` true, on `<pr>` or on `<spr>` | `answer_review.md` on that PR |
 | R2 | `not reviewed` | No full review, or a PR commit after the commit of the newest full review is named in no fix reply, is no docs commit, and changes files outside `<specs.path>/` | verify `code_review.md` |
 | R3 | `finding without thread` | The newest full review, or a newer `<prefix> [verify]` review, has a `blocking` or `should-fix` finding only in its body, with no thread | none, next: the person answers the finding on PR #<pr> |
-| R4 | `findings open` | A finding thread is not fixed: its newest `[verify]` reply is not `fixed`, or it has none, no fix reply comes after it, and its newest reply is not a `<prefix> declined:` reply | `answer_review.md` |
+| R4 | `findings open` | A finding thread is not fixed: its newest `[verify]` reply is not `fixed`, or it has none, no fix reply comes after it, and its newest reply is not a `<prefix> declined:` or `<prefix> follow-up:` reply | `answer_review.md` |
 | R5 | `fixes to check` | The newest reply of a finding thread is a fix reply | verify `recheck.md` |
 | R6 | `not documented` | `docs.before_merge` is true, and the PR has no docs commit and no docs-skip comment | `document.md` |
 | R7 | `checks failed` | A check has the bucket `fail` or `cancel`, or the newest comment that starts with `<prefix> [qa]` is `<prefix> [qa] fail` and its `Commit:` counts for the head by the QA-for-head rule of `references/gates.md` | `repair.md` |

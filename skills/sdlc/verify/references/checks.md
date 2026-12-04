@@ -15,6 +15,7 @@ Read which checks the head commit of the target has, and name the check to run n
 - The commits after a review are `git rev-list <commit_id>..<head>`.
 - A docs or spec commit carries the trailer `SDLC-Docs-Only: true` in any case (`git log -1 --format='%(trailers:key=SDLC-Docs-Only,valueonly)' <sha>`), or changes only files under `<specs.path>/` (`git diff --name-only <sha>^1 <sha>`).
 - The newest full review counts for the head when each commit after it is named in a fix reply or is a docs or spec commit. With no commit after it, it counts.
+- A review that starts with `<prefix> [verify]` counts for the head when its commit is the head, or each commit after it is a docs or spec commit.
 - An Official QA result is the newest comment that starts with `<prefix> [qa]`. Its result is the first word after `<prefix> [qa]`, and its commit is the value of its `Commit:` line. It counts for the head when its commit is the head, or when `git merge-base --is-ancestor <commit> <head>` succeeds and each commit in `git rev-list <commit>..<head>` touches only files under `<work.path>/` or `<specs.path>/`, or carries the trailer `SDLC-Docs-Only: true` or `SDLC-Spec-Archive: true` in any case.
 
 ## Checks of a target
@@ -23,7 +24,7 @@ Name these checks in SKILL.md step 3, each `done` or `missing`:
 
 - A spec path: `spec review`, always `missing`.
 - A Spec PR: `spec review`, done when a review that starts with `<prefix> [spec]` has the head as its commit.
-- A Code PR: `code review` (the newest full review counts for the head), `fix check` (only when a fix reply exists; done when a review that starts with `<prefix> [verify]` has the head as its commit) and `official QA` (an Official QA result, pass or fail, counts for the head).
+- A Code PR: `code review` (the newest full review counts for the head), `fix check` (only when a fix reply exists; done when a review that starts with `<prefix> [verify]` counts for the head) and `official QA` (an Official QA result, pass or fail, counts for the head).
 - A local target: `local review` (`self-review.md` exists and its `Reviewed` commit is the head) and `local fix check` (only when a `fix` row exists; done when no `fix` row has a Fix SHA and an empty Verify).
 
 Leave out each check that `review.checks` turns off. Without `spec`, a Spec PR, or an issue that step 2 reads as its spec, has no check. Without `code`, a Code PR has only `official QA`, and a local target has no check. A `.md` path typed as the target always has `spec review`.
@@ -35,7 +36,7 @@ Take the first row that matches and that `review.checks` does not turn off. A Sp
 | # | Check | Matches when | Playbook |
 | --- | --- | --- | --- |
 | V1 | `spec review` | A spec path, or a Spec PR with no review that starts with `<prefix> [spec]` and has the head as its commit | `spec.md` |
-| V2 | `fix check` | A Code PR where a commit after the newest full review is named in a fix reply, each commit after it is named in a fix reply or is a docs or spec commit, and no review that starts with `<prefix> [verify]` has the head as its commit | `recheck.md` |
+| V2 | `fix check` | A Code PR where a commit after the newest full review is named in a fix reply, each commit after it is named in a fix reply or is a docs or spec commit, and no review that starts with `<prefix> [verify]` counts for the head | `recheck.md` |
 | V3 | `code review` | A Code PR with no full review, or a newest full review that does not count for the head | `code_review.md` |
 | V4 | `official QA` | A Code PR with no Official QA result that counts for the head | `official_qa.md` |
 | V5 | `local fix check` | A local target, and `self-review.md` has a `fix` row with a Fix SHA and an empty Verify | `recheck.md` with `--local` |

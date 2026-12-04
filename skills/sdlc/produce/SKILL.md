@@ -51,7 +51,7 @@ flowchart TD
    - Text of two or more words: a fix in words. It has no task.
    - Anything else is an invalid target: "not a task, a spec or a PR".
 
-   On an invalid target, say why, name no state and go to step 6. For a fix in words, run `git fetch origin <default_branch>`, then read `references/evidence.md` and the checked-out branch: its name, its commits in `git log origin/<default_branch>..HEAD`, its PRs (`gh pr list --head <branch> --state all --json number,state`) and the newest run of `<work.path>/fix/self-qa.md`. When the branch starts with `fix/` and has an open PR, that no-ticket PR is the target: read it as the last item of the list below says, and go to step 3. Otherwise go to step 3. For every other target, read the state. Read the issue as the tracker reference says. Read its plan-work state as step 2 of `../plan-work/SKILL.md` says, with `## Read state` of the tracker reference. Read `references/threads.md` and `references/evidence.md`. Run `git fetch origin`. Then read:
+   On an invalid target, say why, name no state and go to step 6. For a fix in words, run `git fetch origin <default_branch>`, then read `references/evidence.md` and the checked-out branch: its name, its commits in `git log origin/<default_branch>..HEAD`, its PRs (`gh pr list --head <branch> --state all --json number,state`) and the newest run of `<work.path>/fix/self-qa.md`. When the branch starts with `fix/` and has an open PR, that no-ticket PR is the target: read it as the last item of the list below says, and go to step 3. Otherwise go to step 3. For every other target, read the state. Read the issue as the tracker reference says. Read its plan-work state as steps 2 and 3 of `../plan-work/SKILL.md` say, without running a playbook, with `## Read state` of the tracker reference. Read `references/threads.md` and `references/evidence.md`. Run `git fetch origin`. Then read:
    - The PRs of the task: `gh pr list --state all --search "<task>" --json number,state,title,body,headRefName,closingIssuesReferences`. Keep each PR that has the task in `closingIssuesReferences`, and each Spec PR whose body has `Spec for #<task>` and whose head branch starts with `spec/<task>-`. With `specs.delivery` `direct`, keep no Spec PR.
    - The merged spec: `<specs.path>/<task>-*.md` on `origin/<default_branch>`, outside `<specs.archive_path>/`, the legacy `<task.path>/<task>/SPEC.md`, or the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`.
    - A spec delivered direct: with `specs.delivery` `direct`, `<specs.path>/<task>-*.md` on a local or `origin` branch `spec/<task>-*`.
@@ -76,7 +76,7 @@ flowchart TD
 
    A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". A fix in words takes row 9 when the checked-out branch starts with `fix/`, its slug and commit subjects are the same edit, it has commits and no PR, and its newest run of `<work.path>/fix/self-qa.md` is a pass that counts for its head. In every other case it takes row 10.
 
-   A spec is ready when it is merged, delivered direct, hand-written on the task branch, or given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body.
+   A spec is ready when it is merged, delivered direct, hand-written on the task branch, or, while the task has no open Spec PR, given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body, except an inline finding whose newest reply is a `<prefix> declined:` or `<prefix> follow-up:` reply.
 
    Sub-step of `spec in review` on the Spec PR `<spr>`, first match:
 
@@ -84,8 +84,9 @@ flowchart TD
    | --- | --- |
    | A thread with `needs_reply` | `answer_review.md` |
    | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | verify `spec.md` |
+   | A `blocking` or `should-fix` finding only in the body of the newest `<prefix> [spec]` review | none, next: the person answers the finding on PR #<spr> |
    | An open finding | `answer_review.md` |
-   | With `specs.build_after` `merge`, no review with the state `APPROVED` | none, next: the person approves PR #<spr> |
+   | With `specs.build_after` `merge`, no review with the state `APPROVED`, and the repository is not solo by the `approval` gate of `references/gates.md` | none, next: the person approves PR #<spr> |
    | With `specs.build_after` `merge`, any other case | `merge.md` |
 
    In `spec in review`, with `specs.build_after` `merge`, also say that the build waits for the merge of Spec PR #<spr>.
@@ -98,7 +99,7 @@ flowchart TD
 1. Name the state to the person before any change.
 2. Run at most one playbook in a run.
 3. Read the state again on every run. Never store it in a file, a label, a comment or a tracker stage.
-4. Give one next step: a command that the person can run as written, or the thing that only the person can do.
+4. Give one next step: a command that the person can run as written, or the thing that only the person can do. In `done`, and after `merge.md` merges a Code PR, give no next step.
 
 ## Output
 
