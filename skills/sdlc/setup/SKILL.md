@@ -53,7 +53,7 @@ flowchart TD
 3. Set a guide with no file to `null`. Write a guide file only at step 8, after a yes for that file. Never write a file or add a path for a `null` guide.
 4. Change nothing outside `.sdlc/settings.json` without a yes for that step.
 5. Leave every change uncommitted.
-6. Never write a value or take an answer that skips the PR approval, the typed `merge` or Official QA. The one exception is `autonomy.level` `full`, asked with its warning: the run then gives the approval and the typed `merge` in the repos of `autonomy.full_repos`. Only the values that `references/walkthrough.md` allows are written.
+6. Never write a value or take an answer that skips the PR approval, the typed `merge` or Official QA. The one exception is `autonomy.level` `full` or `ask`, asked with the `full` warning: a run at `full` then gives the approval and the typed `merge` in the repos of `autonomy.full_repos`. Only the values that `references/walkthrough.md` allows are written.
 
 ## Output
 

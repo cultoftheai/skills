@@ -99,10 +99,10 @@ Group 8 of `/sdlc:setup` asks how far `/misc:autonomous` goes. A repository that
 
 | Key | Values | Default |
 | --- | --- | --- |
-| `autonomy.level` | `step` runs one skill and stops at each open question and at merge-ready. `roles` runs `plan-work`, `produce` and `qa` as a chain and waits for the person at each hand-off. `full` takes a brief to a merged PR with no person | `step` |
-| `autonomy.full_repos` | the `owner/repo` names where `full` may run. Asked only for `full`, with the current repo offered | `[]` |
+| `autonomy.level` | `step` runs one skill and stops at each open question and at merge-ready. `roles` runs `plan-work`, `produce` and `qa` as a chain and waits for the person at each hand-off. `full` takes a brief to a merged PR with no person. `ask` asks the person for the level on each `/misc:autonomous` run. A missing key reads as `step` | `ask` |
+| `autonomy.full_repos` | the `owner/repo` names where `full` may run. Asked only for `ask` and `full`, with the current repo offered | `[]` |
 
-With `full`, setup warns: "the run decides open questions itself and merges PRs with no person; use it only in scratch or side projects". A `full` run refuses before any change in a repo that `autonomy.full_repos` does not list. `full` skips no check: Official QA still runs. Both keys sit in the committed `.sdlc/settings.json`. There is no hidden switch and no environment variable.
+With `ask` or `full`, setup warns: "the run decides open questions itself and merges PRs with no person; use it only in scratch or side projects". A `full` run refuses before any change in a repo that `autonomy.full_repos` does not list. `full` skips no check: Official QA still runs. Both keys sit in the committed `.sdlc/settings.json`. There is no hidden switch and no environment variable.
 
 ### Planning with `plan-work`
 
@@ -184,6 +184,7 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 - `--until <state>` stops each target when the skill names that state, before its playbook runs. A state that the skill does not name is refused before any change.
 - Targets run at the same time only when the unattended file of the skill allows it.
 - The level is `--level`, else `autonomy.level` of `.sdlc/settings.json`, else `step`. The run says its level at the start.
+  - `ask`: before any change, the run asks "Which level for this run: step, roles or full?" and says what each level does. It offers `full` only in a repo listed in `autonomy.full_repos`, and else says why `full` is not available. `--level` skips the question. With no person, as in `claude -p`, the run uses `step` and says so.
   - `step`: one skill. The run reports the next command and stops.
   - `roles`: after each skill, the run asks "Run <command>? (yes / no)". With no person, as in `claude -p`, it ends and names the next command.
   - `full`: the run goes on to the next skill at once, decides open questions itself and merges the PRs. It runs only in a repo listed in `autonomy.full_repos`, also with `--level full`. Else it refuses before any change. It stops after 10 hand-offs.

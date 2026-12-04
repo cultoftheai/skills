@@ -67,7 +67,7 @@
     "engine": null
   },
   "autonomy": {
-    "level": "step",
+    "level": "ask",
     "full_repos": []
   }
 }
