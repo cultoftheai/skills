@@ -65,5 +65,9 @@
   },
   "research": {
     "engine": null
+  },
+  "autonomy": {
+    "level": "step",
+    "full_repos": []
   }
 }

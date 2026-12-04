@@ -69,7 +69,7 @@ flowchart LR
 | `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it: write the spec, build, prove the branch, open the PR, answer the review, repair failed checks, update the docs, or merge. |
 | `verify` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
-| `autonomous` | A skill must run with no person at the keyboard, on one target or a pasted list: `plan-work` from a description to tasks ready to pick, `produce` to the specs or to merge-ready PRs, `verify` to every check. Ships in `misc`. Follows the `references/unattended.md` of the skill in fresh subagents, and stops at its hard stops or at the `--until` state. It never approves or merges. Only a person starts it. |
+| `autonomous` | A skill must run with no person at the keyboard, on one target or a pasted list: `plan-work` from a description to tasks ready to pick, `produce` to the specs or to merge-ready PRs, `verify` to every check. Ships in `misc`. Follows the `references/unattended.md` of the skill in fresh subagents, and stops at its hard stops or at the `--until` state. At `step` and `roles` it never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `produce` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
 | `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. The build, fix, `answer_review.md` and `repair.md` playbooks of `produce` apply it when it is installed. |
 | `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `produce`, `verify` and `autonomous` follow it when it is installed. |
@@ -91,7 +91,18 @@ Group 5 of `/sdlc:setup` asks for the delivery path of the repository. Each key 
 | `review.checks` | the reviews that run, a subset of `["spec","code"]` | `["spec","code"]` |
 | `docs.before_merge` | `true` updates the docs on the PR before the merge, `false` skips that step | `true` |
 
-No key and no answer skips the PR approval, the typed `merge` or Official QA. `review.checks` takes no `qa`.
+No key of this group and no answer skips the PR approval, the typed `merge` or Official QA. `review.checks` takes no `qa`. Only `autonomy.level` `full` lets a run give the approval and the typed `merge`.
+
+### Choosing the autonomy level in `setup`
+
+Group 8 of `/sdlc:setup` asks how far `/misc:autonomous` goes. A repository that already has a settings file is asked only the keys it lacks or holds with a value that is not allowed.
+
+| Key | Values | Default |
+| --- | --- | --- |
+| `autonomy.level` | `step` runs one skill and stops at each open question and at merge-ready. `roles` runs `plan-work`, `produce` and `verify` as a chain and waits for the person at each hand-off. `full` takes a brief to a merged PR with no person | `step` |
+| `autonomy.full_repos` | the `owner/repo` names where `full` may run. Asked only for `full`, with the current repo offered | `[]` |
+
+With `full`, setup warns: "the run decides open questions itself and merges PRs with no person; use it only in scratch or side projects". A `full` run refuses before any change in a repo that `autonomy.full_repos` does not list. `full` skips no check: Official QA still runs. Both keys sit in the committed `.sdlc/settings.json`. There is no hidden switch and no environment variable.
 
 ### Planning with `plan-work`
 
