@@ -25,7 +25,7 @@ Name these checks in SKILL.md step 3, each `done` or `missing`:
 - A spec path: `spec review`, always `missing`.
 - A Spec PR: `spec review`, done when a review that starts with `<prefix> [spec]` has the head as its commit.
 - A Code PR: `code review` (the newest full review counts for the head), `fix check` (only when a fix reply exists; done when a review that starts with `<prefix> [verify]` counts for the head) and `official QA` (an Official QA result, pass or fail, counts for the head).
-- A local target: `local review` (`self-review.md` exists and its `Reviewed` commit is the head) and `local fix check` (only when a `fix` row exists; done when no `fix` row has a Fix SHA and an empty Verify).
+- A local target: `local review` (`self-review.md` exists and its `Verified` commit, or its `Reviewed` commit when `Verified` is `no`, is the head) and `local fix check` (only when a `fix` row exists; done when no `fix` row has a Fix SHA and an empty Verify).
 
 Leave out each check that `review.checks` turns off. Without `spec`, a Spec PR, or an issue that step 2 reads as its spec, has no check. Without `code`, a Code PR has only `official QA`, and a local target has no check. A `.md` path typed as the target always has `spec review`.
 
