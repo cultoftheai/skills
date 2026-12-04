@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Renames the skill that ADR 44 calls `verify`. ADRs 44 to 110 keep the old name; read `verify` there as `qa`.
+Accepted. Renames the skill that ADR 44 calls `verify`. Earlier ADRs keep the old name; read `verify` there as `qa`.
 
 ## Context
 

@@ -227,7 +227,7 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 
 `plan-work` also starts on the phrases that started `to-ticket` and `to-tasks`, such as "ticket this", "write a user story", "split the story into tasks" and "break this down".
 
-`produce` starts on the phrases that started `to-spec`, `implement-spec`, `open-pr`, `document` and `merge-pr`, such as "spec this task", "implement the spec", "open the PR", "document this task" and "merge the PR". It also starts on the phrases that asked `review` to answer threads, such as "address PR comments". `qa` starts on the phrases that started `verify`, and on the phrases that asked `review` or the old `qa` for a check, such as "review this PR", "verify this spec" and "QA the PR". No old command stays as an alias.
+`produce` starts on the phrases that started `to-spec`, `implement-spec`, `open-pr`, `document` and `merge-pr`, such as "spec this task", "implement the spec", "open the PR", "document this task" and "merge the PR". It also starts on the phrases that asked `review` to answer threads, such as "address PR comments". `qa` starts on the phrases that started `verify`, and on the phrases that asked `review` or the old `qa` skill (Official QA) for a check, such as "review this PR", "verify this spec" and "QA the PR". No old command stays as an alias.
 
 `verify` is now `qa`: `/sdlc:verify <target>` is now `/sdlc:qa <target>`, and `/misc:autonomous sdlc:verify` is now `/misc:autonomous sdlc:qa`. Reviews and replies keep the `[verify]` marker, so the checks of an open PR still count.
 
