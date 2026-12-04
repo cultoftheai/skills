@@ -26,9 +26,11 @@ Name these checks in SKILL.md step 3, each `done` or `missing`:
 - A Code PR: `code review` (the newest full review counts for the head), `fix check` (only when a fix reply exists; done when a review that starts with `<prefix> [verify]` has the head as its commit) and `official QA` (an Official QA result, pass or fail, counts for the head).
 - A local target: `local review` (`self-review.md` exists and its `Reviewed` commit is the head) and `local fix check` (only when a `fix` row exists; done when no `fix` row has a Fix SHA and an empty Verify).
 
+Leave out each check that `review.checks` turns off. Without `spec`, a Spec PR has no check. Without `code`, a Code PR has only `official QA`, and a local target has no check. A spec path given as the target always has `spec review`.
+
 ## Check to run
 
-Take the first row that matches. A Spec PR only gets V1 or V7.
+Take the first row that matches and that `review.checks` does not turn off. A Spec PR only gets V1 or V7.
 
 | # | Check | Matches when | Playbook | Interim command |
 | --- | --- | --- | --- | --- |
@@ -39,3 +41,6 @@ Take the first row that matches. A Spec PR only gets V1 or V7.
 | V5 | `local fix check` | A local target, and `self-review.md` has a `fix` row with a Fix SHA and an empty Verify | `recheck.md` with `--local` | `/sdlc:review <task> --local --verify` |
 | V6 | `local review` | Any other local target | `code_review.md` with `--local` | `/sdlc:review <task> --local` |
 | V7 | `all checked` | None of these | none | none |
+
+- Without `spec` in `review.checks`, skip V1, except on a spec path given as the target.
+- Without `code` in `review.checks`, skip V2, V3, V5 and V6. V4 always stays.
