@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, retro, autonomous | The delivery workflow. |
+| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, verify, retro, autonomous | The delivery workflow. |
 | `misc` | create-skill, root-cause, research, orchestrator | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
 
 ## Install
@@ -82,6 +82,7 @@ flowchart LR
 | `review` | A PR or a branch before its PR needs a review from a fresh context. Selects the playbook for the target; `code` reviews a code diff, `spec` verifies a spec or a Spec PR, `feedback` answers the review threads of a PR. |
 | `document` | A reviewed PR needs the docs and ADRs updated before merge. |
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
+| `verify` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `autonomous` | An approved story or task, or an open PR, must become a merge-ready PR (one for each unblocked task of a story) with no person at the keyboard. Runs each delivery step in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `to-spec` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
@@ -126,6 +127,21 @@ No key and no answer skips the PR approval, the typed `merge` or Official QA. `r
 The kind comes from `issue.types`. When the type gives no single kind (Linear, an issue with no type, a type that two kinds share), it comes from the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task.
 
 The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for each state. They have no frontmatter and no slash command, and are not skills. `plan-work` also ships the epic, story and task templates, so `setup` offers them.
+
+### Checking with `verify`
+
+`/sdlc:verify <spec-path | pr | issue | task --local | - --local>` takes one target and one flag, `--local`. The person picks no check. It reads which checks the head commit already has, tells the person, and runs one check, the first that matches:
+
+| Check | Runs when |
+| --- | --- |
+| `spec review` | A spec path (always; posts nothing), or a Spec PR with no `[spec]` review for its head. Posts one comment review that starts with `<review.prefix> [spec]`. |
+| `fix check` | A Code PR where each commit since the code review is named in a fix reply, and no `[verify]` review for its head. |
+| `code review` | A Code PR with no code review that counts for its head. |
+| `official QA` | A Code PR with no Official QA result that counts for its head. |
+| `local fix check`, `local review` | `--local`, from the state of `self-review.md`. Posts nothing. |
+| `all checked` | None of these. Runs nothing and posts nothing. |
+
+Each check runs in subagents with a fresh context that get only paths and SHAs. `verify` never commits, pushes, edits a file, resolves a thread, opens an issue, approves or requests changes. The checks are plain files in `skills/sdlc/verify/playbooks/`. Until a check has its playbook there, `verify` runs nothing and names the `review` or `qa` command that runs it today.
 
 ### Reviewing with `review`
 
