@@ -4,6 +4,8 @@ An unattended run of `plan-work` takes a loose description, an epic or a story, 
 
 ## Run
 
+Level: the activator gives the level: `step`, `roles` or `full`. Put it in the brief. At `step` and `roles` the run is as below. At `roles` only the activator changes: it asks the person before it runs the hand-off. At `full` each question gets a decision from `## Answers at full`, so the run does not stop on an open or unanswered question.
+
 1. **Load settings** - Load the settings as SKILL.md step 1 says. When `.sdlc/settings.json` does not exist, stop with "No settings". Never run `setup`.
 2. **Name the state** - The queue starts with the target: an issue, or the loose description. Take the first item of the queue. Read its state and name it as SKILL.md steps 2 and 3 say. Read only: change nothing on the tracker.
 3. **Stop or pass** - Take the first match:
@@ -13,14 +15,14 @@ An unattended run of `plan-work` takes a loose description, an epic or a story, 
    - `epic complete`: add each open child story to the queue. Go to step 6.
    - `story with tasks`: add each open task sub-issue to the queue. Go to step 6.
    - A state with a playbook: go to step 4.
-4. **Run the playbook** - Start one fresh subagent with the brief below. Never fork, and never run a playbook in this session. Fill `<target>` with the issue, or for a loose description with the path of a temporary file outside the repository that holds its text, since SKILL.md step 2 reads a description from a file path, and `<expected>` with the state of step 2. Put nothing else from this run in the brief.
+4. **Run the playbook** - Start one fresh subagent with the brief below. Never fork, and never run a playbook in this session. Fill `<target>` with the issue, or for a loose description with the path of a temporary file outside the repository that holds its text, since SKILL.md step 2 reads a description from a file path, `<expected>` with the state of step 2, and `<level>` with the level of the run. Put nothing else from this run in the brief.
 
    ```
    Goal: run `/sdlc:plan-work <target>` once, with no person to answer, and report its result.
 
    - Run the skill with exactly this target. Add no flag.
    - The skill names its state before any change. When it names another state than `<expected>`, change nothing and stop with the cause "state mismatch: <expected> expected, <found> found".
-   - Answer each question from `references/unattended.md` ## Answers of plan-work. When no row matches, stop and name the question.
+   - Level: <level>. Answer each question from `references/unattended.md` ## Answers of plan-work, and at level full first from its ## Answers at full. When no row matches, stop and name the question.
    - When the playbook ends with nothing written, such as a duplicate or missing criteria, give `result: stop` with that cause.
    - Never approve a PR, never post an [approval] comment, never type merge, and never run merge.md, setup or produce.
 
@@ -52,23 +54,33 @@ The answers a playbook gets in place of the person. A playbook is a file in `pla
 | any | A correction or a decline of a draft | Give none. |
 | any | Any other question | Stop and name the question. |
 
+## Answers at full
+
+At `full`, a row of this table wins over a row of `## Answers` for the same point. Its last row takes the place of the last row of `## Answers`. A decision is an answer: write it under `## Assumptions` of the issue body, as the approval rows of `## Answers` say, and in the report.
+
+| Playbook | Point | Answer |
+| --- | --- | --- |
+| `frame_raw_description.md` | Step 3, a question that changes the scope, the data model or a public contract | Take the smallest choice that meets the outcomes of the description. |
+| `complete_story.md` | Step 3, a question that changes the scope, the data model or a public contract | Take the smallest choice that meets the story and its epic. |
+| any | Any other question | Take the smallest choice that meets the acceptance criteria, write it down as above, and go on. |
+
 ## Hard stops
 
 A stop holds the issue and every issue under it, and the run goes on with the rest of the queue. A stop marked "Ends the run" ends the whole run.
 
-| Stop | When | Report |
-| --- | --- | --- |
-| No settings | `.sdlc/settings.json` does not exist | `Run /setup first.` Ends the run. Target: the repository. |
-| No tracker tool | SKILL.md step 2 finds no tool for `issue.tracker` | The missing tool. Ends the run. Target: the target of the run. |
-| Tracker error | A read, a create or an edit on the tracker fails | The command and its error, and for a split the tasks created and the tasks not created. Ends the run. Target: the issue. |
-| Duplicate | Step 2 of `frame_raw_description.md` or `complete_story.md` names a duplicate | Each duplicate with its link. Target: the issue or the description. |
-| Criteria missing | Step 5 of `frame_raw_description.md` or `complete_story.md` writes nothing | What is missing. Target: the issue or the description. |
-| Open question | A question whose answer changes the scope, the data model or a public contract, and that the description, the issue, its comments and its epic cannot answer | The question. Target: the issue or the description. |
-| Invalid shape | The state is `invalid shape`, after its playbook ran. It changes nothing | Each broken-pair line and each conflict line of the playbook. Target: the issue. |
-| State mismatch | The subagent names another state than step 2 named | Both states. Target: the issue. |
-| No progress | Step 5 finds the same state, issue, body and sub-issues as before the playbook | The state. Target: the issue. |
-| Unanswered question | A question with no row in `## Answers` other than the last one | The question. Target: the issue or the description. |
-| Approval or merge | A step would approve a PR, post an `[approval]` comment, type `merge`, run `merge.md`, run `setup` or run `produce`. The run never does any of these | The step. Ends the run. Target: the issue. |
+| Stop | Levels | When | Report |
+| --- | --- | --- | --- |
+| No settings | any | `.sdlc/settings.json` does not exist | `Run /setup first.` Ends the run. Target: the repository. |
+| No tracker tool | any | SKILL.md step 2 finds no tool for `issue.tracker` | The missing tool. Ends the run. Target: the target of the run. |
+| Tracker error | any | A read, a create or an edit on the tracker fails | The command and its error, and for a split the tasks created and the tasks not created. Ends the run. Target: the issue. |
+| Duplicate | any | Step 2 of `frame_raw_description.md` or `complete_story.md` names a duplicate | Each duplicate with its link. Target: the issue or the description. |
+| Criteria missing | any | Step 5 of `frame_raw_description.md` or `complete_story.md` writes nothing | What is missing. Target: the issue or the description. |
+| Open question | step, roles | A question whose answer changes the scope, the data model or a public contract, and that the description, the issue, its comments and its epic cannot answer | The question. Target: the issue or the description. |
+| Invalid shape | any | The state is `invalid shape`, after its playbook ran. It changes nothing | Each broken-pair line and each conflict line of the playbook. Target: the issue. |
+| State mismatch | any | The subagent names another state than step 2 named | Both states. Target: the issue. |
+| No progress | any | Step 5 finds the same state, issue, body and sub-issues as before the playbook | The state. Target: the issue. |
+| Unanswered question | step, roles | A question with no row in `## Answers` other than the last one | The question. Target: the issue or the description. |
+| Approval or merge | any | A step would approve a PR, post an `[approval]` comment, type `merge`, run `merge.md`, run `setup` or run `produce`. The run never does any of these | The step. Ends the run. Target: the issue. |
 
 ## Parallel
 
@@ -77,6 +89,7 @@ No. The issues of a target share one tracker tree, and a playbook reads sibling 
 ## Report
 
 - For each issue, in the order it was read: each state named, the playbook that ran and its result, and each issue created or edited, with its link.
-- The leaves ready to pick: each `task in place`, and each story whose split gave one task. The next step: `/misc:autonomous sdlc:produce <leaves>`, with `--until "spec ready"` to write only their specs.
+- The leaves ready to pick: each `task in place`, and each story whose split gave one task. To write only their specs, run `/misc:autonomous sdlc:produce <leaves> --until "spec ready"`.
 - Each issue left by a stop or by `until`, with its state.
 - Each answer under `## Assumptions`, as `<playbook> <point>: <answer>`, with its issue.
+- The last line: `Hand-off: /sdlc:produce <leaves>`, with each leaf, or `Hand-off: none` when there is no leaf.
