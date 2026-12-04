@@ -36,6 +36,8 @@
     "path": ".sdlc/specs",
     "archive_path": ".sdlc/specs/archived",
     "delivery": "pr",
+    "build_after": "review",
+    "author": "produce",
     "on_ship": "archive"
   },
   "work": {
@@ -52,7 +54,11 @@
   "review": {
     "resolve": "reviewer",
     "prefix": ":robot:",
-    "max_rounds": 2
+    "max_rounds": 2,
+    "checks": ["spec", "code"]
+  },
+  "docs": {
+    "before_merge": true
   },
   "retro": {
     "scope": "worktree"
