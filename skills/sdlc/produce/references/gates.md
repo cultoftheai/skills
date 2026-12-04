@@ -45,7 +45,7 @@ Take the first line that applies:
 
 1. `git rev-parse HEAD` is not `headRefOid`: `fail - local HEAD <sha> is not the PR head <sha>`.
 2. The PR has files and each path is under `<specs.path>/`: `pass - spec-only PR; no app QA required`.
-3. No comment body starts with `<review.prefix> [qa]`: `fail - no Official QA comment found; run /sdlc:verify <pr> first`.
+3. No comment body starts with `<review.prefix> [qa]`: `fail - no Official QA comment found; run /sdlc:qa <pr> first`.
 4. Take the newest such comment. Its result is the first word after `<review.prefix> [qa]` on its first line. Its commit is the value of its `Commit:` line. No `Commit:` line, a result that is not `pass` in any case, or a commit that `git rev-parse --verify --quiet <commit>^{commit}` does not find: `fail - <the reason>`.
 5. The run counts for the PR head by the QA-for-head rule below: `pass - Official QA passed for <commit>`.
 6. Otherwise: `fail - newest Official QA pass is for <commit>, but PR head <sha> also changes <up to five files>`.

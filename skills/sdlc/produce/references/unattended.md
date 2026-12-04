@@ -1,10 +1,10 @@
 # Unattended
 
-An unattended run of `produce` takes a task, a story, a spec path or an open PR, and has no person to answer. It names the state as SKILL.md does, and runs the playbook of each state, or the check of each verify row, in its own fresh subagent. It ends at a merge-ready Code PR for the task, or for each unblocked task of a story. It also ends at the `until` state that the activator gives, or at a hard stop. At `step` and `roles` it never approves or merges. At `full` it merges each PR as `## Answers at full` says.
+An unattended run of `produce` takes a task, a story, a spec path or an open PR, and has no person to answer. It names the state as SKILL.md does, and runs the playbook of each state, or the check of each qa row, in its own fresh subagent. It ends at a merge-ready Code PR for the task, or for each unblocked task of a story. It also ends at the `until` state that the activator gives, or at a hard stop. At `step` and `roles` it never approves or merges. At `full` it merges each PR as `## Answers at full` says.
 
 ## Run
 
-Level: the activator gives the level: `step`, `roles` or `full`. Put it in each brief. At `step` the run is as below. At `roles` the run starts no verify step: the task ends with a hand-off to `/sdlc:verify <pr>`. At `full` each question gets a decision from `## Answers at full`, and a row that names `merge.md` runs it after the full guard of step 3.
+Level: the activator gives the level: `step`, `roles` or `full`. Put it in each brief. At `step` the run is as below. At `roles` the run starts no qa step: the task ends with a hand-off to `/sdlc:qa <pr>`. At `full` each question gets a decision from `## Answers at full`, and a row that names `merge.md` runs it after the full guard of step 3.
 
 Keep a log for each task: each state with the facts that matched, what ran, and its result. `<ptarget>`, the target of each `/sdlc:produce` step, is the spec path when the run started on one, else the task. `<pr>` is the open Code PR of the task and `<spr>` its open Spec PR, as SKILL.md step 2 reads them.
 
@@ -20,10 +20,10 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    | `story with tasks` | Start the task loop below. |
    | `done` | The task ends. |
    | `checks running` | Run `gh pr checks <pr> --watch`. Go to step 2. |
-   | `spec PR to merge`, `waits for approval`, `merge-ready` | At `roles`, the task ends with the hand-off `/sdlc:verify <pr>`. Else the step is `/sdlc:verify <pr>`. When its reply names `all checked` and ran no check, the PR is merge-ready. At `step`, stop. At `full`, when the row names `merge.md` for this repository, check the full guard, then the step is `/sdlc:produce <ptarget>`. Else stop. |
+   | `spec PR to merge`, `waits for approval`, `merge-ready` | At `roles`, the task ends with the hand-off `/sdlc:qa <pr>`. Else the step is `/sdlc:qa <pr>`. When its reply names `all checked` and ran no check, the PR is merge-ready. At `step`, stop. At `full`, when the row names `merge.md` for this repository, check the full guard, then the step is `/sdlc:produce <ptarget>`. Else stop. |
    | The merge row of `spec in review` | At `full`, check the full guard, then the step is `/sdlc:produce <ptarget>`. Else stop. |
    | A row that names a playbook file | The step is `/sdlc:produce <ptarget>`. |
-   | A row that names verify `<file>` | At `roles`, the task ends with the hand-off `/sdlc:verify <pr>` on the PR of the row. Else the step is `/sdlc:verify <pr>` on the PR of the row. |
+   | A row that names qa `<file>` | At `roles`, the task ends with the hand-off `/sdlc:qa <pr>` on the PR of the row. Else the step is `/sdlc:qa <pr>` on the PR of the row. |
    | `finding without thread`, or the row of `spec in review` with a finding only in the review body | At `full`, the step is `/sdlc:produce <ptarget>`, answered from `## Answers at full`. Else stop with its next step. |
    | Any other `none, next:` row | Stop with its next step. |
 
@@ -35,7 +35,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
 
    Count fix rounds for `answer_review.md` on `findings open` or on an open finding of `spec in review`, and repair rounds for `repair.md`. When `review.max_rounds` such steps already ran for the task, stop. At `full`, the local review counts its settle rounds in `self-review.md`, as `## Answers at full` says.
 
-   Task loop: take the task sub-issues of the story in sub-issue order, and read `gh issue view <n> --json state,blockedBy` for each. Skip a closed task. Skip a task that an open issue blocks, and log `#<n>: blocked by #<m>; start the run again on the story after #<m> merges`. Run steps 2 to 6 for each task left, with that task as the target and `<ptarget>`, and with an empty log and round counts. A merge-ready PR, a hand-off to verify, `reached` or `past` ends the task, and the loop goes on with the next task. Any other stop ends the run.
+   Task loop: take the task sub-issues of the story in sub-issue order, and read `gh issue view <n> --json state,blockedBy` for each. Skip a closed task. Skip a task that an open issue blocks, and log `#<n>: blocked by #<m>; start the run again on the story after #<m> merges`. Run steps 2 to 6 for each task left, with that task as the target and `<ptarget>`, and with an empty log and round counts. A merge-ready PR, a hand-off to qa, `reached` or `past` ends the task, and the loop goes on with the next task. Any other stop ends the run.
 4. **Run the step** - Start one fresh subagent for the step: follow `orchestrator` when it is installed. Else start a subagent with an empty context, not a fork of this session. Never run a playbook or a check in this session. Give it only this brief, filled in:
 
    ```
@@ -43,7 +43,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
 
    - Run the skill with exactly this target. Add no flag.
    - Level: <level>.
-   - Expected: <the state of step 2 for /sdlc:produce, or "the check that verify names" for /sdlc:verify>. The skill names it before any change. When it names another state, change nothing and stop with "state mismatch: <expected> expected, <found> found".
+   - Expected: <the state of step 2 for /sdlc:produce, or "the check that qa names" for /sdlc:qa>. The skill names it before any change. When it names another state, change nothing and stop with "state mismatch: <expected> expected, <found> found".
    - Answer each question from `## Answers` of `references/unattended.md` in the folder of that skill, and at level full first from its `## Answers at full`. When no row matches, stop and name the question.
    - Never post a PR approval review, and never run setup or plan-work. Never post an [approval] comment, never type merge and never run merge.md, except at level full as `## Answers at full` of produce says.
    - Wait for each subagent that the skill starts. Reply only when the skill has ended.
@@ -58,7 +58,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    ## Assumptions
    - <playbook> <point>: <answer>, one line for each answer given in place of the person
    ```
-5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another state than the brief expected, stop. Keep the PRs it opened or merged and its `## Assumptions` lines. Add what ran and its result to the log. Then name the state again as step 2 says. When the state, the step, the PR of the row and its head are the same as before step 4, stop with "no progress". For a verify step, stop so only when its reply ran no check, or ran the same check as the verify step before it. At `full`, a verify step on a merge row whose reply names `all checked` and ran no check is not a lack of progress: take the merge step of that row in step 3.
+5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another state than the brief expected, stop. Keep the PRs it opened or merged and its `## Assumptions` lines. Add what ran and its result to the log. Then name the state again as step 2 says. When the state, the step, the PR of the row and its head are the same as before step 4, stop with "no progress". For a qa step, stop so only when its reply ran no check, or ran the same check as the qa step before it. At `full`, a qa step on a merge row whose reply names `all checked` and ran no check is not a lack of progress: take the merge step of that row in step 3.
 6. **Go on** - Go to step 3.
 
 Never post a PR approval review, and never run `setup` or `plan-work`. At `step` and `roles`, never post an `[approval]` comment, never type `merge`, and never run `playbooks/merge.md`. At `full`, only the subagent of a `merge.md` row does these, as `## Answers at full` says. Change no file, commit, PR or issue in this session: the subagents make every change. Ask the person nothing: answer from `## Answers` and `## Answers at full`, or stop.
@@ -69,7 +69,7 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 
 | Playbook | Point | Answer |
 | --- | --- | --- |
-| `write_spec.md` | Step 5, no Spec PR reviews the spec, so it is shown to the person | When `spec` is in `review.checks`, follow `orchestrator` to start one fresh subagent that runs `/sdlc:verify <spec-path>`, and apply each blocking finding to the spec. Then answer yes to the step 5 approval in the session. This is not a PR approval. |
+| `write_spec.md` | Step 5, no Spec PR reviews the spec, so it is shown to the person | When `spec` is in `review.checks`, follow `orchestrator` to start one fresh subagent that runs `/sdlc:qa <spec-path>`, and apply each blocking finding to the spec. Then answer yes to the step 5 approval in the session. This is not a PR approval. |
 | `implement_spec.md` | Step 2, the data shape | Yes. |
 | `implement_spec.md`, `prove_branch.md` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
 | Local review | Step 4 decide | Take each recommendation, also each `fix`. A fix that the local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
@@ -110,14 +110,14 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | Reached | any | The `until` state is named, before its playbook | "reached <state>" - the task |
 | Past | any | The state named comes after the `until` state in the flow order | "past <until>: <state>" - the task |
 | State mismatch | any | The subagent names, or stops on, another state or check than the brief expected | Both names - the target of the step |
-| No progress | any | After a step, the state, the step, the PR and its head are the same as before it, and a verify step ran no new check. At `full`, not a verify step on a merge row that names `all checked` | "no progress" - the PR or task |
+| No progress | any | After a step, the state, the step, the PR and its head are the same as before it, and a qa step ran no new check. At `full`, not a qa step on a merge row that names `all checked` | "no progress" - the PR or task |
 | Fix rounds used up | any | `review.max_rounds` fix rounds ran for the task. At `full`, also a new `stop` row when `self-review.md` already has settle round `review.max_rounds` | "fix rounds used up" - the PR or task |
 | Repair rounds used up | any | `review.max_rounds` repair rounds ran for the task | "repair rounds used up" - the PR |
 | Step stopped | any | The reply gives `result: stop`, or no result | Its cause - its target |
-| Merge-ready | step, full | `spec PR to merge`, `waits for approval` or `merge-ready`, and `/sdlc:verify <pr>` names `all checked`. At `full`, only when the row names no `merge.md` for this repository | "approval and typed `merge` are left to the person" - the PR |
+| Merge-ready | step, full | `spec PR to merge`, `waits for approval` or `merge-ready`, and `/sdlc:qa <pr>` names `all checked`. At `full`, only when the row names no `merge.md` for this repository | "approval and typed `merge` are left to the person" - the PR |
 | Approval or merge | step, roles | A step would post an `[approval]` comment, type `merge` or run `merge.md` | Stop before it - the PR |
 | PR approval or setup | any | A step would post a PR approval review, merge with `--admin` or `--auto`, or run `setup` | Stop before it - the PR |
-| Hand-off to verify | roles | A row whose step is `/sdlc:verify <pr>` | `Hand-off: /sdlc:verify <pr>` - the task. Ends the task, not the run |
+| Hand-off to qa | roles | A row whose step is `/sdlc:qa <pr>` | `Hand-off: /sdlc:qa <pr>` - the task. Ends the task, not the run |
 | Not in full_repos | full | The full guard of step 3 does not find the repository in `autonomy.full_repos` | "`full` needs <owner/repo> in `autonomy.full_repos`" - the PR |
 | Stop beyond the spec | full | The local review keeps a `stop` row whose fix would change the data model or a public contract beyond the spec | "settle needs a change beyond the spec: row <row>" with its finding - the task |
 | Merge refused | full | `merge.md` names a failed gate, or `gh pr merge` fails, for example on branch protection | The gate lines or "merge refused: <error>" - the PR |
@@ -130,4 +130,4 @@ Yes for targets of different tasks: each task has its own branches and PRs. Run 
 
 For each task: the log in order, with each state found, the step that ran in its subagent and its result. Then the PR links, and whether the Code PR is merge-ready. At `full`, each PR merged, with its link and its merge commit. At a merge-ready PR that the run did not merge, give the gate lines that `references/pr_state.md` read and the line `approval: left to the person`. With `spec PR to merge`, also say to merge Spec PR #<spr> before the Code PR. Give any stop with its cause and target. For a story, then give each skipped task with its line, and each task not started.
 
-End the report with one line. At `roles`, when a task ended with a hand-off to verify: `Hand-off: /sdlc:verify <pr> …`, with the PR of each such task. Else `Hand-off: none`, and the person step, such as the approval and the typed `merge`, is named above it.
+End the report with one line. At `roles`, when a task ended with a hand-off to qa: `Hand-off: /sdlc:qa <pr> …`, with the PR of each such task. Else `Hand-off: none`, and the person step, such as the approval and the typed `merge`, is named above it.

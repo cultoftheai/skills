@@ -7,7 +7,7 @@ argument-hint: "<task|spec-path|pr|edit>"
 ## Dependencies
 
 - **(skill) `plan-work`** [Must] - Read only: its kind rule and state table say if the target is planned. Never run it.
-- **(skill) `verify`** [Must] - Runs the local review of `references/local_review.md`, and the checks that a state names as its next step.
+- **(skill) `qa`** [Must] - Runs the local review of `references/local_review.md`, and the checks that a state names as its next step.
 - **(skill) `orchestrator`** [Optional] - Says how to start and brief the subagents of the local review and the local QA. Ships in the `misc` plugin. Without it, start a subagent with an empty context, as `references/local_review.md` says.
 - **(skill) `root-cause`** [Optional] - Traces a failure to its source in the playbooks that build, fix and repair. Ships in the `misc` plugin. Without it, trace the failure to the first place where it went wrong and fix it there.
 - **(skill) `research`** [Optional] - Answers one question from outside the code for `playbooks/write_spec.md`. Ships in the `misc` plugin. Without it, read the primary source yourself.
@@ -83,14 +83,14 @@ flowchart TD
    | Matches when | Playbook |
    | --- | --- |
    | A thread with `needs_reply` | `answer_review.md` |
-   | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | verify `spec.md` |
+   | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | qa `spec.md` |
    | A `blocking` or `should-fix` finding only in the body of the newest `<prefix> [spec]` review | none, next: the person answers the finding on PR #<spr> |
    | An open finding | `answer_review.md` |
    | With `specs.build_after` `merge`, no review with the state `APPROVED`, and the repository is not solo by the `approval` gate of `references/gates.md` | none, next: the person approves PR #<spr> |
    | With `specs.build_after` `merge`, any other case | `merge.md` |
 
    In `spec in review`, with `specs.build_after` `merge`, also say that the build waits for the merge of Spec PR #<spr>.
-4. **Anything to run?** - When the row names a playbook file, go to step 5. For "verify `<file>`", change nothing and give the next step `/sdlc:verify <pr>`, on the PR of that row. For a `none, next:` row, change nothing in the repository, on the tracker or on a PR, and give that text as the next step. Fill in each `<…>` so the person can run the command as written. Go to step 6.
+4. **Anything to run?** - When the row names a playbook file, go to step 5. For "qa `<file>`", change nothing and give the next step `/sdlc:qa <pr>`, on the PR of that row. For a `none, next:` row, change nothing in the repository, on the tracker or on a PR, and give that text as the next step. Fill in each `<…>` so the person can run the command as written. Go to step 6.
 5. **Run the playbook** - Read `playbooks/<file>` and run its steps with the target, the task and what step 2 read.
 6. **Report** - Give the report from the Output section.
 
