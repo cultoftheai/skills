@@ -32,6 +32,7 @@ Take the first row that matches.
 | R11 | `waits for approval` | Only the `approval` gate fails | none, next: the person approves PR #<pr>. When a reviewer requested changes, that reviewer approves or the review is dismissed. In a solo repository: `merge.md` | same. In a solo repository: `/sdlc:merge-pr <pr>` |
 | R12 | `merge-ready` | All four gates pass | `merge.md` | `/sdlc:merge-pr <pr>` |
 
+- Without `code` in `review.checks`, skip R2 to R5.
 - A no-ticket PR skips R6.
 - `<spr>` gets only R1 and R10. `merge.md` checks its own gates and runs no QA of the app on it.
 - R11 also matches when the `threads` gate fails only on threads that the gh user answered last, on a PR of another author. Then the next step also says that the PR author answers those threads.
