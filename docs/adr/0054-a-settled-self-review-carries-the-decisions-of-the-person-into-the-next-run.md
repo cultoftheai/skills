@@ -10,7 +10,7 @@ The local review stops when a finding needs a decision that the spec does not co
 
 ## Decision
 
-`references/local_review.md` gets step 1 **Settled?** back. A `stopped` `self-review.md` is settled when its `Reviewed` commit is an ancestor of HEAD, no row has the Decision `stop`, and no `fix` row is `not fixed` or `partly fixed`. The run then goes to the Fix step with those rows. A `stopped` file that is not settled stops the run again and names the rows to settle. The verify runs only when a `fix` row has a `Fix` SHA and an empty `Verify`. The person settles by editing the Decision column, as the settle paragraph says, and deletes the file to start over.
+`references/local_review.md` gets step 1 **Settled?** back. A `stopped` `self-review.md` is settled when its `Reviewed` commit is an ancestor of HEAD, no row has the Decision `stop`, and no `fix` row is `not fixed` or `partly fixed`. The run then goes to the Fix step with those rows. A `stopped` file that is not settled stops the run again and names the rows to settle. A `stopped` file whose `Reviewed` commit is not an ancestor of HEAD, after a rebase or a reset, was written for another history: the run stops and says to delete it, since no edit of its rows can settle it. The verify runs only when a `fix` row has a `Fix` SHA and an empty `Verify`. The person settles by editing the Decision column, as the settle paragraph says, and deletes the file to start over.
 
 ## Rejected alternatives
 
@@ -23,3 +23,4 @@ The local review stops when a finding needs a decision that the spec does not co
 
 - Both `implement_spec.md` and `prove_branch.md` get the settle path, since they share the reference.
 - A person who wants a fresh review deletes `self-review.md`.
+- A settled run checks only the fix commits (ADR 75). A code commit that the person adds while settling is not reviewed, so the settle text says to make none, or to delete the file after one.
