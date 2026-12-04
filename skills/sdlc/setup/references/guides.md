@@ -10,7 +10,7 @@ Ask the questions of one guide in one message. The person can skip any question.
 
 ## `guides.development`
 
-Asset: `assets/guides/development.md`. Read by `produce` and `verify`.
+Asset: `assets/guides/development.md`. Read by `produce` and `qa`.
 
 Questions:
 1. Which language, framework or style rules must the code follow?
@@ -22,7 +22,7 @@ Repository: `README.md`, the package manifests (such as `package.json`, `compose
 
 ## `guides.code_review`
 
-Asset: `assets/guides/code_review.md`. Read by `produce` and `verify`.
+Asset: `assets/guides/code_review.md`. Read by `produce` and `qa`.
 
 Questions:
 1. What must block a merge?
@@ -33,7 +33,7 @@ Repository: the PR template, `CODEOWNERS`, the CI checks, and the lint configs.
 
 ## `guides.qa`
 
-Asset: `assets/guides/qa.md`. Read by `produce` and `verify`.
+Asset: `assets/guides/qa.md`. Read by `produce` and `qa`.
 
 Questions:
 1. How do you start the app, or reach the endpoint or command that a change touches?
