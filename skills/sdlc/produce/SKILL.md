@@ -84,6 +84,7 @@ flowchart TD
    | --- | --- |
    | A thread with `needs_reply` | `answer_review.md` |
    | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | verify `spec.md` |
+   | A `blocking` or `should-fix` finding only in the body of the newest `<prefix> [spec]` review | none, next: the person answers the finding on PR #<spr> |
    | An open finding | `answer_review.md` |
    | With `specs.build_after` `merge`, no review with the state `APPROVED`, and the repository is not solo by the `approval` gate of `references/gates.md` | none, next: the person approves PR #<spr> |
    | With `specs.build_after` `merge`, any other case | `merge.md` |
