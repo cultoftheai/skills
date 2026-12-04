@@ -24,7 +24,7 @@ Written against `main` at 51e7d49. Follows `.sdlc/task/264/DESIGN.md` §3 (check
 ## Assumptions
 - A fail is posted like a pass and counts for its head (`checks.md` V4: "no result"); `verify` does not run QA again on the same head. Rejected: retry until a pass.
 - When the head moves during the run, nothing is posted. Rejected: post for the old commit.
-- The current checkout is used when it is the head and clean, as `qa` does; else a detached worktree outside the repo.
+- QA always runs in a detached worktree of the head outside the repo, and the test plan is read from it (the spec ships in the Code PR). Rejected: reuse the current checkout as `qa` does, which writes build output in the person's repository.
 
 ## Open questions
 - None.

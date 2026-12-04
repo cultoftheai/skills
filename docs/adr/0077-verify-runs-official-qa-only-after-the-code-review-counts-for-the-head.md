@@ -19,5 +19,5 @@ In `skills/sdlc/verify/references/checks.md`, V4 `official QA` comes after V2 `f
 
 ## Consequences
 
-- A Code PR gets at most one QA run per head that has passed review, unless only docs or spec commits follow it.
+- A Code PR gets at most one QA run per head whose code review counts for it, unless only docs or spec commits follow it.
 - A Spec PR never gets Official QA.
