@@ -7,7 +7,7 @@ An unattended run of `produce` takes a task, a story, a spec path or an open PR,
 Keep a log for each task: each state with the facts that matched, what ran, and its result. `<ptarget>`, the target of each `/sdlc:produce` step, is the spec path when the run started on one, else the task. `<pr>` is the open Code PR of the task and `<spr>` its open Spec PR, as SKILL.md step 2 reads them.
 
 1. **Load settings** - Load the settings as SKILL.md step 1 says, with its fallbacks. Also read `review.max_rounds` (fallback 2). With no settings file, or an `issue.tracker` other than `github`, stop.
-2. **Name the state** - Read the target and name its state as SKILL.md steps 2 and 3 say. Read only: change nothing and run no playbook. The states are those of SKILL.md step 3 and `references/pr_state.md`. On the first pass, a Spec PR or a Code PR target stands for its task, and `<ptarget>` is that task. A fix in words, or a Code PR that closes no issue, stops the run. When the author of `<pr>` or `<spr>` is not the `gh` user (`gh api user --jq .login`), stop. Add the state and its facts to the log.
+2. **Name the state** - Read the target and name its state as SKILL.md steps 2 and 3 say. Read only: change nothing and run no playbook. The states are those of SKILL.md step 3 and `references/pr_state.md`. On the first pass, a PR target that is not open stops the run. A Spec PR or a Code PR target stands for its task, and `<ptarget>` is that task. A fix in words, or a Code PR that closes no issue, stops the run. When the author of `<pr>` or `<spr>` is not the `gh` user (`gh api user --jq .login`), stop. Add the state and its facts to the log.
 3. **Pick the step** - Take the first match:
 
    | State | Next |
@@ -25,6 +25,8 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    | Any other `none, next:` row | Stop with its next step. |
 
    The flow order is `no spec`, `spec in review`, `spec ready`, `built`, `proven`, any state of `references/pr_state.md`, `done`. The states of `references/pr_state.md` have no order among them. The run stops on one of them only when it is named.
+
+   Until states: `no spec`, `spec in review`, `spec ready`, `built`, `proven`, `threads to answer`, `not reviewed`, `finding without thread`, `findings open`, `fixes to check`, `not documented`, `checks failed`, `no official QA`, `checks running`, `spec PR to merge`, `waits for approval`, `merge-ready`, `done`
 
    Count fix rounds for `answer_review.md` on `findings open` or on an open finding of `spec in review`, and repair rounds for `repair.md`. When `review.max_rounds` such steps already ran for the task, stop.
 
@@ -49,10 +51,10 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    ## Assumptions
    - <playbook> <point>: <answer>, one line for each answer given in place of the person
    ```
-5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another state than the brief expected, stop. Keep the PRs it opened and its `## Assumptions` lines. Add what ran and its result to the log. Then name the state again as step 2 says. When the state, the step, the PR of the row and its head are the same as before step 4, stop with "no progress".
+5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another state than the brief expected, stop. Keep the PRs it opened and its `## Assumptions` lines. Add what ran and its result to the log. Then name the state again as step 2 says. When the state, the step, the PR of the row and its head are the same as before step 4, stop with "no progress". For a verify step, stop so only when its reply ran no check, or ran the same check as the verify step before it.
 6. **Go on** - Go to step 3.
 
-Never post a PR approval or an `[approval]` comment, never type `merge`, never run `playbooks/merge.md`, and never run `setup` or `plan-work`. Ask the person nothing: answer from `## Answers`, or stop.
+Never post a PR approval or an `[approval]` comment, never type `merge`, never run `playbooks/merge.md`, and never run `setup` or `plan-work`. Change no file, commit, PR or issue in this session: the subagents make every change. Ask the person nothing: answer from `## Answers`, or stop.
 
 ## Answers
 
@@ -76,6 +78,7 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 | No settings | `.sdlc/settings.json` does not exist | `Run /setup first.` Never run `setup`. |
 | Not GitHub | `issue.tracker` is not `github` | "the unattended run of produce runs only on GitHub issues" - the target |
 | Invalid target | SKILL.md step 2 names an invalid target, or the target is a fix in words | Its cause - the target |
+| PR not open | A PR target is merged or closed | "PR <target> is not open" - the PR |
 | PR closes no task | A Code PR target closes no issue | "the PR closes no task" - the PR |
 | PR of another author | The author of `<pr>` or `<spr>` is not the `gh` user | "PR of another author" - that PR |
 | Not planned | `not planned` | "plan and approve it with `/sdlc:plan-work <task>` first" - the task |
@@ -84,7 +87,7 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 | Reached | The `until` state is named, before its playbook | "reached <state>" - the task |
 | Past | The state named comes after the `until` state in the flow order | "past <until>: <state>" - the task |
 | State mismatch | The subagent names, or stops on, another state or check than the brief expected | Both names - the target of the step |
-| No progress | After a step, the state, the step, the PR and its head are the same as before it | "no progress" - the PR or task |
+| No progress | After a step, the state, the step, the PR and its head are the same as before it, and a verify step ran no new check | "no progress" - the PR or task |
 | Fix rounds used up | `review.max_rounds` fix rounds ran for the task | "fix rounds used up" - the PR |
 | Repair rounds used up | `review.max_rounds` repair rounds ran for the task | "repair rounds used up" - the PR |
 | Step stopped | The reply gives `result: stop`, or no result | Its cause - its target |

@@ -15,6 +15,8 @@ Keep a log: each check named with the head, the check that ran, its result and i
    | `all checked` | The run ends: the head has every check. |
    | The `until` check | Stop with "reached <check>". |
    | Any other check | The step is `/sdlc:verify <target>`. |
+
+   Until states: `spec review`, `fix check`, `code review`, `official QA`, `all checked`
 4. **Run the step** - Start one fresh subagent for the step: follow `orchestrator` when it is installed. Else start a subagent with an empty context, not a fork of this session. Never run a check in this session. Give it only this brief, filled in:
 
    ```
@@ -40,7 +42,7 @@ Keep a log: each check named with the head, the check that ran, its result and i
 5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another check than the brief expected, stop. When the result is `fail`, stop. Add the check, its result and its link to the log. A target that SKILL.md step 2 reads as a spec path keeps no record of a check, so after its spec review the run ends with that result. Else name the checks again as step 2 says. When the check and the head are the same as before step 4, stop with "no progress".
 6. **Go on** - Go to step 3.
 
-Never post a PR approval or an `[approval]` comment, never type `merge`, never run the `merge.md` playbook of `produce`, and never run `setup`. Ask the person nothing: answer from `## Answers`, or stop.
+Never post a PR approval or an `[approval]` comment, never type `merge`, never run the `merge.md` playbook of `produce`, and never run `setup`. Change no file, commit, PR or issue in this session: the subagents make every change. Ask the person nothing: answer from `## Answers`, or stop.
 
 ## Answers
 

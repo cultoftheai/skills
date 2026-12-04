@@ -6,7 +6,8 @@ Shared contract: the unattended contract of story #310 (`references/unattended.m
 ## Data shape
 - `produce/references/unattended.md` and `verify/references/unattended.md`, each with the headings `# Unattended`, `## Run`, `## Answers`, `## Hard stops`, `## Parallel`, `## Report`, in that order.
 - `produce` run: the loop of `sdlc/autonomous` SKILL.md steps 1 to 10 and `step_brief.md`. A `produce` playbook runs as `/sdlc:produce <ptarget>`, a verify row as `/sdlc:verify <pr>`, each in one fresh subagent. At `spec PR to merge`, `waits for approval` and `merge-ready`, a `/sdlc:verify <pr>` subagent runs until it names `all checked`, in place of a read of the `verify` check table. `story with tasks` starts one loop per open task whose blockers are closed. Guards: state mismatch, no progress, `review.max_rounds` fix and repair rounds.
-- `until`: a state of `produce` SKILL.md step 3 or `references/pr_state.md`, or a check of `verify/references/checks.md`. The run stops before the playbook of that state, and also at a state later in the flow order.
+- `until` of `produce`: a state of its SKILL.md step 3 or `references/pr_state.md`. The run stops before the playbook of that state, and also at a state later in the flow order.
+- `until` of `verify`: a check of its `references/checks.md`. The run stops before that check runs.
 - `verify` run: one check per subagent, `/sdlc:verify <target>`, until `all checked`. A check with result `fail` stops with the next step `/sdlc:produce <target>`.
 - The answers table of `sdlc/autonomous/references/unattended.md` moves as `## Answers` of `produce`. `verify` has only the last row.
 
