@@ -85,7 +85,7 @@ flowchart LR
 | `merge-pr` | An approved PR passes the merge gates and can merge. |
 | `verify` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
-| `autonomous` | An approved story or task, or an open PR, must become a merge-ready PR (one for each unblocked task of a story) with no person at the keyboard. Runs each delivery step in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
+| `autonomous` | An approved story or task, its spec file, or an open PR must become a merge-ready PR (one for each unblocked task of a story) with no person at the keyboard. Reads the state that `produce` names and the check that `verify` names, runs each playbook or check in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `to-spec` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
 | `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` and the fix and repair steps of `autonomous` apply it when it is installed. |
 | `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa`, `review` and `autonomous` follow it when it is installed. |
