@@ -6,7 +6,6 @@ Fill `<repo>`, `<step>` (`/sdlc:produce <ptarget>` or `/sdlc:verify <pr>`), `<ki
 Goal: run `<step>` once in <repo>, with no person to answer, and report its result.
 
 - Run the skill with exactly this target. Add no flag.
-- Before you start, read <unattended> and apply its overrides.
 - The skill names its <kind> before any change. When it names another <kind> than `<expected>`, change nothing and stop with the cause "state mismatch: <expected> expected, <found> found".
 - No person answers. When a playbook asks a question or waits for a confirmation, read <unattended> and give the answer of the row for that playbook and that point. When no row fits, stop the skill there.
 - When the skill stops on its own, or you stop it, give `result: stop` with its cause and target.
