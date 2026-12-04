@@ -13,7 +13,7 @@ A fix has no issue, so `produce` cannot find its branch, its PR or its evidence 
 On a fix in words, `produce` step 2 reads the checked-out branch: its name, its commits ahead of `origin/<default_branch>`, its PRs and the newest run of `<work.path>/fix/self-qa.md`. First match:
 
 - A `fix/` branch with an open PR: that no-ticket PR is the target, and it takes row 4.
-- A `fix/` branch with commits, no PR, and a `self-qa.md` pass that counts for its head: row 9 `proven`, which runs `open_pr.md`.
+- A `fix/` branch with commits, no PR, and a `self-qa.md` pass that counts for its head, whose slug and commit subjects are the same edit: row 9 `proven`, which runs `open_pr.md`.
 - Any other case: row 10 `fix to make`. On a `fix/` branch with commits and no PR, `make_fix.md` goes on from the local review.
 
 So the next step after a proven fix is `/sdlc:produce "<edit>"` on the same branch.
@@ -28,3 +28,4 @@ So the next step after a proven fix is `/sdlc:produce "<edit>"` on the same bran
 
 - A fix is found only from the worktree where its branch is checked out.
 - The row 4 PR states then run on the fix PR, with R6 skipped as for any no-ticket PR.
+- A checked-out `fix/` branch that holds another edit is never resumed or opened: `make_fix.md` stops and names the branch. This guards against a mismatch; it does not find a fix by its words.
