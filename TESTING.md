@@ -9,7 +9,7 @@ This repository holds skills. There is no app and no test runner. QA runs a skil
 
 ## Headless QA
 
-- Run the skills headless only through `/misc:autonomous`: `claude -p "/misc:autonomous sdlc:produce <task>"` on the scratch task, or `sdlc:plan-work` or `sdlc:verify` in place of `sdlc:produce`.
+- Run the skills headless only through `/misc:autonomous`: `claude -p "/misc:autonomous sdlc:produce <task>"` on the scratch task, or `sdlc:plan-work` or `sdlc:qa` in place of `sdlc:produce`.
 - QA a skill that has no `references/unattended.md`, such as `setup` or `retro`, and the merge of `produce`, in an interactive session.
 
 ## Checks
