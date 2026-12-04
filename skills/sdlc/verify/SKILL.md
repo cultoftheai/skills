@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Use when a spec, a branch before its PR or a pull request needs an independent check from a fresh context, and you do not want to choose the check. Reads which checks the head commit already has, names them, and runs the one check still missing - spec review, fix check, code review or Official QA, or the local review of a branch with --local. Each check runs in fresh subagents that get only paths and SHAs. Changes nothing in the repository; on a PR it only adds its own review or comment. Triggers - verify this, verify the spec, verify the PR, verify the branch, which checks are missing, run the next check. Not for fixing findings, answering review threads or local self-QA.
+description: Use when a spec, a branch before its PR or a pull request needs an independent check from a fresh context, and you do not want to choose the check. Reads which checks the head commit already has, names them, and runs the one check still missing - spec review, fix check, code review or Official QA, or the local review of a branch with --local. Each check runs in fresh subagents that get only paths and SHAs. Changes nothing in the repository; on a PR it only adds its own review or comment. Triggers - verify this, run the spec check, verify the PR, verify the branch, which checks are missing, run the next check. Not for fixing findings, answering review threads or local self-QA.
 argument-hint: "<spec-path | pr | issue | task --local | - --local>"
 ---
 
@@ -43,12 +43,12 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 6. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `spec.storage` (default `local`) and `review.prefix` (default `:robot:`). Read `references/checks.md`.
+1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 6. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `spec.storage` (default `local`) and `review.prefix` (default `:robot:`). Read `references/checks.md` and `references/threads.md`.
 2. **Read the target** - Take the first line that matches:
    - `--local` with a task number or `-`: a local target. Its folder is `<work.path>/<task>/`, or `<work.path>/fix/` for `-`.
    - A path that ends in `.md`: a spec path. When no file is at that path, it is an invalid target.
    - `gh pr view <target> --json number,state,files,body,closingIssuesReferences,headRefOid` finds a PR. A PR that is not open is an invalid target ("the PR is not open"). A Spec PR lists at least one file, every path under `<specs.path>/`, and one path outside `<specs.archive_path>/` with `additions` above 0. Any other PR is a Code PR.
-   - A number or key of an issue: take its open Code PR (`gh issue view <n> --json closedByPullRequestsReferences`), else its open Spec PR (`gh pr list --state open --json number,headRefName` with a head that starts with `spec/<n>-`), else its spec (`<specs.path>/<n>-*.md`, `<task.path>/<n>/SPEC.md`, or the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`) as a spec path. With none of these, it is an invalid target ("no spec and no open PR").
+   - A number or key of an issue: take its open Code PR: for each PR in `gh issue view <n> --json closedByPullRequestsReferences`, keep it when `gh pr view <m> --json state` is `OPEN`, and read it as a PR, as the line above says. More than one open PR is an invalid target ("more than one open PR closes the issue"). With none, take its open Spec PR (`gh pr list --state open --json number,headRefName` with a head that starts with `spec/<n>-`), else its spec (`<specs.path>/<n>-*.md`, `<task.path>/<n>/SPEC.md`, or the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`) as a spec path. With none of these, it is an invalid target ("no spec and no open PR").
    - Anything else is an invalid target ("not a spec, a PR, an issue or a --local task").
 
    On an invalid target, check nothing and go to step 6.

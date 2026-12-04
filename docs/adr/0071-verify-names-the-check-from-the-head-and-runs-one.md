@@ -20,5 +20,5 @@ Story #269 asks for one command for the independent checks. Today `review` and `
 
 ## Consequences
 
-- A check posted without the head as its commit no longer counts for that head. A new commit asks for the check again.
+- A check counts for a later head only as `references/checks.md` allows (docs, spec and fixed commits). Any other new commit asks for the check again.
 - `review` and `qa` stay until #272 removes them.
