@@ -138,7 +138,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `not planned`: plan-work names the issue other than `task in place`, `story to split`, `story with tasks` or `closed` | none, next: `plan-work` on the issue | same |
 | `story with tasks` | none, next: `produce` on each open task | same |
 | `done`: the issue is closed, or a merged PR closes it | none, no next step | - |
-| `PR open`: an open Code PR closes the task | none, next: `review` on the PR | same |
+| the PR state below: an open Code PR closes the task, or is the target | the playbook of that state | the today command of that state |
 | `no spec` | `write_spec.md` | `to-spec <task>` |
 | `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `verify` `spec.md`, the person approves, or `merge.md` | `review <spr> --playbook feedback`, `review <spr>`, `review <spr> --playbook feedback` or the person answers the finding, the person, `merge-pr <spr>` |
 | `spec ready`: a ready spec and nothing built | `implement_spec.md` | `implement-spec <task>` |
@@ -146,6 +146,25 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` | `open-pr <task>` |
 
 A spec is ready when it is merged, delivered direct, or given as the path. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. A playbook runs only when its file exists in `skills/sdlc/produce/playbooks/`. Until then the next step is the command in the Today column, and the run changes nothing. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
+
+On an open Code PR, the state comes from the PR, its threads, its checks and the four merge gates. A task, its spec, its Spec PR and its Code PR give the same state. The first that matches wins:
+
+| State | Playbook | Today |
+| --- | --- | --- |
+| `threads to answer`: a thread with a reply to give, on the Code PR or the Spec PR | `answer_review.md` | `review <pr> --playbook feedback` |
+| `not reviewed`: no code review, or a commit after it that no fix reply names | none, next: `verify` `code_review.md` | `review <pr>` |
+| `finding without thread`: a finding only in a review body | none, next: the person answers it | same |
+| `findings open`: a finding thread with no fix | `answer_review.md` | `autonomous <pr>` |
+| `fixes to check`: a finding thread whose newest reply is a fix reply | none, next: `verify` `recheck.md` | `review <pr> --verify` |
+| `not documented`: `docs.before_merge` is on, no docs commit and no `[docs] none:` comment | `document.md` | `document <task>` |
+| `checks failed`: a failed or cancelled check, or a failed Official QA for the head | `repair.md` | `autonomous <pr>` |
+| `no official QA`: no Official QA pass for the head | none, next: `verify` `official_qa.md` | `qa <pr>` |
+| `checks running`: a check is pending | none, next: wait, then `produce <pr>` | same |
+| `spec PR to merge`: the Spec PR of the task is open | `merge.md` on the Spec PR | `merge-pr <spr>` |
+| `waits for approval`: only the approval gate fails | none, next: the person approves the PR | same |
+| `merge-ready`: all four gates pass | `merge.md` | `merge-pr <pr>` |
+
+A no-ticket PR skips `not documented`. A PR of another author is not refused.
 
 ### Checking with `verify`
 
