@@ -5,7 +5,7 @@ Shared contract: the autonomy contract of story #317 (§2: at `full` each questi
 
 ## Data shape
 - A `stop` row: a row of `self-review.md` with the Decision `stop`. It comes from step 4 of `references/local_review.md`, from a row that step 8 adds, or from a `stopped` file that step 1 finds not settled.
-- At `full`, the subagent settles each `stop` row as a person does: the Decision becomes `fix`, with the smallest change that meets the acceptance criteria, or `skip` when no criterion needs the fix. It adds `(settled at full, round <n>)` to the Finding cell. Then the local review goes on from step 5 at step 4, else from step 7, as from a file that a person settled.
+- At `full`, the subagent settles each `stop` row as a person does: the Decision becomes `fix`, with the smallest change that meets the acceptance criteria, or `skip` when no criterion needs the fix. It adds `(settled at full, round <n>)` to the Finding cell; all rows of one pass share `<n>`. Then the local review goes on from step 5 at step 4, else from step 7, as from a file that a person settled.
 - Each decision is written under `## Assumptions` of the spec or of the task issue, and under `## Assumptions` of the report, as `## Answers at full` says.
 - A fix that changes the data model or a public contract beyond the spec keeps `stop`. The run stops with "settle needs a change beyond the spec: row <n>".
 - Round limit: `<n>` counts the settle rounds in `self-review.md`. When `review.max_rounds` (fallback 2) rounds are there and a new `stop` row comes, the row keeps `stop` and the run stops with "fix rounds used up".
@@ -15,7 +15,7 @@ Shared contract: the autonomy contract of story #317 (§2: at `full` each questi
 
 ## Files
 - `skills/sdlc/produce/references/unattended.md`.
-- `docs/adr/0110`.
+- `docs/adr/0110-at-full-the-unattended-run-settles-the-stop-rows-of-the-local-review.md`.
 
 ## Test plan
 - AC1: the new `## Answers at full` row covers the `stop` row of step 4, of step 8 and of step 1, gives `fix` or `skip`, writes the decision down and goes on from step 5 or step 7.

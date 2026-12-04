@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Amends ADR 108 for the local review.
+Accepted. Amends ADR 108 for the local review, and ADR 54 at `full` only: the run settles the `stop` rows in place of the person.
 
 ## Context
 
@@ -10,7 +10,7 @@ The local review of `produce` marks a finding `stop` when its fix needs a decisi
 
 ## Decision
 
-`produce/references/unattended.md` gets one `## Answers at full` row for a `stop` row of the local review: at step 4, a row that step 8 adds, or a `stopped` file that step 1 finds not settled. The subagent settles the row as a person does. The Decision becomes `fix`, with the smallest change that meets the acceptance criteria, or `skip` when no criterion needs the fix. The decision is written under `## Assumptions` of the spec or the task issue, and of the report. Then the local review goes on from step 5 at step 4, else from step 7. A fix that would change the data model or a public contract beyond the spec keeps `stop`, and the run stops with the row. The Finding cell of each settled row gets `(settled at full, round <n>)`. When `self-review.md` already has round `review.max_rounds`, a new `stop` row stops the run with "fix rounds used up". `references/local_review.md` does not change.
+`produce/references/unattended.md` gets one `## Answers at full` row for a `stop` row of the local review: at step 4, a row that step 8 adds, or a `stopped` file that step 1 finds not settled. The subagent settles the row as a person does. The Decision becomes `fix`, with the smallest change that meets the acceptance criteria, or `skip` when no criterion needs the fix. The decision is written under `## Assumptions` of the spec or the task issue, and of the report. Then the local review goes on from step 5 at step 4, else from step 7. A fix that would change the data model or a public contract beyond the spec keeps `stop`, and the run stops with the row. The Finding cell of each settled row gets `(settled at full, round <n>)`. All rows settled in one pass share one round. At step 1, a file that still has a `fix` row that is `not fixed` or `partly fixed` stops as step 1 says. When `self-review.md` already has round `review.max_rounds`, a new `stop` row stops the run with "fix rounds used up". `references/local_review.md` does not change.
 
 ## Rejected alternatives
 
