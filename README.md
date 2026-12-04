@@ -8,8 +8,8 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, produce, qa, retro | The delivery workflow. |
-| `misc` | create-skill, root-cause, research, orchestrator, autonomous | General skills that also work outside the delivery workflow, skills for writing skills in the house format of this repository, and an activator that runs a skill with no person at the keyboard. |
+| `sdlc` | setup, plan-work, produce, qa | The delivery workflow. |
+| `misc` | create-skill, root-cause, research, orchestrator, autonomous, retro | General skills that also work outside the delivery workflow, skills for writing skills in the house format of this repository, and an activator that runs a skill with no person at the keyboard. |
 
 ## Install
 
@@ -50,7 +50,7 @@ flowchart LR
     produce -->|names a check| qa[qa<br/>spec, code review, QA<br/>fresh subagents]
     qa -->|findings, failed QA| produce
     qa -->|all checked| produce
-    produce -->|merged| retro[retro]
+    produce -->|merged| retro[retro<br/>misc]
     retro -->|next task| planWork
 
     subgraph helpers [Helpers used by other skills]
@@ -68,7 +68,7 @@ flowchart LR
 | `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
 | `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it: write the spec, build, prove the branch, open the PR, answer the review, repair failed checks, update the docs, or merge. |
 | `qa` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
-| `retro` | A task has shipped. Turns repeated corrections into rules. |
+| `retro` | A task has shipped. Turns repeated corrections into rules. Ships in `misc` and reads `.sdlc/settings.json`. |
 | `autonomous` | A skill must run with no person at the keyboard, on one target or a pasted list: `plan-work` from a description to tasks ready to pick, `produce` to the specs or to merge-ready PRs, `qa` to every check. Ships in `misc`. Follows the `references/unattended.md` of the skill in fresh subagents, and stops at its hard stops or at the `--until` state. At `step` and `roles` it never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `produce` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
 | `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. The build, fix, `answer_review.md` and `repair.md` playbooks of `produce` apply it when it is installed. |
