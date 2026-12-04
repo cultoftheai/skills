@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, verify, retro, autonomous | The delivery workflow. |
+| `sdlc` | setup, plan-work, produce, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, verify, retro, autonomous | The delivery workflow. |
 | `misc` | create-skill, root-cause, research, orchestrator | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
 
 ## Install
@@ -75,6 +75,7 @@ flowchart LR
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
 | `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
+| `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it. While a state has no playbook, it names the skill of today. |
 | `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
 | `implement-spec` | A task with a merged spec (or, with `--spec-pr`, an open Spec PR), or a fix with no ticket, must be coded. Runs the local review before `qa`. |
 | `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
@@ -127,6 +128,24 @@ No key and no answer skips the PR approval, the typed `merge` or Official QA. `r
 The kind comes from `issue.types`. When the type gives no single kind (Linear, an issue with no type, a type that two kinds share), it comes from the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task.
 
 The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for each state. They have no frontmatter and no slash command, and are not skills. `plan-work` also ships the epic, story and task templates, so `setup` offers them.
+
+### Delivering with `produce`
+
+`/sdlc:produce <task|spec-path|pr>` takes the number or key of a task, a spec path, or a PR number. It reads where the task stands: the tracker, the plan-work state, the spec, the Spec PR, the task branch, the local proof and the PRs. It names one state and one next step before it changes anything, and runs at most one playbook. It reads the state again on every run and stores it nowhere. The first state that matches wins:
+
+| State | Playbook | Today |
+| --- | --- | --- |
+| `not planned`: plan-work names the issue other than `task in place`, `story to split`, `story with tasks` or `closed` | none, next: `plan-work` on the issue | same |
+| `story with tasks` | none, next: `produce` on each open task | same |
+| `done`: the issue is closed, or a merged PR closes it | none, no next step | - |
+| `PR open`: an open Code PR closes the task | none, next: `review` on the PR | same |
+| `no spec` | `write_spec.md` | `to-spec <task>` |
+| `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `verify` `spec.md`, the person approves, or `merge.md` | `review <spr> --playbook feedback`, `review <spr>`, `review <spr> --playbook feedback` or the person answers the finding, the person, `merge-pr <spr>` |
+| `spec ready`: a ready spec and nothing built | `implement_spec.md` | `implement-spec <task>` |
+| `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` | `implement-spec <task>` |
+| `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` | `open-pr <task>` |
+
+A spec is ready when it is merged, delivered direct, or given as the path. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. A playbook runs only when its file exists in `skills/sdlc/produce/playbooks/`. Until then the next step is the command in the Today column, and the run changes nothing. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
 
 ### Checking with `verify`
 
