@@ -25,6 +25,9 @@ Shared design: `.sdlc/task/264/DESIGN.md` §1 (`playbooks/open_pr.md`, `assets/p
 ## Assumptions
 - The playbook pushes and opens the PR from the task branch by name (`git push -u origin <branch>`, `gh pr create --head <branch>`), so it works from any worktree.
 - The playbook checks the evidence for the head again. A no-ticket fix reaches it with no state check, and the check is cheap.
+- The `Local review: ran before QA.` line is kept only when the `Reviewed` commit counts for the head (`references/evidence.md`). `open-pr` accepts any ancestor of HEAD; the stricter rule is the one `produce` uses for its states.
+- A branch only on `origin` is not pushed again, and `git status` is skipped (no worktree).
+- `gh pr create` gets `--title`, so it runs without a terminal.
 - A no-ticket fix uses the branch it is on and the work folder `<work.path>/fix/`, as `open-pr` does. #277 decides how a fix reaches this playbook.
 
 ## Open questions
