@@ -10,7 +10,7 @@ Accepted
 
 ## Decision
 
-`playbooks/merge.md` finds the worktree of the PR branch with `git worktree list --porcelain`. When there is one, it fast-forwards it to the PR head, pushes nothing and checks the gates there. When there is none, it checks them in a temporary detached worktree at the head, which it removes at the end. It merges with `--match-head-commit` set to the HEAD of that worktree. A branch in the main worktree is switched to the default branch, and a worktree with uncommitted changes is not force-removed.
+`playbooks/merge.md` finds the worktree of the PR branch with `git worktree list --porcelain`. When there is one, it fast-forwards it to the PR head, pushes nothing and checks the gates there. When there is none, it checks them in a temporary detached worktree at the head, which it removes at the end. It merges with `--match-head-commit` set to the HEAD of that worktree. It fetches `pull/<pr>/head`, so the head of a PR from a fork is there too. It removes the worktree and the branch from the main checkout. A branch in the main worktree is switched to the default branch, a worktree with uncommitted changes is not force-removed, and a local branch ahead of the PR head is kept.
 
 ## Rejected alternatives
 
@@ -20,4 +20,5 @@ Accepted
 ## Consequences
 
 - Unpushed commits in the worktree of the branch fail the `qa` gate, so nothing is merged or removed until the person pushes or drops them.
-- A run from the main checkout leaves it on the same branch.
+- A run from the main checkout on another branch leaves it on that branch.
+- A local branch with no worktree and unpushed commits passes the gates, because they run at the PR head, but it is kept after the merge.

@@ -29,7 +29,7 @@ Shared design: `.sdlc/task/264/DESIGN.md` §1 (`playbooks/merge.md`, `references
 ## Assumptions
 - The gates run in the worktree of the PR branch, fast-forwarded to the head, else in a temporary detached worktree at the head. Local commits that are not pushed then fail the `qa` gate before the worktree is removed.
 - A branch checked out in the main worktree is switched to `<default_branch>` before the local branch is deleted.
-- A worktree with uncommitted changes is not force-removed; the report gives its path.
+- A worktree with uncommitted changes is not force-removed; the report gives its path. A local branch ahead of the PR head is kept.
 
 ## Open questions
 - None.
