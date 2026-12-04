@@ -8,6 +8,18 @@ Get the issue with its title, description, status, parent, sub-issues and commen
 
 An issue is open when its status category is not `done`.
 
+## Read state
+
+Get the issue with its summary, description, status, comments, issue type and parent. Get the parent with its summary, description, status and issue type. Get the children with this JQL, each with its summary, description, status and issue type:
+
+```
+parent = <key>
+```
+
+Get the issue links of the type `Blocks` where another issue blocks this one.
+
+- An issue is open when its status category is not `done`.
+
 ## Comment
 
 Add a comment to the issue. To update a comment, edit your own last comment.

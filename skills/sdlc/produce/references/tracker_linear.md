@@ -8,6 +8,13 @@ Get the issue with its title, description, state, parent, sub-issues and comment
 
 An issue is open when its state type is not `completed` or `canceled`.
 
+## Read state
+
+Get the issue with its title, description, state, comments, parent and sub-issues, and the `blocks` relations where another issue blocks this one. Get the parent and each sub-issue with its title, description and state.
+
+- Linear has no issue types.
+- An issue is open when its state type is not `completed` or `canceled`.
+
 ## Comment
 
 Add a comment to the issue. To update a comment, edit your own last comment.
