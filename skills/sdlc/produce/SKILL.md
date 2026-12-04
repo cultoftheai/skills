@@ -1,12 +1,16 @@
 ---
 name: produce
-description: Use when a planned task, its spec or its pull request must move on toward merge, and the person wants to know the next step. Reads where the task stands (spec, Spec PR, task branch, local proof, Code PR), names one state and one next step, and runs the one playbook of that state. While a state has no playbook, it names the skill of today with its arguments and changes nothing. Triggers - produce this task, deliver this task, continue this task, what is next for this task, where does this task stand. Not for planning an issue, for checking a PR, or for a run with no person.
+description: Use when a planned task, its spec or its pull request must move on toward merge, or a small fix with no ticket must be made, and the person wants the next step done. Reads where the task stands (spec, Spec PR, task branch, local proof, Code PR), names one state and one next step, and runs the one playbook of that state - write the spec, build it, prove the branch, open the PR, answer review threads, repair failed checks, update the docs or merge. Triggers - produce this task, deliver this task, continue this task, what is next for this task, where does this task stand, spec this task, write the spec, pick up the next task, implement this task, implement the spec, start coding, make this small fix, open the PR, create a pull request, address PR comments, fix review feedback, answer review threads, handle review, document this task, update the docs for this PR, add an ADR, merge the PR, land this. Not for planning an issue, for checking a spec or a PR, or for a run with no person.
 argument-hint: "<task|spec-path|pr|edit>"
 ---
 
 ## Dependencies
 
 - **(skill) `plan-work`** [Must] - Read only: its kind rule and state table say if the target is planned. Never run it.
+- **(skill) `verify`** [Must] - Runs the local review of `references/local_review.md`, and the checks that a state names as its next step.
+- **(skill) `orchestrator`** [Optional] - Says how to start and brief the subagents of the local review and the local QA. Ships in the `misc` plugin. Without it, start a subagent with an empty context, as `references/local_review.md` says.
+- **(skill) `root-cause`** [Optional] - Traces a failure to its source in the playbooks that build, fix and repair. Ships in the `misc` plugin. Without it, trace the failure to the first place where it went wrong and fix it there.
+- **(skill) `research`** [Optional] - Answers one question from outside the code for `playbooks/write_spec.md`. Ships in the `misc` plugin. Without it, read the primary source yourself.
 - **(cli tool) gh** [Must] - Reads the issue, the PRs and their reviews.
 - **(cli tool) git** [Must] - Reads the specs, the task branch and its commits.
 
@@ -57,35 +61,35 @@ flowchart TD
    - On an open Code PR of the task, or an open Code PR as the target: read `references/pr_state.md` and `references/gates.md`, then read that PR as `## Read the PR` of `references/pr_state.md` says.
 3. **Name the state** - Take the first state in this order that matches, and tell the person the state before any change:
 
-   | # | State | Matches when | Playbook | Today |
-   | --- | --- | --- | --- | --- |
-   | 1 | `not planned` | The plan-work state is not `task in place`, `story to split`, `story with tasks` or `closed` | none, next: `/sdlc:plan-work <n>` | same |
-   | 2 | `story with tasks` | The plan-work state is `story with tasks` | none, next: `/sdlc:produce <task>` for each open task | same |
-   | 3 | `done` | The issue is closed, or a merged PR has the task in `closingIssuesReferences` | none, no next step | - |
-   | 4 | the state of `references/pr_state.md` | An open PR has the task in `closingIssuesReferences`, or the target is an open Code PR | the playbook of that state | the today command of that state |
-   | 5 | `no spec` | No merged spec, no spec delivered direct, no hand-written spec, no open Spec PR, and the target is not a spec path | `write_spec.md`. With `specs.author` `person`: none, next: write `<specs.path>/<task>-<slug>.md`, where `<slug>` is a short kebab-case name from the issue title, then `/sdlc:produce <specs.path>/<task>-<slug>.md` | `/sdlc:to-spec <task>`. With `specs.author` `person`: as the Playbook column |
-   | 6 | `spec in review` | An open Spec PR that is not ready | the sub-step below | the sub-step below |
-   | 7 | `spec ready` | A ready spec, and no task branch with code commits | `implement_spec.md` | `/sdlc:implement-spec <task>` |
-   | 8 | `built` | A task branch with code commits, and its newest `self-qa.md` run is not a pass that counts for its head | `prove_branch.md` | `/sdlc:implement-spec <task>` |
-   | 9 | `proven` | A task branch whose newest `self-qa.md` run is a pass that counts for its head | `open_pr.md` | `/sdlc:open-pr <task>` |
-   | 10 | `fix to make` | A fix in words, as below | `make_fix.md` | `/sdlc:implement-spec "<edit>"` |
+   | # | State | Matches when | Playbook |
+   | --- | --- | --- | --- |
+   | 1 | `not planned` | The plan-work state is not `task in place`, `story to split`, `story with tasks` or `closed` | none, next: `/sdlc:plan-work <n>` |
+   | 2 | `story with tasks` | The plan-work state is `story with tasks` | none, next: `/sdlc:produce <task>` for each open task |
+   | 3 | `done` | The issue is closed, or a merged PR has the task in `closingIssuesReferences` | none, no next step |
+   | 4 | the state of `references/pr_state.md` | An open PR has the task in `closingIssuesReferences`, or the target is an open Code PR | the playbook of that state |
+   | 5 | `no spec` | No merged spec, no spec delivered direct, no hand-written spec, no open Spec PR, and the target is not a spec path | `write_spec.md`. With `specs.author` `person`: none, next: write `<specs.path>/<task>-<slug>.md`, where `<slug>` is a short kebab-case name from the issue title, then `/sdlc:produce <specs.path>/<task>-<slug>.md` |
+   | 6 | `spec in review` | An open Spec PR that is not ready | the sub-step below |
+   | 7 | `spec ready` | A ready spec, and no task branch with code commits | `implement_spec.md` |
+   | 8 | `built` | A task branch with code commits, and its newest `self-qa.md` run is not a pass that counts for its head | `prove_branch.md` |
+   | 9 | `proven` | A task branch whose newest `self-qa.md` run is a pass that counts for its head | `open_pr.md` |
+   | 10 | `fix to make` | A fix in words, as below | `make_fix.md` |
 
-   A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". A fix in words takes row 9 when the checked-out branch starts with `fix/`, its slug and commit subjects are the same edit, it has commits and no PR, and its newest run of `<work.path>/fix/self-qa.md` is a pass that counts for its head; the today command is then `/sdlc:open-pr`. In every other case it takes row 10. In rows 7 and 8, add `--spec-pr` to the today command when the ready spec is an open Spec PR.
+   A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". A fix in words takes row 9 when the checked-out branch starts with `fix/`, its slug and commit subjects are the same edit, it has commits and no PR, and its newest run of `<work.path>/fix/self-qa.md` is a pass that counts for its head. In every other case it takes row 10.
 
    A spec is ready when it is merged, delivered direct, hand-written on the task branch, or given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body.
 
    Sub-step of `spec in review` on the Spec PR `<spr>`, first match:
 
-   | Matches when | Playbook | Today |
-   | --- | --- | --- |
-   | A thread with `needs_reply` | `answer_review.md` | `/sdlc:review <spr> --playbook feedback` |
-   | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | verify `spec.md` | `/sdlc:review <spr>` |
-   | An open finding | `answer_review.md` | `/sdlc:review <spr> --playbook feedback` when the finding has a thread, else none, next: the person answers the finding on Spec PR #<spr> |
-   | With `specs.build_after` `merge`, no review with the state `APPROVED` | none, next: the person approves PR #<spr> | same |
-   | With `specs.build_after` `merge`, any other case | `merge.md` | `/sdlc:merge-pr <spr>` |
+   | Matches when | Playbook |
+   | --- | --- |
+   | A thread with `needs_reply` | `answer_review.md` |
+   | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | verify `spec.md` |
+   | An open finding | `answer_review.md` |
+   | With `specs.build_after` `merge`, no review with the state `APPROVED` | none, next: the person approves PR #<spr> |
+   | With `specs.build_after` `merge`, any other case | `merge.md` |
 
    In `spec in review`, with `specs.build_after` `merge`, also say that the build waits for the merge of Spec PR #<spr>.
-4. **Anything to run?** - A playbook named in the table runs only when `playbooks/<file>` exists in this skill folder: go to step 5. For "verify `<file>`", give the next step `/sdlc:verify <pr>`, on the PR of that row, when `../verify/playbooks/<file>` exists. In every other case, change nothing in the repository, on the tracker or on a PR, and give the next step: the `none, next:` text of the row, or the command of the Today column. Fill in each `<…>` so the person can run the command as written. Go to step 6.
+4. **Anything to run?** - When the row names a playbook file, go to step 5. For "verify `<file>`", change nothing and give the next step `/sdlc:verify <pr>`, on the PR of that row. For a `none, next:` row, change nothing in the repository, on the tracker or on a PR, and give that text as the next step. Fill in each `<…>` so the person can run the command as written. Go to step 6.
 5. **Run the playbook** - Read `playbooks/<file>` and run its steps with the target, the task and what step 2 read.
 6. **Report** - Give the report from the Output section.
 

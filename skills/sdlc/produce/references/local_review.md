@@ -4,8 +4,7 @@ The folder is `<work.path>/<task>/` (fallback `.sdlc/work/<task>/`), or `<work.p
 
 Start each review and each verify in one fresh subagent that runs in the worktree of the task branch, as `orchestrator` says. When `orchestrator` is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the command and the path of that worktree, and take its final message as its result.
 
-- The review runs `/sdlc:verify <ref> --local` when `../verify/playbooks/code_review.md` exists. Otherwise it runs `review <ref> --local`.
-- The verify runs `/sdlc:verify <ref> --local` when `../verify/playbooks/recheck.md` exists. Otherwise it runs `review <ref> --local --verify`.
+- The review and the verify each run `/sdlc:verify <ref> --local`.
 - `verify --local` writes no file in the repository and posts nothing. It reads `self-review.md` to choose its check. The review returns the paths of its findings files, and the verify the path of one results file. So write the `Fix` column before a verify, and its results in the `Verify` column after it, or `verify` names the same check again.
 - Without `code` in `review.checks`, start no review and no verify. Write `<folder>/self-review.md` with no row, the head as `Reviewed`, `Verified: no` and `Status: skipped`. The local review passes.
 
