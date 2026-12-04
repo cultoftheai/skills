@@ -196,7 +196,7 @@ You no longer pick the step. `/sdlc:produce <task>` reads where the task stands 
 
 | Old form | Run now |
 | --- | --- |
-| `implement-spec <task> --spec-pr` | `/sdlc:produce <task>`. With `specs.build_after` `review`, the default, an open Spec PR with a `[spec]` review for its head and nothing to answer is a ready spec, and `produce` builds on it. |
+| `implement-spec <task> --spec-pr` | `/sdlc:produce <task>`. With `specs.build_after` `review`, the default, an open Spec PR with a `[spec]` review for its head and nothing to answer is a ready spec, and `produce` builds on it. With `merge`, `produce` waits for the merge of the Spec PR and builds only after it. |
 | `review <task> --local` | `/sdlc:verify <task> --local`, or `/sdlc:verify - --local` for a no-ticket fix. `produce` runs it in the local review of each build. |
 | `review <pr> --verify` | `/sdlc:verify <pr>`. It runs the fix check when each commit after the code review is named in a fix reply. For a branch, `/sdlc:verify <task> --local` runs the local fix check when `self-review.md` has a fixed row to check. |
 | `review <pr> --level ultra` or `--level high` | `/sdlc:verify <pr>`. The code review always runs all three axes. It has no level. |
