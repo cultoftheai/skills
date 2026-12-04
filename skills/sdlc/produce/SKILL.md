@@ -1,7 +1,7 @@
 ---
 name: produce
 description: Use when a planned task, its spec or its pull request must move on toward merge, and the person wants to know the next step. Reads where the task stands (spec, Spec PR, task branch, local proof, Code PR), names one state and one next step, and runs the one playbook of that state. While a state has no playbook, it names the skill of today with its arguments and changes nothing. Triggers - produce this task, deliver this task, continue this task, what is next for this task, where does this task stand. Not for planning an issue, for checking a PR, or for a run with no person.
-argument-hint: "<task|spec-path|pr>"
+argument-hint: "<task|spec-path|pr|edit>"
 ---
 
 ## Dependencies
@@ -12,7 +12,7 @@ argument-hint: "<task|spec-path|pr>"
 
 ## Args
 
-- **target** [Must] - Number or key of a task, a spec path such as `.sdlc/specs/42-login.md`, or the number of a PR.
+- **target** [Must] - Number or key of a task, a spec path such as `.sdlc/specs/42-login.md`, the number of a PR, or a small fix in words in quotes, such as `"fix the typo in the README"`.
 
 Ask interactively if any **Must** arg is missing.
 
@@ -44,9 +44,10 @@ flowchart TD
    - A path that ends in `.md`: the task is the leading `<n>-` of the file name. A name with no such prefix is an invalid target. The file must exist in the working tree. A missing file is an invalid target: "no spec at <path>".
    - A number that `gh pr view <n> --json number,state,files,body,closingIssuesReferences` finds is a PR. A Spec PR is a PR whose files are all under `<specs.path>/` and one of them, outside `<specs.archive_path>/`, has `additions` above 0. Its task is the `<n>` of its `Spec for #<n>` line. With `specs.delivery` `direct`, a Spec PR is an invalid target: "`specs.delivery` is `direct`, so a spec gets no PR". Any other PR is a Code PR. Its task is the one issue in `closingIssuesReferences`. With none, it is a no-ticket PR. With more than one, it is an invalid target: "the PR closes more than one task".
    - Another number or key: an issue. The task is that issue.
+   - Text of two or more words: a fix in words. It has no task.
    - Anything else is an invalid target: "not a task, a spec or a PR".
 
-   On an invalid target, say why, name no state and go to step 6. Then read the state. Read the issue as the tracker reference says. Read its plan-work state as step 2 of `../plan-work/SKILL.md` says, with `## Read state` of the tracker reference. Read `references/threads.md` and `references/evidence.md`. Run `git fetch origin`. Then read:
+   On an invalid target, say why, name no state and go to step 6. For a fix in words, read `references/evidence.md` and the checked-out branch: its name, its commits in `git log origin/<default_branch>..HEAD`, its PRs (`gh pr list --head <branch> --state all --json number,state`) and the newest run of `<work.path>/fix/self-qa.md`. When the branch starts with `fix/` and has an open PR, that no-ticket PR is the target: read it as the last item of the list below says, and go to step 3. Otherwise go to step 3. For every other target, read the state. Read the issue as the tracker reference says. Read its plan-work state as step 2 of `../plan-work/SKILL.md` says, with `## Read state` of the tracker reference. Read `references/threads.md` and `references/evidence.md`. Run `git fetch origin`. Then read:
    - The PRs of the task: `gh pr list --state all --search "<task>" --json number,state,title,body,headRefName,closingIssuesReferences`. Keep each PR that has the task in `closingIssuesReferences`, and each Spec PR whose body has `Spec for #<task>` and whose head branch starts with `spec/<task>-`. With `specs.delivery` `direct`, keep no Spec PR.
    - The merged spec: `<specs.path>/<task>-*.md` on `origin/<default_branch>`, outside `<specs.archive_path>/`, the legacy `<task.path>/<task>/SPEC.md`, or the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`.
    - A spec delivered direct: with `specs.delivery` `direct`, `<specs.path>/<task>-*.md` on a local or `origin` branch `spec/<task>-*`.
@@ -67,8 +68,9 @@ flowchart TD
    | 7 | `spec ready` | A ready spec, and no task branch with code commits | `implement_spec.md` | `/sdlc:implement-spec <task>` |
    | 8 | `built` | A task branch with code commits, and its newest `self-qa.md` run is not a pass that counts for its head | `prove_branch.md` | `/sdlc:implement-spec <task>` |
    | 9 | `proven` | A task branch whose newest `self-qa.md` run is a pass that counts for its head | `open_pr.md` | `/sdlc:open-pr <task>` |
+   | 10 | `fix to make` | A fix in words, as below | `make_fix.md` | `/sdlc:implement-spec "<edit>"` |
 
-   A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". In rows 7 and 8, add `--spec-pr` to the today command when the ready spec is an open Spec PR.
+   A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". A fix in words takes row 9 when the checked-out branch starts with `fix/`, has commits and no PR, and its newest run of `<work.path>/fix/self-qa.md` is a pass that counts for its head; the today command is then `/sdlc:open-pr`. In every other case it takes row 10. In rows 7 and 8, add `--spec-pr` to the today command when the ready spec is an open Spec PR.
 
    A spec is ready when it is merged, delivered direct, hand-written on the task branch, or given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body.
 
