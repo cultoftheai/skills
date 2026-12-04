@@ -92,6 +92,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | `merge.md` | Step 4, the approval in chat | Yes. Post `<prefix> [approval] unattended run at autonomy.level full` with `gh pr comment <pr> --body "<prefix> [approval] unattended run at autonomy.level full"`, in place of the chat approval line. When a gate still fails, stop with the gate lines. |
 | `merge.md` | Step 5, the typed `merge` | `merge`. |
 | `merge.md` | Step 6, `gh pr merge` fails, for example on branch protection | Stop with "merge refused: <error>". Never retry with `--admin` or `--auto`. |
+| `merge.md` | Step 6, after the merge of a Code PR, the cleanup PR of each closed issue that `references/after_merge.md` opened or found open | Read it with `gh pr list --head sdlc/<issue>-cleanup --state open --json number,author,files,headRefOid`, as `<cpr>`. Check the full guard of `## Run` step 3 again. When its author is not the `gh` user, or a file is outside `<specs.path>/` and `<task.path>/`, stop with "cleanup PR #<cpr> not merged: <cause>". Run `gh pr checks <cpr> --watch`, unless it says `no checks reported`. Then check the `checks` gate of `references/gates.md` on `<cpr>`, and on a fail stop the same way. Post the `[approval]` comment of step 4 on `<cpr>`. Run `gh pr merge <cpr> --<method> --match-head-commit <headRefOid>` with the method of step 5, and delete its branch with `git push origin --delete sdlc/<issue>-cleanup`. Name `<cpr>` under `merged:`. |
 | any | Any other question | Take the smallest choice that meets the acceptance criteria, write it down as above, and go on. |
 
 ## Hard stops
@@ -121,6 +122,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | Not in full_repos | full | The full guard of step 3 does not find the repository in `autonomy.full_repos` | "`full` needs <owner/repo> in `autonomy.full_repos`" - the PR |
 | Stop beyond the spec | full | The local review keeps a `stop` row whose fix would change the data model or a public contract beyond the spec | "settle needs a change beyond the spec: row <row>" with its finding - the task |
 | Merge refused | full | `merge.md` names a failed gate, or `gh pr merge` fails, for example on branch protection | The gate lines or "merge refused: <error>" - the PR |
+| Cleanup PR not merged | full | After the Code PR merged, a cleanup PR of `merge.md` step 6 is of another author, changes a file outside `<specs.path>/` and `<task.path>/`, fails a check, or `gh pr merge` refuses it | "cleanup PR #<cpr> not merged: <cause>" - the cleanup PR |
 
 ## Parallel
 
