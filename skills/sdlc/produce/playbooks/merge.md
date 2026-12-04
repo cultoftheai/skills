@@ -18,9 +18,9 @@ State: `merge-ready`, `waits for approval` in a solo repository, `spec PR to mer
 2. Do not approve the PR, dismiss a review or resolve a thread yourself to make a gate pass; in a solo-maintainer repository, post the chat approval comment only after the maintainer explicitly approves in chat (step 4).
 3. Do not merge with `--admin`, and do not pass `--auto` to `gh pr merge`.
 4. On a Spec PR, run no QA of the app and no document step. The `qa` gate passes a spec-only PR.
-5. Rules 1 and 2 hold except in an unattended run at `autonomy.level` `full`: there `## Answers at full` of `references/unattended.md` answers step 4 and step 5 in place of the maintainer.
+5. Rules 1 and 2 hold except in an unattended run at `autonomy.level` `full`: there `## Answers at full` of `references/unattended.md` answers step 4 and step 5 in place of the maintainer, resolves the threads that a fix check confirmed before step 3, and merges the cleanup PR of step 6.
 
 ## Output
 
 - The merged PR, with the approved head merged untouched. On a Code PR with `specs.on_ship` set to `archive` (default) or `delete`, or `task.keep` set to `false`, a cleanup PR `sdlc/<issue>-cleanup` per closed issue that moves the task spec to `<specs.archive_path>/` or removes it (and the task folder) with `SDLC-Spec-Archive: true`.
-- For the report: the gate lines, the method, the merge commit, the cleanup PR (or why none was opened), and the branch and worktree removed (or the path the person removes). Next step: after a Spec PR, `/sdlc:produce <task>`; after a Code PR, none. After a stop: each failed gate and who can clear it.
+- For the report: the gate lines, the method, the merge commit, the cleanup PR (or why none was opened) and, at `full`, its merge commit, and the branch and worktree removed (or the path the person removes). Next step: after a Spec PR, `/sdlc:produce <task>`; after a Code PR, none. After a stop: each failed gate and who can clear it.

@@ -16,4 +16,4 @@ Run `git worktree list --porcelain`. When a worktree has `branch refs/heads/<tas
 
 Read the newest `## Run` in `<work-folder>/self-qa.md` (or the legacy `QA.md` when only it exists). It is a pass that counts for the head when its `Result` is `pass`, and its `Commit` is the head, or an ancestor of the head (`git merge-base --is-ancestor <commit> <head>`) where each commit in `git rev-list <commit>..<head>` touches only files under `<work-folder>/` or `<specs.path>/` (`git diff --name-only <sha>^1 <sha>`), or carries the trailer `SDLC-Docs-Only: true` or `SDLC-Spec-Archive: true` (`git log -1 --format='%(trailers:key=SDLC-Docs-Only,key=SDLC-Spec-Archive,valueonly)' <sha>`).
 
-The same rule holds for the `Reviewed` commit of `<work-folder>/self-review.md` when its `Status` is `passed`.
+The same rule holds for the `Verified` commit of `<work-folder>/self-review.md` (its `Reviewed` commit when `Verified` is `no`) when its `Status` is `passed`.

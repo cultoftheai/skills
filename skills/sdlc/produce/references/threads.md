@@ -48,7 +48,7 @@ A reply is posted only when it prints the reply URL. If it prints nothing or fai
 
 ## Resolve
 
-Resolve a thread only when `review.resolve` is `author`.
+Resolve a thread only when `review.resolve` is `author`, or at `autonomy.level` `full` as `## Answers at full` of `references/unattended.md` says.
 
 ```sh
 gh api graphql -f thread=<thread-id> -f query='
