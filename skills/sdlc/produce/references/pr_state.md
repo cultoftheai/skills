@@ -17,20 +17,20 @@ Name the state of `<pr>`, the open Code PR of the task. `<prefix>` is `review.pr
 
 Take the first row that matches.
 
-| # | State | Matches when | Playbook | Today |
-| --- | --- | --- | --- | --- |
-| R1 | `threads to answer` | An unresolved thread with `needs_reply` true, on `<pr>` or on `<spr>` | `answer_review.md` on that PR | `/sdlc:review <that pr> --playbook feedback` |
-| R2 | `not reviewed` | No full review, or a PR commit after the commit of the newest full review is named in no fix reply, is no docs commit, and changes files outside `<specs.path>/` | verify `code_review.md` | `/sdlc:review <pr>` |
-| R3 | `finding without thread` | The newest full review, or a newer `<prefix> [verify]` review, has a `blocking` or `should-fix` finding only in its body, with no thread | none, next: the person answers the finding on PR #<pr> | same |
-| R4 | `findings open` | A finding thread is not fixed: its newest `[verify]` reply is not `fixed`, or it has none, no fix reply comes after it, and its newest reply is not a `<prefix> declined:` reply | `answer_review.md` | `/sdlc:autonomous <pr>` (its fix step) |
-| R5 | `fixes to check` | The newest reply of a finding thread is a fix reply | verify `recheck.md` | `/sdlc:review <pr> --verify` |
-| R6 | `not documented` | `docs.before_merge` is true, and the PR has no docs commit and no docs-skip comment | `document.md` | `/sdlc:document <task>` |
-| R7 | `checks failed` | A check has the bucket `fail` or `cancel`, or the newest comment that starts with `<prefix> [qa]` is `<prefix> [qa] fail` and its `Commit:` counts for the head by the QA-for-head rule of `references/gates.md` | `repair.md` | `/sdlc:autonomous <pr>` (its repair step) |
-| R8 | `no official QA` | The newest comment that starts with `<prefix> [qa]` is not a pass that counts for the head by the same rule, or there is none | verify `official_qa.md` | `/sdlc:qa <pr>` |
-| R9 | `checks running` | A check has the bucket `pending` | none, next: wait for the checks, then `/sdlc:produce <pr>` | same |
-| R10 | `spec PR to merge` | `<spr>` is open | `merge.md` on `<spr>` | `/sdlc:merge-pr <spr>` |
-| R11 | `waits for approval` | Only the `approval` gate fails | none, next: the person approves PR #<pr>. When a reviewer requested changes, that reviewer approves or the review is dismissed. In a solo repository: `merge.md` | same. In a solo repository: `/sdlc:merge-pr <pr>` |
-| R12 | `merge-ready` | All four gates pass | `merge.md` | `/sdlc:merge-pr <pr>` |
+| # | State | Matches when | Playbook |
+| --- | --- | --- | --- |
+| R1 | `threads to answer` | An unresolved thread with `needs_reply` true, on `<pr>` or on `<spr>` | `answer_review.md` on that PR |
+| R2 | `not reviewed` | No full review, or a PR commit after the commit of the newest full review is named in no fix reply, is no docs commit, and changes files outside `<specs.path>/` | verify `code_review.md` |
+| R3 | `finding without thread` | The newest full review, or a newer `<prefix> [verify]` review, has a `blocking` or `should-fix` finding only in its body, with no thread | none, next: the person answers the finding on PR #<pr> |
+| R4 | `findings open` | A finding thread is not fixed: its newest `[verify]` reply is not `fixed`, or it has none, no fix reply comes after it, and its newest reply is not a `<prefix> declined:` reply | `answer_review.md` |
+| R5 | `fixes to check` | The newest reply of a finding thread is a fix reply | verify `recheck.md` |
+| R6 | `not documented` | `docs.before_merge` is true, and the PR has no docs commit and no docs-skip comment | `document.md` |
+| R7 | `checks failed` | A check has the bucket `fail` or `cancel`, or the newest comment that starts with `<prefix> [qa]` is `<prefix> [qa] fail` and its `Commit:` counts for the head by the QA-for-head rule of `references/gates.md` | `repair.md` |
+| R8 | `no official QA` | The newest comment that starts with `<prefix> [qa]` is not a pass that counts for the head by the same rule, or there is none | verify `official_qa.md` |
+| R9 | `checks running` | A check has the bucket `pending` | none, next: wait for the checks, then `/sdlc:produce <pr>` |
+| R10 | `spec PR to merge` | `<spr>` is open | `merge.md` on `<spr>` |
+| R11 | `waits for approval` | Only the `approval` gate fails | none, next: the person approves PR #<pr>. When a reviewer requested changes, that reviewer approves or the review is dismissed. In a solo repository: `merge.md` |
+| R12 | `merge-ready` | All four gates pass | `merge.md` |
 
 - Without `code` in `review.checks`, skip R2 to R5.
 - A no-ticket PR skips R6.
