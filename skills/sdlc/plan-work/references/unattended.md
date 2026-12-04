@@ -13,7 +13,7 @@ An unattended run of `plan-work` takes a loose description, an epic or a story, 
    - `epic complete`: add each open child story to the queue. Go to step 6.
    - `story with tasks`: add each open task sub-issue to the queue. Go to step 6.
    - A state with a playbook: go to step 4.
-4. **Run the playbook** - Start one fresh subagent with the brief below. Never fork, and never run a playbook in this session. Fill `<target>` with the issue, or with the loose description in double quotes, and `<expected>` with the state of step 2. Put nothing else from this run in the brief.
+4. **Run the playbook** - Start one fresh subagent with the brief below. Never fork, and never run a playbook in this session. Fill `<target>` with the issue, or for a loose description with the path of a temporary file outside the repository that holds its text, since SKILL.md step 2 reads a description from a file path, and `<expected>` with the state of step 2. Put nothing else from this run in the brief.
 
    ```
    Goal: run `/sdlc:plan-work <target>` once, with no person to answer, and report its result.
@@ -21,6 +21,7 @@ An unattended run of `plan-work` takes a loose description, an epic or a story, 
    - Run the skill with exactly this target. Add no flag.
    - The skill names its state before any change. When it names another state than `<expected>`, change nothing and stop with the cause "state mismatch: <expected> expected, <found> found".
    - Answer each question from `references/unattended.md` ## Answers of plan-work. When no row matches, stop and name the question.
+   - When the playbook ends with nothing written, such as a duplicate or missing criteria, give `result: stop` with that cause.
    - Never approve a PR, never post an [approval] comment, never type merge, and never run merge.md, setup or produce.
 
    Give the report of the skill. Then end your reply with these lines:
@@ -33,7 +34,7 @@ An unattended run of `plan-work` takes a loose description, an epic or a story, 
    ## Assumptions
    - <playbook> <point>: <answer>
    ```
-5. **Read the result** - When the result is `stop`, or the reply has no result, keep its cause and target as a stop of the issue and go to step 6. Add its `## Assumptions` lines to the run. When the split gave `one task`, the story is done: go to step 6. Otherwise put the issue back first in the queue: for a loose description, the story or the epic that it created. Name its state again as in step 2. When the state, the issue, its body and its sub-issues are the same as before the playbook, stop with "no progress" and go to step 6. Otherwise go to step 3.
+5. **Read the result** - When the result is `stop`, or the reply has no result, keep its cause and target as a stop of the issue and go to step 6. Add its `## Assumptions` lines to the run. When the split gave `one task`, the story is done: go to step 6. When a loose description created no issue, keep a stop for the description and go to step 6. Otherwise put the issue back first in the queue: for a loose description, the story or the epic that it created. Name its state again as in step 2. When the state, the issue, its body and its sub-issues are the same as before the playbook, stop with "no progress" and go to step 6. Otherwise go to step 3.
 6. **Next** - When the queue is empty, give the report. Otherwise go to step 2.
 
 ## Answers

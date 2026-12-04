@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amends the Decision of ADR 3 for unattended runs: a drafted story also gets `## Assumptions`.
 
 ## Context
 
