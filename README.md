@@ -95,7 +95,7 @@ After the templates, `/sdlc:setup` offers to write each guide file that `guides.
 
 ### Choosing the delivery path in `setup`
 
-Group 5 of `/sdlc:setup` asks for the delivery path of the repository. Each key shows its default, and the defaults keep the full path. A repository that already has a settings file is asked only the keys it lacks.
+Group 5 of `/sdlc:setup` asks for the delivery path of the repository. Each key shows its default, and the defaults keep the full path. A repository that already has a settings file is asked only the keys it lacks or holds with a value that is not allowed.
 
 | Key | Values | Default |
 | --- | --- | --- |
