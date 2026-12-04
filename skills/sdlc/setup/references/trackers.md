@@ -1,6 +1,6 @@
 # Tracker mapping
 
-Fill the keys of `issue.project` and `issue.types` that step 3 did not keep (all of them after `issue.tracker` is rejected at step 6), for the tracker in `issue.tracker`. Show the mapping.
+Fill the keys of `issue.project` and `issue.types` that step 1 of `playbooks/configure_settings.md` picked (all of them after `issue.tracker` is rejected at its step 4), for the tracker in `issue.tracker`. Show the mapping.
 
 A move to another tracker sets up only the new one. It leaves the old tracker and its issues as they are and moves no issue. Say so in the report.
 

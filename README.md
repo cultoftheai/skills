@@ -31,7 +31,7 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 
 ## How we use it
 
-1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, adds the templates and offers to write the guide files.
+1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, adds the templates and drafts the helper files, such as `CONTRIBUTING.md`, from the repository.
 2. Give a raw request to `/sdlc:plan-work`. It writes the story.
 3. Run `/sdlc:produce` on each task, for example `/sdlc:produce 42`. It names the state of the task, runs one step and names the next one. When the next step is a check, run `/sdlc:qa` on the target it names. Run `produce` again until the PR merges.
 
@@ -64,7 +64,7 @@ flowchart LR
 
 | Skill | Use it when |
 | --- | --- |
-| `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
+| `setup` | A repository has no `.sdlc/settings.json`, the settings must change, or the repository needs its helper files. Runs a playbook for each missing part in one run: settings, templates, helper files. |
 | `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
 | `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it: write the spec, build, prove the branch, open the PR, answer the review, repair failed checks, update the docs, or merge. |
 | `qa` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
@@ -75,9 +75,32 @@ flowchart LR
 | `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `produce`, `qa` and `autonomous` follow it when it is installed. |
 | `create-skill` | You want to add a new skill to this repository. |
 
-### Writing the guides with `setup`
+### Setting up with `setup`
 
-After the templates, `/sdlc:setup` offers to write each guide file that `guides.development`, `guides.code_review` or `guides.qa` points to. It does this on every run, also when it keeps every setting. For each guide, it asks a few short questions, reads the repository, and fills the rest from a generic guide in `skills/sdlc/setup/assets/guides/`. It shows the finished file and writes it only after a yes. It does not commit the file. The report says for each guide whether it was written, kept or declined. A guide key that is `null` gets no file.
+`/sdlc:setup [file]` reads what the repository has and runs one playbook for each part that is missing, in one run. The playbooks are in `skills/sdlc/setup/playbooks/`:
+
+| # | State | Runs when | Playbook |
+| --- | --- | --- | --- |
+| 1 | `settings to write` | No settings file, a missing or invalid key, a tracker move, or a reset | `configure_settings.md` |
+| 2 | `templates to add` | A template or a specs or work folder is missing, or a reset | `add_templates.md` |
+| 3 | `file to write` | For each helper file that is offered and is missing, empty or TODO-only, or a reset | `write_file.md` |
+
+When `.sdlc/settings.json` already exists, `setup` shows what it found and asks for one of these answers: `keep` fills only the gaps, `reset` asks every key again and offers every template and helper file again, and `stop` changes nothing. Each playbook still writes only after a yes, and nothing is committed.
+
+### Writing the helper files with `setup`
+
+`setup` offers each helper file of `skills/sdlc/setup/references/files.md` when the repository needs it:
+
+| Kind | File | Offered when |
+| --- | --- | --- |
+| `development` | `guides.development`, such as `CONTRIBUTING.md` | The key is not `null` |
+| `code_review` | `guides.code_review`, such as `REVIEWING.md` | The key is not `null` |
+| `qa` | `guides.qa`, such as `TESTING.md` | The key is not `null` |
+| `pr_template` | `.github/pull_request_template.md` | The repository is on GitHub |
+| `codeowners` | `.github/CODEOWNERS` | The repository is on GitHub and has two or more authors in the last year, or the file exists |
+| `agents` | `AGENTS.md`, or `CLAUDE.md` when only that exists | Always |
+
+For each file, `write_file.md` reads a brief in `references/files/<kind>.md`. The brief gives the sections, a suggestion for each, what to scan and the questions. The playbook audits the current file and the files that overlap it, scans the repository, and shows an outline where each line names its source: the repository, the current file, the generic file in `assets/files/`, or an answer it still needs. Then it asks only what the repository did not answer, drafts the file, and checks that each command and path exists. It writes the file after a yes. When a guide file is declined and does not exist, its key goes back to `null`. To write one file on its own, run `/sdlc:setup qa` or `/sdlc:setup TESTING.md`.
 
 ### Choosing the delivery path in `setup`
 
