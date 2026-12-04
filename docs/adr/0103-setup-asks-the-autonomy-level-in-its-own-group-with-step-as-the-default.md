@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Amends ADR 81 for one key: `autonomy.level` `full` lets a run give the PR approval and the typed `merge`.
+Accepted. Amends ADR 81 for one key: `autonomy.level` `full` lets a run give the PR approval and the typed `merge`. ADR 25 is superseded for `full` by the ADRs of #320 (107 to 109).
 
 ## Context
 
