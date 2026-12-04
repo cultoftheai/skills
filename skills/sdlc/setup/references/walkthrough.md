@@ -11,7 +11,7 @@ Detect first. Each question then shows the detected value, or the default in `re
 | `guides.development` | A file named `DEVELOPMENT.md`, `CONTRIBUTING.md`, `CONVENTIONS.md` or `STYLEGUIDE.md` |
 | `guides.code_review` | A file named `CODE_REVIEW.md`, `REVIEW.md` or `REVIEWING.md` |
 | `guides.qa` | A file named `QA.md` or `TESTING.md` |
-| `autonomy.full_repos` | The current repo: `gh repo view --json nameWithOwner --jq .nameWithOwner`. If that fails, nothing detected. |
+| `autonomy.full_repos` | The current repo: `gh repo view --json nameWithOwner --jq .nameWithOwner`. If that fails, nothing detected. Detect only when group 8 asks it (level `full`). |
 | `research.engine` | A web search or documentation tool that is connected in this session. Use its name as the harness lists it (see `references/harness.md`). None: `null`. |
 
 - Look for guide files at the repo root and in `.sdlc/`. Compare names without case. When several files match, show all of them.
@@ -34,7 +34,7 @@ Ask in this order. Each group is one message.
 8. Autonomy: `autonomy.level`, then `autonomy.full_repos`. These keys set how far `/misc:autonomous` goes.
    - `autonomy.level`: `step` runs one skill and stops at each open question and at merge-ready. `roles` runs `plan-work`, `produce` and `verify` as a chain and waits for the person at each hand-off. `full` takes a brief to a merged PR with no person. The default is `step`.
    - Give this warning with the `full` value: "the run decides open questions itself and merges PRs with no person; use it only in scratch or side projects".
-   - Ask `autonomy.full_repos` only when the level is `full`, kept or answered. After a `full` answer, ask it even when detection found the repo. Offer the detected repo, and let the person add or remove `owner/repo` names. Say that `full` runs only in a listed repo.
+   - Ask `autonomy.full_repos` only when the level is `full`, kept or answered. Whenever it is asked, ask it even when detection found the repo, and give the `full` warning again. Offer the detected repo, and let the person add or remove `owner/repo` names. Say that `full` runs only in a listed repo.
    - When the level is `step` or `roles`, do not ask `autonomy.full_repos`. Keep a valid list, and give a missing one its default `[]`.
    - Allowed values: `autonomy.level` takes `step`, `roles` or `full`. `autonomy.full_repos` takes a list of `owner/repo` names, and `[]`.
    - `full` is the only value that lets a run give the PR approval and the typed `merge`. It skips no check: Official QA still runs.
