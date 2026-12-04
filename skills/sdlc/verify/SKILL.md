@@ -54,7 +54,7 @@ flowchart TD
    On an invalid target, check nothing and go to step 6.
 3. **Name the checks** - Read the head and the checks it has as `references/checks.md` says, and take the first row of its table that matches. Before any check starts, tell the person the target, the head commit, each check of the target with `done` (and its review or comment link) or `missing`, and the check that runs now.
 4. **Anything to check?** - If the row is `all checked`, run nothing, post nothing, say that the head has every check, and go to step 6. Otherwise go to step 5.
-5. **Run the check** - Read the playbook of the row, `playbooks/<file>.md`, and run its steps with the target, the head commit and the flag. A `references/` or `assets/` path in a playbook is relative to the directory of this SKILL.md.
+5. **Run the check** - Read the playbook of the row, `playbooks/<file>`, and run its steps with the target, the head commit and the flag. A `references/` or `assets/` path in a playbook is relative to the directory of this SKILL.md.
 6. **Report** - Give the report from the Output section.
 
 ## Rules

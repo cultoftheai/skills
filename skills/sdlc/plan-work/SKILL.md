@@ -55,7 +55,7 @@ flowchart TD
    | 9 | `task in place` | Any other task | none |
 
 4. **Anything to plan?** - If the state has a playbook, go to step 5. If not, change nothing on the tracker, and give the next step in the report: nothing for `closed`, `plan-work` on each story for `epic complete`, `produce` on each task for `story with tasks`, and `produce` on the task for `task in place`. Go to step 6.
-5. **Run the playbook** - Read the playbook of the state, `playbooks/<file>.md`, and run its steps with the state from step 2.
+5. **Run the playbook** - Read the playbook that the state names in its Playbook column, and run its steps with the state from step 2.
 6. **Report** - Give the report from the Output section.
 
 ## Rules
