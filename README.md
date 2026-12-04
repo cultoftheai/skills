@@ -140,12 +140,12 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `done`: the issue is closed, or a merged PR closes it | none, no next step | - |
 | `PR open`: an open Code PR closes the task | none, next: `review` on the PR | same |
 | `no spec` | `write_spec.md` | `to-spec <task>` |
-| `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `verify` `spec.md`, the person approves, or `merge.md` | `review <spr> --playbook feedback`, `review <spr>`, `autonomous <task>`, the person, `merge-pr <spr>` |
+| `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `verify` `spec.md`, the person approves, or `merge.md` | `review <spr> --playbook feedback`, `review <spr>`, `review <spr> --playbook feedback` or the person answers the finding, the person, `merge-pr <spr>` |
 | `spec ready`: a ready spec and nothing built | `implement_spec.md` | `implement-spec <task>` |
 | `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` | `implement-spec <task>` |
 | `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` | `open-pr <task>` |
 
-A spec is ready when it is merged, delivered direct, or given as the path. An open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. A playbook runs only when its file exists in `skills/sdlc/produce/playbooks/`. Until then the next step is the command in the Today column, and the run changes nothing. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
+A spec is ready when it is merged, delivered direct, or given as the path. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. A playbook runs only when its file exists in `skills/sdlc/produce/playbooks/`. Until then the next step is the command in the Today column, and the run changes nothing. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
 
 ### Checking with `verify`
 
