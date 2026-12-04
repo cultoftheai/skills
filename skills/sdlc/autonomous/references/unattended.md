@@ -4,7 +4,7 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 
 | Playbook | Point | Answer |
 | --- | --- | --- |
-| `write_spec.md` | Step 5, no Spec PR reviews the spec, so it is shown to the person | Follow `orchestrator` to start one fresh subagent that runs `/sdlc:verify <spec-path>`. Apply each blocking finding to the spec. Then answer yes to the step 5 approval in the session. This is not a PR approval. |
+| `write_spec.md` | Step 5, no Spec PR reviews the spec, so it is shown to the person | When `spec` is in `review.checks`, follow `orchestrator` to start one fresh subagent that runs `/sdlc:verify <spec-path>`, and apply each blocking finding to the spec. Then answer yes to the step 5 approval in the session. This is not a PR approval. |
 | `implement_spec.md` | Step 2, the data shape | Yes. |
 | `implement_spec.md`, `prove_branch.md` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
 | Local review | Step 4 decide | Take each recommendation, also each `fix`. A fix that the local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
