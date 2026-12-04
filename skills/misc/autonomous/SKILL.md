@@ -25,7 +25,7 @@ If a **Must** arg is missing, stop and name it. Do not ask for it.
 
 ```mermaid
 flowchart TD
-    A[1. Read the args]
+    A{1. Args complete?}
     B{2. Unattended mode?}
     C{3. Known state?}
     D[4. Split the targets]
@@ -34,8 +34,8 @@ flowchart TD
     G[7. Run one by one]
     H[8. Report]
 
-    A -->|Arg missing| H
-    A --> B
+    A -->|No| H
+    A -->|Yes| B
     B -->|No| H
     B -->|Yes| C
     C -->|No| H
@@ -49,9 +49,9 @@ flowchart TD
 
 ## Flow steps
 
-1. **Read the args** - Take the first word as `<plugin:skill>`, `--until` with its quoted state, and the rest as the targets. When `skill` or `targets` is missing, name it and go to step 8. Change nothing.
+1. **Args complete?** - Take the first word as `<plugin:skill>`, `--until` with its quoted state, and the rest as the targets. When `skill` and `targets` are both given, go to step 2. Else name the missing arg and go to step 8. Change nothing.
 2. **Unattended mode?** - Find the folder that `<skill>` loads from: the folder of its `SKILL.md`, as the harness names it when the skill loads, or in the installed plugin `<plugin>`. Read `references/unattended.md` in that folder. When the skill or the file does not exist, say "`<skill>` has no unattended mode" and go to step 8. Change nothing. Else read the `SKILL.md` of the skill and go to step 3.
-3. **Known state?** - Without `--until`, go to step 4. The states of the skill are the names in the state tables of its `SKILL.md` and of the `references/` files that its `SKILL.md` loads. When the `--until` state is one of them, go to step 4. Else say "`<skill>` names no state `<state>`", list its states, and go to step 8. Change nothing.
+3. **Known state?** - Without `--until`, go to step 4. The states of the skill are the names in the state or check tables of its `SKILL.md` and of the `references/` files that its `SKILL.md` loads. When the `--until` state is one of them, go to step 4. Else say "`<skill>` names no state `<state>`", list its states, and go to step 8. Change nothing.
 4. **Split the targets** - A target in quotes is one target, with its spaces and new lines. Split the rest on spaces, commas and new lines, and drop empty items and repeats. Keep the order. Pass each target to the skill as it is. The skill decides if it is valid.
 5. **Parallel?** - Read `## Parallel` of the unattended file. When it allows several targets at the same time and there is more than one target, go to step 6. Else go to step 7.
 6. **Run side by side** - Run the loop of step 7 for each target at the same time. Never start two subagents for one target at the same time. Go to step 8.
@@ -62,7 +62,7 @@ flowchart TD
 
 1. Never ask the person a question. Answer each question from `## Answers` of the unattended file, or stop the target and name the question.
 2. Never post a PR approval or an `[approval]` comment, never type `merge`, never run a `merge.md` playbook, and never run `setup`.
-3. Run each step of the skill in its own fresh subagent.
+3. Run each playbook or command of the skill in its own fresh subagent.
 4. Change no file, commit, PR or issue in this session. The subagents make every change.
 5. Hold no knowledge of the skill. Take its states, answers, stops and report only from its files.
 
