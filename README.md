@@ -178,13 +178,18 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 
 ### Running unattended with `autonomous`
 
-`/misc:autonomous <plugin:skill> <targets> [--until <state>]` runs a skill with no person at the keyboard. It works for each skill that ships `references/unattended.md`: `plan-work`, `produce` and `verify`. That file holds the loop, the answers the run gives in place of the person, the hard stops and the parallel rule. `autonomous` only follows it, and knows no state of its own. For another skill it says "`<skill>` has no unattended mode" and changes nothing.
+`/misc:autonomous <plugin:skill> <targets> [--until <state>] [--level step|roles|full]` runs a skill with no person at the keyboard. It works for each skill that ships `references/unattended.md`: `plan-work`, `produce` and `verify`. That file holds the loop, the answers the run gives in place of the person, the hard stops and the parallel rule. `autonomous` only follows it, and knows no state of its own. For another skill it says "`<skill>` has no unattended mode" and changes nothing.
 
 - Targets are issue numbers, keys, URLs, spec paths or PR numbers, separated by spaces, commas or new lines, or one quoted description. A pasted list works.
 - `--until <state>` stops each target when the skill names that state, before its playbook runs. A state that the skill does not name is refused before any change.
 - Targets run at the same time only when the unattended file of the skill allows it.
-- The report has one section for each target, then `## Assumptions` and `## Stops`.
-- No run approves a PR, types `merge`, runs `merge.md` or runs `setup`. Only a person starts `autonomous`.
+- The level is `--level`, else `autonomy.level` of `.sdlc/settings.json`, else `step`. The run says its level at the start.
+  - `step`: one skill. The run reports the next command and stops.
+  - `roles`: after each skill, the run asks "Run <command>? (yes / no)". With no person, as in `claude -p`, it ends and names the next command.
+  - `full`: the run goes on to the next skill at once, decides open questions itself and merges the PRs. It runs only in a repo listed in `autonomy.full_repos`, also with `--level full`. Else it refuses before any change. It stops after 10 hand-offs.
+- The next command comes from the `Hand-off:` line of each skill's report. `autonomous` knows no order of skills.
+- The report has one section for each skill run, then `## Assumptions`, `## Stops` and `## Merged`.
+- At `step` and `roles`, no run approves a PR, types `merge` or runs `merge.md`. No run runs `setup`. Only a person starts `autonomous`.
 
 | Recipe | Run |
 | --- | --- |
@@ -193,6 +198,8 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 | A raw pasted text to specs | First the `plan-work` recipe, then the spec recipe on the tasks it reports. |
 | A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>` |
 | Every missing check of a PR | `/misc:autonomous sdlc:verify <pr>` |
+| A brief to tasks, then each task to a PR and its checks, with a yes at each hand-off | `/misc:autonomous sdlc:plan-work "<brief>" --level roles` |
+| A task to a merged PR in a scratch repo listed in `autonomy.full_repos` | `/misc:autonomous sdlc:produce <task> --level full` |
 
 ## Renamed skills
 
