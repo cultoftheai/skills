@@ -10,7 +10,7 @@ Today two steps answer a review. The `feedback` playbook of `review` answers thr
 
 ## Decision
 
-`playbooks/answer_review.md` runs for R1 `threads to answer`, R4 `findings open` and the answer rows of `spec in review`. It keeps each thread with `needs_reply` and each finding thread that is not fixed by the R4 test, shows one triage table, and waits for the person. A fix reply starts with `<prefix> fixed in <sha>`, and a decline reply with `<prefix> declined:`. A thread is `needs-you` when its `rounds` reach `review.max_rounds`. The first comment of a thread that the `gh` user started does not count.
+`playbooks/answer_review.md` runs for R1 `threads to answer`, R4 `findings open` and the answer rows of `spec in review`. It keeps each thread with `needs_reply` and each finding thread that is not fixed by the R4 test, shows one triage table, and waits for the person. A fix reply starts with `<prefix> fixed in <sha>`, and a decline reply with `<prefix> declined:`. A thread is `needs-you` when its `rounds` reach `review.max_rounds`. The first comment of a thread that the `gh` user started does not count, and neither does a `<prefix> [verify]` reply, so R4 can run `review.max_rounds` fix rounds.
 
 ## Rejected alternatives
 
