@@ -71,7 +71,7 @@ flowchart LR
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `autonomous` | An approved story or task, its spec file, or an open PR must become a merge-ready PR (one for each unblocked task of a story) with no person at the keyboard. Reads the state that `produce` names and the check that `verify` names, runs each playbook or check in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `produce` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
-| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `produce` and `autonomous` apply it when it is installed. |
+| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. The build, fix, `answer_review.md` and `repair.md` playbooks of `produce` apply it when it is installed. |
 | `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `produce`, `verify` and `autonomous` follow it when it is installed. |
 | `create-skill` | You want to add a new skill to this repository. |
 
