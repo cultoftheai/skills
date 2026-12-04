@@ -35,6 +35,8 @@ Shared design: `.sdlc/task/264/DESIGN.md` §1, §2 (pre-PR states, interim rule)
 - A code commit changes a file outside `<specs.path>/`, so a Spec PR merged in by `--spec-pr` is not `built`.
 - An open finding on a Spec PR gives `/sdlc:review <spr> --playbook feedback` when it has a thread, else the person answers it; today's `autonomous` does not answer a spec finding. DESIGN §2 row 6 names `autonomous`.
 - A spec path that does not exist is an invalid target.
+- An open finding on a Spec PR gives `/sdlc:review <spr> --playbook feedback` when it has a thread, else the person answers it on the Spec PR. Today's `autonomous` does not answer a spec finding, so this differs from DESIGN §2 row 6.
+- A spec path that does not exist is an invalid target.
 - A no-ticket PR: open → `PR open`, merged → `done`, closed → invalid target.
 
 ## Open questions
