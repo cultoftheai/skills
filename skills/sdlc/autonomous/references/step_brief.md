@@ -10,7 +10,7 @@ Goal: run `<step>` once in <repo>, with no person to answer, and report its resu
 - The skill names its <kind> before any change. When it names another <kind> than `<expected>`, change nothing and stop with the cause "state mismatch: <expected> expected, <found> found".
 - No person answers. When a playbook asks a question or waits for a confirmation, read <unattended> and give the answer of the row for that playbook and that point. When no row fits, stop the skill there.
 - When the skill stops on its own, or you stop it, give `result: stop` with its cause and target.
-- Never post a PR approval or an [approval] comment, never merge a PR, and never run the merge.md playbook of produce, plan-work or setup.
+- Never post a PR approval or an [approval] comment, never merge a PR, and never run the merge.md playbook of produce. Never run plan-work or setup.
 - Wait for each subagent that the skill starts, and run none in the background. Reply only when the skill has ended.
 
 Give the report of the skill. Then end your reply with these lines:
