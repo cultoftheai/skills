@@ -23,3 +23,4 @@ Each skill that can run with no person ships `references/unattended.md` in its o
 - A skill gets an unattended mode by adding the file. `autonomous` does not change.
 - `/sdlc:autonomous <target>` is now `/misc:autonomous sdlc:produce <target>`. The README lists it as renamed.
 - The `misc` plugin is needed to run any skill unattended.
+- A missing Must arg stops the run and names it. `autonomous` does not ask for it, as the `create-skill` guidelines say for other skills, because no person is there to answer. The old `sdlc/autonomous` did the same.
