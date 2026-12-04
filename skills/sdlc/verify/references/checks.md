@@ -32,15 +32,15 @@ Leave out each check that `review.checks` turns off. Without `spec`, a Spec PR, 
 
 Take the first row that matches and that `review.checks` does not turn off. A Spec PR only gets V1 or V7.
 
-| # | Check | Matches when | Playbook | Interim command |
-| --- | --- | --- | --- | --- |
-| V1 | `spec review` | A spec path, or a Spec PR with no review that starts with `<prefix> [spec]` and has the head as its commit | `spec.md` | `/sdlc:review <target>` |
-| V2 | `fix check` | A Code PR where a commit after the newest full review is named in a fix reply, each commit after it is named in a fix reply or is a docs or spec commit, and no review that starts with `<prefix> [verify]` has the head as its commit | `recheck.md` | `/sdlc:review <pr> --verify` |
-| V3 | `code review` | A Code PR with no full review, or a newest full review that does not count for the head | `code_review.md` | `/sdlc:review <pr> --level ultra` |
-| V4 | `official QA` | A Code PR with no Official QA result that counts for the head | `official_qa.md` | `/sdlc:qa <pr>` |
-| V5 | `local fix check` | A local target, and `self-review.md` has a `fix` row with a Fix SHA and an empty Verify | `recheck.md` with `--local` | `/sdlc:review <task> --local --verify` |
-| V6 | `local review` | Any other local target | `code_review.md` with `--local` | `/sdlc:review <task> --local` |
-| V7 | `all checked` | None of these | none | none |
+| # | Check | Matches when | Playbook |
+| --- | --- | --- | --- |
+| V1 | `spec review` | A spec path, or a Spec PR with no review that starts with `<prefix> [spec]` and has the head as its commit | `spec.md` |
+| V2 | `fix check` | A Code PR where a commit after the newest full review is named in a fix reply, each commit after it is named in a fix reply or is a docs or spec commit, and no review that starts with `<prefix> [verify]` has the head as its commit | `recheck.md` |
+| V3 | `code review` | A Code PR with no full review, or a newest full review that does not count for the head | `code_review.md` |
+| V4 | `official QA` | A Code PR with no Official QA result that counts for the head | `official_qa.md` |
+| V5 | `local fix check` | A local target, and `self-review.md` has a `fix` row with a Fix SHA and an empty Verify | `recheck.md` with `--local` |
+| V6 | `local review` | Any other local target | `code_review.md` with `--local` |
+| V7 | `all checked` | None of these | none |
 
 - Without `spec` in `review.checks`, skip V1, except on a `.md` path typed as the target.
 - Without `code` in `review.checks`, skip V2, V3, V5 and V6. V4 always stays.

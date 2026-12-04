@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Use when a spec, a branch before its PR or a pull request needs an independent check from a fresh context, and you do not want to choose the check. Reads which checks the head commit already has, names them, and runs the one check still missing - spec review, fix check, code review or Official QA, or the local review of a branch with --local. Each check runs in fresh subagents that get only paths and SHAs. Changes nothing in the repository; on a PR it only adds its own review or comment. Triggers - verify this, run the spec check, verify the PR, verify the branch, which checks are missing, run the next check. Not for fixing findings, answering review threads or local self-QA.
+description: Use when a spec, a branch before its PR or a pull request needs an independent check from a fresh context, and you do not want to choose the check. Reads which checks the head commit already has, names them, and runs the one check still missing - spec review, fix check, code review or Official QA, or the local review of a branch with --local. Each check runs in fresh subagents that get only paths and SHAs. Changes nothing in the repository; on a PR it only adds its own review or comment. Triggers - verify this, run the spec check, verify the PR, verify the branch, which checks are missing, run the next check, review this PR, review the diff, review the branch, verify this spec, check this spec PR, review this spec, verify the fixes, QA the PR, run QA, check it works. Not for fixing findings, answering review threads or local self-QA.
 argument-hint: "<spec-path | pr | issue | task --local | - --local>"
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
 
    On an invalid target, check nothing and go to step 6.
 3. **Name the checks** - Read the head and the checks it has as `references/checks.md` says, and take the first row of its table that matches. Before any check starts, tell the person the target, the head commit, each check of the target with `done` (and its review or comment link) or `missing`, and the check that runs now.
-4. **Anything to check?** - If the row is `all checked`, run nothing, post nothing, say that the head has every check, and go to step 6. If the row's playbook is not a file in `playbooks/` of this skill folder, run nothing and give the row's interim command; go to step 6. Otherwise go to step 5.
+4. **Anything to check?** - If the row is `all checked`, run nothing, post nothing, say that the head has every check, and go to step 6. Otherwise go to step 5.
 5. **Run the check** - Read the playbook of the row, `playbooks/<file>.md`, and run its steps with the target, the head commit and the flag. A `references/` or `assets/` path in a playbook is relative to the directory of this SKILL.md.
 6. **Report** - Give the report from the Output section.
 
@@ -68,4 +68,4 @@ flowchart TD
 ## Output
 
 - What the check posts, as the Output section of its playbook says, or nothing.
-- A report: the target and its head commit, the checks it has, the check that ran or none with the reason (or the interim command), and the report of the playbook.
+- A report: the target and its head commit, the checks it has, the check that ran or none with the reason, and the report of the playbook.
