@@ -23,7 +23,7 @@ Written against `main` at 92d288d. Follows `.sdlc/task/264/DESIGN.md` §3 (check
 - `README.md` - `verify` in the Plugins row, a row before `retro`, section `### Checking with \`verify\``.
 
 ## Test plan
-- AC1: Args hold one target and Flags only `--local`; `rg -n -- '--(level|playbook|verify|auto)' skills/sdlc/verify` finds nothing.
+- AC1: Args hold one target and Flags only `--local`; `rg -n -- '--(level|playbook|verify|auto)' skills/sdlc/verify` finds only the interim commands of `review` in `checks.md`.
 - AC2: step 3 names the checks of the head and the one to run before step 5; Rule 2 allows one check per run.
 - AC3: desk run of `verify .sdlc/specs/282-verify-spec.md` names V1 and `spec.md` posts nothing; on a Spec PR the playbook posts one `COMMENT` review that starts with `<prefix> [spec]`.
 - AC4: desk run on a Spec PR whose head has a `[spec]` review names V7, runs nothing, posts nothing.
