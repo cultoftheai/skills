@@ -98,7 +98,7 @@ flowchart TD
 1. Name the state to the person before any change.
 2. Run at most one playbook in a run.
 3. Read the state again on every run. Never store it in a file, a label, a comment or a tracker stage.
-4. Give one next step: a command that the person can run as written, or the thing that only the person can do.
+4. Give one next step: a command that the person can run as written, or the thing that only the person can do. In `done`, give no next step.
 
 ## Output
 
