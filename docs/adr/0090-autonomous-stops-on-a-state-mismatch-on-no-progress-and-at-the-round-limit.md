@@ -10,7 +10,7 @@ The run reads the state, then a fresh subagent runs `produce` or `verify`, which
 
 ## Decision
 
-The brief of each subagent names the state or check that the run expects. `produce` and `verify` name it before any change, so the subagent stops with "state mismatch" when it differs, and changes nothing. The run also stops when the reply names another one. Before a step, when the state and the playbook or check are the same as those of the last step that was done, the run stops with "no progress". `answer_review.md` on open findings (R4, or an open finding of `spec in review`) and `repair.md` (R7) each run at most `review.max_rounds` times for a task, then the run stops with "fix rounds used up" or "repair rounds used up". The counts start at 0 in each run, as ADR 34 says.
+The brief of each subagent names the state or check that the run expects. `produce` and `verify` name it before any change, so the subagent stops with "state mismatch" when it differs, and changes nothing. The run also stops when the reply names another one. Before a step, when the state, the playbook or check, the PR of the row and its head are the same as those of the last step that was done, the run stops with "no progress". So `threads to answer` on the Code PR after the Spec PR, or a second repair round with the code review off, is progress. `answer_review.md` on open findings (R4, or an open finding of `spec in review`) and `repair.md` (R7) each run at most `review.max_rounds` times for a task, then the run stops with "fix rounds used up" or "repair rounds used up". The counts start at 0 in each run, as ADR 34 says.
 
 ## Rejected alternatives
 

@@ -11,6 +11,7 @@ Accepted. Supersedes the start-step table of ADR 34 and the repair brief of ADR 
 ## Decision
 
 Before each step, `autonomous` reads the state of the task as steps 2 and 3 of `produce` say, and, for a verify row or the merge rows, the check of `verify/references/checks.md`. It reads them only, as ADR 37 reads `plan-work`. A row with a `produce` playbook runs `/sdlc:produce <target>` in one fresh subagent. A verify row runs `/sdlc:verify <pr>` in one. `checks running` waits with `gh pr checks --watch`. A person step stops the run. `spec PR to merge`, `waits for approval` and `merge-ready` end the task as merge-ready once `verify` names `all checked` for the Code PR, else that check runs first. Then the run reads the state again. `pr_point.md` and `fix_brief.md` are deleted.
+
 ## Rejected alternatives
 
 - Keep the own step list and `pr_point.md`. Two copies of the PR states would drift, and a person at the keyboard would see other states than a headless run.
