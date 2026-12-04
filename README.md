@@ -138,7 +138,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `not planned`: plan-work names the issue other than `task in place`, `story to split`, `story with tasks` or `closed` | none, next: `plan-work` on the issue | same |
 | `story with tasks` | none, next: `produce` on each open task | same |
 | `done`: the issue is closed, or a merged PR closes it | none, no next step | - |
-| An open Code PR closes the task, or is the target | the PR state below | the PR state below |
+| the PR state below: an open Code PR closes the task, or is the target | the playbook of that state | the today command of that state |
 | `no spec` | `write_spec.md` | `to-spec <task>` |
 | `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `verify` `spec.md`, the person approves, or `merge.md` | `review <spr> --playbook feedback`, `review <spr>`, `review <spr> --playbook feedback` or the person answers the finding, the person, `merge-pr <spr>` |
 | `spec ready`: a ready spec and nothing built | `implement_spec.md` | `implement-spec <task>` |

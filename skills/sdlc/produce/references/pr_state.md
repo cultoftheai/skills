@@ -29,7 +29,7 @@ Take the first row that matches.
 | R8 | `no official QA` | The newest comment that starts with `<prefix> [qa]` is not a pass that counts for the head by the same rule, or there is none | verify `official_qa.md` | `/sdlc:qa <pr>` |
 | R9 | `checks running` | A check has the bucket `pending` | none, next: wait for the checks, then `/sdlc:produce <pr>` | same |
 | R10 | `spec PR to merge` | `<spr>` is open | `merge.md` on `<spr>` | `/sdlc:merge-pr <spr>` |
-| R11 | `waits for approval` | Only the `approval` gate fails | none, next: the person approves PR #<pr>. In a solo repository: `merge.md` | same. In a solo repository: `/sdlc:merge-pr <pr>` |
+| R11 | `waits for approval` | Only the `approval` gate fails | none, next: the person approves PR #<pr>. When a reviewer requested changes, that reviewer approves or the review is dismissed. In a solo repository: `merge.md` | same. In a solo repository: `/sdlc:merge-pr <pr>` |
 | R12 | `merge-ready` | All four gates pass | `merge.md` | `/sdlc:merge-pr <pr>` |
 
 - A no-ticket PR skips R6.
