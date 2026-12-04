@@ -11,7 +11,7 @@ State: `spec ready`. The input is the task and its ready spec, as SKILL.md step 
 5. **Units left?** - If the test plan has an item that is not built, go to step 3. If not, go to step 6.
 6. **Local review** - Read `references/local_review.md` and run it. On a stop, go to step 8. When it passes, go to step 7.
 7. **Local QA** - Read `references/local_qa.md` and run it. On a pass, go to step 8. On a fail, apply `root-cause`, commit the fix as one unit, and go to step 6, so the local review and local QA both pass for the new head. On a stop, such as an app that cannot run, go to step 8 with its reason.
-8. **Proven?** - The task is proven when `<work.path>/<task>/self-review.md` has `Status: passed` and its `Verified` commit (its `Reviewed` commit when `Verified` is `no`) is HEAD, and the newest run of `self-qa.md` has `Result: pass` and HEAD as its `Commit`. Otherwise it is not proven; name the reason. Go to SKILL.md step 6.
+8. **Proven?** - The task is proven when `<work.path>/<task>/self-review.md` has `Status` `passed`, or `skipped` while `code` is not in `review.checks`, and its `Verified` commit (its `Reviewed` commit when `Verified` is `no`) is HEAD, and the newest run of `self-qa.md` has `Result: pass` and HEAD as its `Commit`. Otherwise it is not proven; name the reason. Go to SKILL.md step 6.
 
 ## Rules
 

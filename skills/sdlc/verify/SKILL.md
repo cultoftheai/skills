@@ -43,7 +43,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 6. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `specs.delivery` (fallback `pr`), `specs.author` (fallback `produce`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `spec.storage` (default `local`) and `review.prefix` (default `:robot:`). Read `references/checks.md` and `references/threads.md`.
+1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 6. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `specs.delivery` (fallback `pr`), `specs.author` (fallback `produce`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `spec.storage` (default `local`), `review.prefix` (default `:robot:`) and `review.checks` (default `["spec","code"]`). Read `references/checks.md` and `references/threads.md`.
 2. **Read the target** - Take the first line that matches:
    - `--local` with a task number or `-`: a local target. Its folder is `<work.path>/<task>/`, or `<work.path>/fix/` for `-`.
    - A path that ends in `.md`: a spec path. When no file is at that path, it is an invalid target.
