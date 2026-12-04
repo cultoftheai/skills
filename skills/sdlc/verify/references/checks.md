@@ -4,7 +4,7 @@ Read which checks the head commit of the target has, and name the check to run n
 
 ## Read the head
 
-- A spec path: the head is `git rev-parse HEAD`. A spec path keeps no record of a check, so the spec check always runs.
+- A spec path: the head is `git rev-parse HEAD`, or the head of the branch where SKILL.md step 2 found the spec. A spec path keeps no record of a check, so the spec check always runs.
 - A PR: run `git fetch origin pull/<pr>/head`. The head is `headRefOid`. Read the reviews with their commits: `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/reviews --jq '[.[] | {html_url, body, commit_id, submitted_at}]'`. Read the comments with `gh pr view <pr> --json comments`. List all threads with the List command of `threads.md`, without the `select(.isResolved | not)` filter.
 - A local target: the head is `git rev-parse HEAD`. Read `<folder>/self-review.md` when it exists.
 

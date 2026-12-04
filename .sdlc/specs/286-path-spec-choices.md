@@ -19,13 +19,15 @@ Settings contract: §4 of `.sdlc/task/264/DESIGN.md`. #285 writes `specs.deliver
 ## Files
 - `skills/sdlc/produce/SKILL.md` - `specs.author`, no Spec PR with `direct`, row 5 with `person`, the wait-for-merge line.
 - `skills/sdlc/produce/playbooks/implement_spec.md` - commit a hand-written spec first.
-- `skills/sdlc/verify/SKILL.md` - `specs.delivery`, no Spec PR with `direct`.
+- `skills/sdlc/verify/SKILL.md` - `specs.delivery` and `specs.author`, no Spec PR with `direct`, a spec found on `spec/<n>-*` or `<n>-*`.
+- `skills/sdlc/verify/references/checks.md`, `skills/sdlc/verify/playbooks/spec.md` - a spec found on a branch is read at that branch head.
 - `docs/adr/0083-*.md`, `docs/adr/0084-*.md` - the decisions.
 
 ## Test plan
-- Desk run with `specs.delivery: direct`: `produce` on a task with an open Spec PR names no `spec in review` and no Spec PR command; `produce <spr>` and `verify <spr>` are invalid targets; `verify <issue>` takes the spec, not the Spec PR (AC1).
+- Desk run with `specs.delivery: direct`: `produce` on a task with an open Spec PR names no `spec in review` and no Spec PR command; `produce <spr>` and `verify <spr>` are invalid targets; `verify <issue>` takes the spec, also one on `spec/<n>-*`, not the Spec PR (AC1).
 - Desk run with `specs.build_after: merge`: `produce` on a task with an open, reviewed Spec PR names `spec in review`, runs no `implement_spec.md`, and names the merge of the Spec PR (or its approval first) as the next step (AC2).
-- Desk run with `specs.author: person`: `produce` on a task with no spec writes no file and names the spec path and `/sdlc:produce <spec-path>`; that run is `spec ready` and `implement_spec.md` commits the spec first (AC3).
+- Desk run with `specs.author: person`: `produce` on a task with no spec writes no file and names the spec path, with its slug from the issue title, and `/sdlc:produce <spec-path>`; that run is `spec ready` and `implement_spec.md` commits the spec first (AC3).
+- Desk run with `specs.author: person` after that commit: `produce <task>` reads the hand-written spec on the task branch, so it names `spec ready`, `built` or `proven`, never `no spec`; `verify <task>` takes that spec at the branch head (AC3).
 - Create-skill lint holds on `produce` and `verify`; each `references/` and `assets/` path in the changed files exists.
 
 ## Assumptions

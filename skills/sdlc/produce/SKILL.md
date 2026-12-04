@@ -50,6 +50,7 @@ flowchart TD
    - The PRs of the task: `gh pr list --state all --search "<task>" --json number,state,title,body,headRefName,closingIssuesReferences`. Keep each PR that has the task in `closingIssuesReferences`, and each Spec PR whose body has `Spec for #<task>` and whose head branch starts with `spec/<task>-`. With `specs.delivery` `direct`, keep no Spec PR.
    - The merged spec: `<specs.path>/<task>-*.md` on `origin/<default_branch>`, outside `<specs.archive_path>/`, the legacy `<task.path>/<task>/SPEC.md`, or the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`.
    - A spec delivered direct: with `specs.delivery` `direct`, `<specs.path>/<task>-*.md` on a local or `origin` branch `spec/<task>-*`.
+   - A hand-written spec: with `specs.author` `person`, `<specs.path>/<task>-*.md` on a local or `origin` task branch `<task>-*`.
    - On the open Spec PR: its threads (`## List` of `references/threads.md`), its reviews with their `commit_id` (`gh api repos/{owner}/{repo}/pulls/<spr>/reviews`) and its head (`gh pr view <spr> --json headRefOid`).
    - The task branch, its code commits and its evidence, as `references/evidence.md` says.
    - On an open Code PR of the task, or an open Code PR as the target: read `references/pr_state.md` and `references/gates.md`, then read that PR as `## Read the PR` of `references/pr_state.md` says.
@@ -61,7 +62,7 @@ flowchart TD
    | 2 | `story with tasks` | The plan-work state is `story with tasks` | none, next: `/sdlc:produce <task>` for each open task | same |
    | 3 | `done` | The issue is closed, or a merged PR has the task in `closingIssuesReferences` | none, no next step | - |
    | 4 | the state of `references/pr_state.md` | An open PR has the task in `closingIssuesReferences`, or the target is an open Code PR | the playbook of that state | the today command of that state |
-   | 5 | `no spec` | No merged spec, no spec delivered direct, no open Spec PR, and the target is not a spec path | `write_spec.md`. With `specs.author` `person`: none, next: write `<specs.path>/<task>-<slug>.md`, then `/sdlc:produce <specs.path>/<task>-<slug>.md` | `/sdlc:to-spec <task>`. With `specs.author` `person`: as the Playbook column |
+   | 5 | `no spec` | No merged spec, no spec delivered direct, no hand-written spec, no open Spec PR, and the target is not a spec path | `write_spec.md`. With `specs.author` `person`: none, next: write `<specs.path>/<task>-<slug>.md`, where `<slug>` is a short kebab-case name from the issue title, then `/sdlc:produce <specs.path>/<task>-<slug>.md` | `/sdlc:to-spec <task>`. With `specs.author` `person`: as the Playbook column |
    | 6 | `spec in review` | An open Spec PR that is not ready | the sub-step below | the sub-step below |
    | 7 | `spec ready` | A ready spec, and no task branch with code commits | `implement_spec.md` | `/sdlc:implement-spec <task>` |
    | 8 | `built` | A task branch with code commits, and its newest `self-qa.md` run is not a pass that counts for its head | `prove_branch.md` | `/sdlc:implement-spec <task>` |
@@ -69,7 +70,7 @@ flowchart TD
 
    A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". In rows 7 and 8, add `--spec-pr` to the today command when the ready spec is an open Spec PR.
 
-   A spec is ready when it is merged, delivered direct, or given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body.
+   A spec is ready when it is merged, delivered direct, hand-written on the task branch, or given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body.
 
    Sub-step of `spec in review` on the Spec PR `<spr>`, first match:
 
@@ -81,7 +82,7 @@ flowchart TD
    | With `specs.build_after` `merge`, no review with the state `APPROVED` | none, next: the person approves PR #<spr> | same |
    | With `specs.build_after` `merge`, any other case | `merge.md` | `/sdlc:merge-pr <spr>` |
 
-   With `specs.build_after` `merge`, also say that the build waits for the merge of Spec PR #<spr>.
+   In `spec in review`, with `specs.build_after` `merge`, also say that the build waits for the merge of Spec PR #<spr>.
 4. **Anything to run?** - A playbook named in the table runs only when `playbooks/<file>` exists in this skill folder: go to step 5. For "verify `<file>`", give the next step `/sdlc:verify <pr>`, on the PR of that row, when `../verify/playbooks/<file>` exists. In every other case, change nothing in the repository, on the tracker or on a PR, and give the next step: the `none, next:` text of the row, or the command of the Today column. Fill in each `<…>` so the person can run the command as written. Go to step 6.
 5. **Run the playbook** - Read `playbooks/<file>` and run its steps with the target, the task and what step 2 read.
 6. **Report** - Give the report from the Output section.
