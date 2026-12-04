@@ -76,7 +76,7 @@ flowchart TD
 
    A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". A fix in words takes row 9 when the checked-out branch starts with `fix/`, its slug and commit subjects are the same edit, it has commits and no PR, and its newest run of `<work.path>/fix/self-qa.md` is a pass that counts for its head. In every other case it takes row 10.
 
-   A spec is ready when it is merged, delivered direct, hand-written on the task branch, or given as the target path while the task has no open Spec PR. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body, except an inline finding whose newest reply is a `<prefix> declined:` or `<prefix> follow-up:` reply.
+   A spec is ready when it is merged, delivered direct, hand-written on the task branch, or, while the task has no open Spec PR, given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body, except an inline finding whose newest reply is a `<prefix> declined:` or `<prefix> follow-up:` reply.
 
    Sub-step of `spec in review` on the Spec PR `<spr>`, first match:
 
@@ -99,7 +99,7 @@ flowchart TD
 1. Name the state to the person before any change.
 2. Run at most one playbook in a run.
 3. Read the state again on every run. Never store it in a file, a label, a comment or a tracker stage.
-4. Give one next step: a command that the person can run as written, or the thing that only the person can do. In `done`, give no next step.
+4. Give one next step: a command that the person can run as written, or the thing that only the person can do. In `done`, and after `merge.md` merges a Code PR, give no next step.
 
 ## Output
 

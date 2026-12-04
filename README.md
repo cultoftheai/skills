@@ -129,7 +129,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` |
 | `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` |
 
-A spec is ready when it is merged, delivered direct, or given as the path while the task has no open Spec PR. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
+A spec is ready when it is merged, delivered direct, hand-written on the task branch, or, while the task has no open Spec PR, given as the path. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
 
 On an open Code PR, the state comes from the PR, its threads, its checks and the four merge gates. A task, its spec, its Spec PR and its Code PR give the same state. The first that matches wins:
 
