@@ -33,7 +33,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
 
    Until states: `no spec`, `spec in review`, `spec ready`, `built`, `proven`, `threads to answer`, `not reviewed`, `finding without thread`, `findings open`, `fixes to check`, `not documented`, `checks failed`, `no official QA`, `checks running`, `spec PR to merge`, `waits for approval`, `merge-ready`, `done`
 
-   Count fix rounds for `answer_review.md` on `findings open` or on an open finding of `spec in review`, and repair rounds for `repair.md`. When `review.max_rounds` such steps already ran for the task, stop.
+   Count fix rounds for `answer_review.md` on `findings open` or on an open finding of `spec in review`, and repair rounds for `repair.md`. When `review.max_rounds` such steps already ran for the task, stop. At `full`, the local review counts its settle rounds in `self-review.md`, as `## Answers at full` says.
 
    Task loop: take the task sub-issues of the story in sub-issue order, and read `gh issue view <n> --json state,blockedBy` for each. Skip a closed task. Skip a task that an open issue blocks, and log `#<n>: blocked by #<m>; start the run again on the story after #<m> merges`. Run steps 2 to 6 for each task left, with that task as the target and `<ptarget>`, and with an empty log and round counts. A merge-ready PR, a hand-off to verify, `reached` or `past` ends the task, and the loop goes on with the next task. Any other stop ends the run.
 4. **Run the step** - Start one fresh subagent for the step: follow `orchestrator` when it is installed. Else start a subagent with an empty context, not a fork of this session. Never run a playbook or a check in this session. Give it only this brief, filled in:
@@ -86,6 +86,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | --- | --- | --- |
 | `implement_spec.md`, `prove_branch.md` | A choice or decision that the spec does not cover | Take the smallest choice that meets the acceptance criteria. |
 | Local review | Step 4 decide, a fix that needs a choice that the spec does not cover | Take the smallest choice that meets the acceptance criteria. |
+| Local review | A row with the Decision `stop`: at step 4, a row that step 8 adds, or a `stopped` file that step 1 finds not settled | Settle it as a person does, in place of the stop. Set the Decision to `fix`, with the smallest change that meets the acceptance criteria, or to `skip` when no criterion needs the fix. Add `(settled at full, round <n>)` to its Finding cell: `<n>` is 1 more than the highest round in `self-review.md`, else 1. Write the decision down as above. Then go on from step 5 at step 4, else from step 7. Keep `stop` and stop with "settle needs a change beyond the spec: row <row>" when the fix would change the data model or a public contract beyond the spec. Keep `stop` and stop with "fix rounds used up" when the file already has round `review.max_rounds` (fallback 2). |
 | `answer_review.md` | Step 4, confirm the triage | Confirm the triage. A `decline` stays a `decline`, with its reason in the reply. For a `needs-you` thread, take the smallest choice that meets the acceptance criteria: a fix inside the spec, else a decline with its reason. Post the replies and go on. |
 | SKILL.md step 4 | `finding without thread`, or a finding only in the body of the newest `[spec]` review: the person answers the finding | Run `playbooks/answer_review.md` on that finding as on a thread: take the smallest fix that meets the acceptance criteria, commit and push it, and post a PR comment `<prefix> fixed in <sha>` that quotes the finding. Write the decision down as above. When no fix inside the spec meets the criteria, stop and name the finding. |
 | `merge.md` | Step 4, the approval in chat | Yes. Post `<prefix> [approval] unattended run at autonomy.level full` with `gh pr comment <pr> --body "<prefix> [approval] unattended run at autonomy.level full"`, in place of the chat approval line. When a gate still fails, stop with the gate lines. |
@@ -110,7 +111,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | Past | any | The state named comes after the `until` state in the flow order | "past <until>: <state>" - the task |
 | State mismatch | any | The subagent names, or stops on, another state or check than the brief expected | Both names - the target of the step |
 | No progress | any | After a step, the state, the step, the PR and its head are the same as before it, and a verify step ran no new check. At `full`, not a verify step on a merge row that names `all checked` | "no progress" - the PR or task |
-| Fix rounds used up | any | `review.max_rounds` fix rounds ran for the task | "fix rounds used up" - the PR |
+| Fix rounds used up | any | `review.max_rounds` fix rounds ran for the task. At `full`, also a new `stop` row when `self-review.md` already has settle round `review.max_rounds` | "fix rounds used up" - the PR or task |
 | Repair rounds used up | any | `review.max_rounds` repair rounds ran for the task | "repair rounds used up" - the PR |
 | Step stopped | any | The reply gives `result: stop`, or no result | Its cause - its target |
 | Merge-ready | step, full | `spec PR to merge`, `waits for approval` or `merge-ready`, and `/sdlc:verify <pr>` names `all checked`. At `full`, only when the row names no `merge.md` for this repository | "approval and typed `merge` are left to the person" - the PR |
@@ -118,6 +119,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | PR approval or setup | any | A step would post a PR approval review, merge with `--admin` or `--auto`, or run `setup` | Stop before it - the PR |
 | Hand-off to verify | roles | A row whose step is `/sdlc:verify <pr>` | `Hand-off: /sdlc:verify <pr>` - the task. Ends the task, not the run |
 | Not in full_repos | full | The full guard of step 3 does not find the repository in `autonomy.full_repos` | "`full` needs <owner/repo> in `autonomy.full_repos`" - the PR |
+| Stop beyond the spec | full | The local review keeps a `stop` row whose fix would change the data model or a public contract beyond the spec | "settle needs a change beyond the spec: row <row>" with its finding - the task |
 | Merge refused | full | `merge.md` names a failed gate, or `gh pr merge` fails, for example on branch protection | The gate lines or "merge refused: <error>" - the PR |
 
 ## Parallel
