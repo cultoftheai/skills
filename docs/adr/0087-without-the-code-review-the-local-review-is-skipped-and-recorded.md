@@ -10,7 +10,7 @@ The local review of `produce` runs `verify <task> --local` (ADR 51). With `code`
 
 ## Decision
 
-Without `code` in `review.checks`, `references/local_review.md` starts no review and no verify. It writes `self-review.md` with no row, the head as `Reviewed`, `Verified: no` and `Status: skipped`. `implement_spec.md` and `prove_branch.md` take `passed` or `skipped` as a local review that counts.
+Without `code` in `review.checks`, `references/local_review.md` starts no review and no verify. It writes `self-review.md` with no row, the head as `Reviewed`, `Verified: no` and `Status: skipped`. `implement_spec.md` and `prove_branch.md` take `passed`, or `skipped` while `code` is not in `review.checks`, as a local review that counts.
 
 ## Rejected alternatives
 

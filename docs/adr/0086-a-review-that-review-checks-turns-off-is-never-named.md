@@ -12,8 +12,8 @@ Story #270 lets a team choose which reviews run. Setup writes `review.checks`, a
 
 `verify` reads `review.checks` with the fallback `["spec","code"]`. In `verify/references/checks.md`, a turned-off check is left out of the list of the target and its row is skipped:
 
-- Without `spec`, V1 is skipped on a Spec PR and on an issue. A spec path given as the target still gets V1, because the person asked for it by hand.
-- Without `code`, V2, V3, V5 and V6 are skipped. V4 Official QA always stays.
+- Without `spec`, V1 is skipped on a Spec PR and on an issue. A `.md` path typed as the target still gets V1, because the person asked for it by hand.
+- Without `code`, V2, V3, V5 and V6 are skipped. V4 Official QA always stays. Without `code`, V4 runs with no code review, which amends ADR 77.
 
 `produce/references/pr_state.md` skips R2 to R5 without `code`. R1 stays, since a thread to answer comes from a person. The order of the rows does not change.
 
