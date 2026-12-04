@@ -10,7 +10,7 @@ Story #270 lets a team write its specs by hand (`specs.author: person`). Then `p
 
 ## Decision
 
-Row 5 `no spec` runs no playbook with `specs.author` `person`. Its next step is: write `<specs.path>/<task>-<slug>.md`, then `/sdlc:produce <specs.path>/<task>-<slug>.md`. On a spec path target, step 1 of `implement_spec.md` commits the file alone on the task branch (`Add the spec for #<task>`) before any unit, when the branch does not hold it as it is. A commit that changes only `<specs.path>/` is no code commit, so the task stays `spec ready` until the first unit.
+Row 5 `no spec` runs no playbook with `specs.author` `person`. Its next step is: write `<specs.path>/<task>-<slug>.md`, then `/sdlc:produce <specs.path>/<task>-<slug>.md`. On a spec path target, step 1 of `implement_spec.md` commits the file alone on the task branch (`Add the spec for #<task>`) before any unit, when the branch does not hold it as it is. A commit that changes only `<specs.path>/` is no code commit, so the task stays `spec ready` until the first unit. Later runs on the task read the hand-written spec on the task branch `<task>-*` as a ready spec, and `verify <task>` reviews it at that branch head.
 
 ## Rejected alternatives
 
