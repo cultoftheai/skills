@@ -8,7 +8,7 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, produce, to-spec, implement-spec, qa, open-pr, review, document, merge-pr, verify, retro, autonomous | The delivery workflow. |
+| `sdlc` | setup, plan-work, produce, verify, retro, autonomous | The delivery workflow. |
 | `misc` | create-skill, root-cause, research, orchestrator | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
 
 ## Install
@@ -33,33 +33,24 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 
 1. Run `/sdlc:setup` once in each repository. It writes `.sdlc/settings.json`, adds the templates and offers to write the guide files.
 2. Give a raw request to `/sdlc:plan-work`. It writes the story.
-3. Run each next skill directly, for example `/sdlc:review 42`.
+3. Run `/sdlc:produce` on each task, for example `/sdlc:produce 42`. It names the state of the task, runs one step and names the next one. When the next step is a check, run `/sdlc:verify` on the target it names. Run `produce` again until the PR merges.
 
-People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge. These three always stay with the person, and no flag skips them. In a solo-maintainer repository, `merge-pr` asks the maintainer to approve the PR in chat and records that approval on the PR.
+People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge. These three always stay with the person, and no flag skips them. In a solo-maintainer repository, the merge step of `produce` asks the maintainer to approve the PR in chat and records that approval on the PR.
 
 ## Skill order
 
 ```mermaid
 flowchart LR
     setup([setup]) --> planWork[plan-work<br/>stories, tasks]
-    fix([fix, no ticket]) --> implementSpec
+    fix([fix, no ticket]) --> produce
 
     planWork -->|epic| planWork
-    planWork --> toSpec[to-spec<br/>SPEC.md]
-    toSpec --> implementSpec[implement-spec]
-
-    implementSpec --> localreview[review --local<br/>ultra, fresh subagent]
-    localreview -->|fixes| implementSpec
-    localreview -->|clean verify| qa[qa<br/>QA.md]
-    qa -->|fail| implementSpec
-    qa -->|pass| openPr[open-pr<br/>open PR]
-    openPr --> review[review<br/>fresh subagent]
-    review -->|threads to answer| feedback[review --playbook feedback<br/>answer threads]
-    feedback --> review
-    review -->|clean, no ticket| mergePr
-    review -->|clean| document[document<br/>docs + ADR]
-    document --> mergePr[merge-pr<br/>merge]
-    mergePr --> retro[retro]
+    planWork --> produce[produce<br/>spec, build, PR, docs, merge]
+    produce -->|next state| produce
+    produce -->|names a check| verify[verify<br/>spec, code review, QA<br/>fresh subagents]
+    verify -->|findings, failed QA| produce
+    verify -->|all checked| produce
+    produce -->|merged| retro[retro]
     retro -->|next task| planWork
 
     subgraph helpers [Helpers used by other skills]
@@ -75,20 +66,13 @@ flowchart LR
 | --- | --- |
 | `setup` | A repository has no `.sdlc/settings.json`, or the settings must change. |
 | `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
-| `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it. While a state has no playbook, it names the skill of today. |
-| `to-spec` | A task, or a story with no tasks, needs its `SPEC.md`. |
-| `implement-spec` | A task with a merged spec (or, with `--spec-pr`, an open Spec PR), or a fix with no ticket, must be coded. Runs the local review before `qa`. |
-| `qa` | A change must be shown to work on its real surface. Records `QA.md`. |
-| `open-pr` | A proven change needs a PR. |
-| `review` | A PR or a branch before its PR needs a review from a fresh context. Selects the playbook for the target; `code` reviews a code diff, `spec` verifies a spec or a Spec PR, `feedback` answers the review threads of a PR. |
-| `document` | A reviewed PR needs the docs and ADRs updated before merge. |
-| `merge-pr` | An approved PR passes the merge gates and can merge. |
+| `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it: write the spec, build, prove the branch, open the PR, answer the review, repair failed checks, update the docs, or merge. |
 | `verify` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
 | `autonomous` | An approved story or task, its spec file, or an open PR must become a merge-ready PR (one for each unblocked task of a story) with no person at the keyboard. Reads the state that `produce` names and the check that `verify` names, runs each playbook or check in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
-| `research` | `plan-work` or `to-spec` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
-| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `implement-spec` and the fix and repair steps of `autonomous` apply it when it is installed. |
-| `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `implement-spec`, `qa`, `review` and `autonomous` follow it when it is installed. |
+| `research` | `plan-work` or `produce` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
+| `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. `produce` and `autonomous` apply it when it is installed. |
+| `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `produce`, `verify` and `autonomous` follow it when it is installed. |
 | `create-skill` | You want to add a new skill to this repository. |
 
 ### Writing the guides with `setup`
@@ -121,9 +105,9 @@ No key and no answer skips the PR approval, the typed `merge` or Official QA. `r
 | `epic with missing stories`: a `## Stories` line that names no child issue by number, key or whole title | `create_missing_stories.md`: after approval, creates one story for each such line |
 | `epic complete` | none, next: `plan-work` on each story |
 | `story without criteria` | `complete_story.md` |
-| `story with tasks` | none, next: `to-spec` on each task |
+| `story with tasks` | none, next: `produce` on each task |
 | `story to split` | `split_story_into_tasks.md` |
-| `task in place` | none, next: `to-spec` on the task |
+| `task in place` | none, next: `produce` on the task |
 
 The kind comes from `issue.types`. When the type gives no single kind (Linear, an issue with no type, a type that two kinds share), it comes from the body: `## Stories` makes an epic, else `## Problem` a story, else `## Goal` a task.
 
@@ -133,36 +117,36 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 
 `/sdlc:produce <task|spec-path|pr>` takes the number or key of a task, a spec path, or a PR number. It reads where the task stands: the tracker, the plan-work state, the spec, the Spec PR, the task branch, the local proof and the PRs. It names one state and one next step before it changes anything, and runs at most one playbook. It reads the state again on every run and stores it nowhere. The first state that matches wins:
 
-| State | Playbook | Today |
-| --- | --- | --- |
-| `not planned`: plan-work names the issue other than `task in place`, `story to split`, `story with tasks` or `closed` | none, next: `plan-work` on the issue | same |
-| `story with tasks` | none, next: `produce` on each open task | same |
-| `done`: the issue is closed, or a merged PR closes it | none, no next step | - |
-| the PR state below: an open Code PR closes the task, or is the target | the playbook of that state | the today command of that state |
-| `no spec` | `write_spec.md` | `to-spec <task>` |
-| `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `verify` `spec.md`, the person approves, or `merge.md` | `review <spr> --playbook feedback`, `review <spr>`, `review <spr> --playbook feedback` or the person answers the finding, the person, `merge-pr <spr>` |
-| `spec ready`: a ready spec and nothing built | `implement_spec.md` | `implement-spec <task>` |
-| `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` | `implement-spec <task>` |
-| `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` | `open-pr <task>` |
+| State | Playbook |
+| --- | --- |
+| `not planned`: plan-work names the issue other than `task in place`, `story to split`, `story with tasks` or `closed` | none, next: `plan-work` on the issue |
+| `story with tasks` | none, next: `produce` on each open task |
+| `done`: the issue is closed, or a merged PR closes it | none, no next step |
+| the PR state below: an open Code PR closes the task, or is the target | the playbook of that state |
+| `no spec` | `write_spec.md` |
+| `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `verify` `spec.md`, the person approves, or `merge.md` |
+| `spec ready`: a ready spec and nothing built | `implement_spec.md` |
+| `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` |
+| `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` |
 
-A spec is ready when it is merged, delivered direct, or given as the path. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. A playbook runs only when its file exists in `skills/sdlc/produce/playbooks/`. Until then the next step is the command in the Today column, and the run changes nothing. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
+A spec is ready when it is merged, delivered direct, or given as the path. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
 
 On an open Code PR, the state comes from the PR, its threads, its checks and the four merge gates. A task, its spec, its Spec PR and its Code PR give the same state. The first that matches wins:
 
-| State | Playbook | Today |
-| --- | --- | --- |
-| `threads to answer`: a thread with a reply to give, on the Code PR or the Spec PR | `answer_review.md` | `review <pr> --playbook feedback` |
-| `not reviewed`: no code review, or a commit after it that no fix reply names | none, next: `verify` `code_review.md` | `review <pr>` |
-| `finding without thread`: a finding only in a review body | none, next: the person answers it | same |
-| `findings open`: a finding thread with no fix | `answer_review.md` | `autonomous <pr>` |
-| `fixes to check`: a finding thread whose newest reply is a fix reply | none, next: `verify` `recheck.md` | `review <pr> --verify` |
-| `not documented`: `docs.before_merge` is on, no docs commit and no `[docs] none:` comment | `document.md` | `document <task>` |
-| `checks failed`: a failed or cancelled check, or a failed Official QA for the head | `repair.md` | `autonomous <pr>` |
-| `no official QA`: no Official QA pass for the head | none, next: `verify` `official_qa.md` | `qa <pr>` |
-| `checks running`: a check is pending | none, next: wait, then `produce <pr>` | same |
-| `spec PR to merge`: the Spec PR of the task is open | `merge.md` on the Spec PR | `merge-pr <spr>` |
-| `waits for approval`: only the approval gate fails | none, next: the person approves the PR | same |
-| `merge-ready`: all four gates pass | `merge.md` | `merge-pr <pr>` |
+| State | Playbook |
+| --- | --- |
+| `threads to answer`: a thread with a reply to give, on the Code PR or the Spec PR | `answer_review.md` |
+| `not reviewed`: no code review, or a commit after it that no fix reply names | none, next: `verify` `code_review.md` |
+| `finding without thread`: a finding only in a review body | none, next: the person answers it |
+| `findings open`: a finding thread with no fix | `answer_review.md` |
+| `fixes to check`: a finding thread whose newest reply is a fix reply | none, next: `verify` `recheck.md` |
+| `not documented`: `docs.before_merge` is on, no docs commit and no `[docs] none:` comment | `document.md` |
+| `checks failed`: a failed or cancelled check, or a failed Official QA for the head | `repair.md` |
+| `no official QA`: no Official QA pass for the head | none, next: `verify` `official_qa.md` |
+| `checks running`: a check is pending | none, next: wait, then `produce <pr>` |
+| `spec PR to merge`: the Spec PR of the task is open | `merge.md` on the Spec PR |
+| `waits for approval`: only the approval gate fails | none, next: the person approves the PR |
+| `merge-ready`: all four gates pass | `merge.md` |
 
 A no-ticket PR skips `not documented`. A PR of another author is not refused.
 
@@ -179,19 +163,7 @@ A no-ticket PR skips `not documented`. A PR of another author is not refused.
 | `local fix check`, `local review` | `--local`, from the state of `self-review.md`. Posts nothing. |
 | `all checked` | None of these. Runs nothing and posts nothing. |
 
-Each check runs in subagents with a fresh context that get only paths and SHAs. `verify` never commits, pushes, edits a file, resolves a thread, opens an issue, approves or requests changes. The checks are plain files in `skills/sdlc/verify/playbooks/`. Until a check has its playbook there, `verify` runs nothing and names the `review` or `qa` command that runs it today.
-
-### Reviewing with `review`
-
-`/sdlc:review <pr | task | spec-path | -> [--playbook code|spec|feedback] [--level ultra|high] [--local] [--verify]` selects one playbook for the target and runs it. With `--playbook`, it runs that playbook when the target fits it, and stops with a message when it does not. Without it, the first row that matches wins:
-
-| Target | Playbook |
-| --- | --- |
-| Without `--local` and `--verify`, a PR of the `gh` user with a review thread to answer (its last comment is from someone else), or any PR with `--playbook feedback` | `feedback.md`: triages each thread to answer, applies the accepted changes as commits, verifies them (`qa --local` on a Code PR), replies on every thread, resolves the fixed threads when `review.resolve` is `author`, and asks for re-review once. It writes the triage log to `review-triage.md` in the work folder and never commits it. It is the only playbook that commits, pushes, opens an issue or resolves a thread. |
-| A spec file path, or without `--local` a Spec PR (every changed path under the specs folder, and one of them, outside its archive folder, adds lines) or an issue that has a spec | `spec.md`: verifies the spec in one fresh verifier subagent against the five spec questions and every cited path, symbol and seam, and posts one comment review on a Spec PR. It never commits, opens an issue or resolves a thread. |
-| A PR, or with `--local` a task or `-` for a no-ticket fix | `code.md`: reviews the code diff in fresh reviewer subagents and posts one comment review on a PR. It never commits, opens an issue or resolves a thread. |
-
-The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no frontmatter and no slash command, and are not skills.
+Each check runs in subagents with a fresh context that get only paths and SHAs. `verify` never commits, pushes, edits a file, resolves a thread, opens an issue, approves or requests changes. The checks are plain files in `skills/sdlc/verify/playbooks/`.
 
 ## Renamed skills
 
@@ -201,25 +173,42 @@ The playbooks are plain files in `skills/sdlc/review/playbooks/`. They have no f
 | `slice` | `plan-work` |
 | `to-ticket` | `plan-work` |
 | `to-tasks` | `plan-work` |
-| `verify-spec` | `review` |
-| `handle-review` | `review --playbook feedback` |
-| `shape` | `to-spec` |
-| `build` | `implement-spec` |
-| `prove` | `qa` |
-| `submit` | `open-pr` |
-| `ship` | `merge-pr` |
+| `to-spec` | `produce` |
+| `shape` | `produce` |
+| `implement-spec` | `produce` |
+| `build` | `produce` |
+| `open-pr` | `produce` |
+| `submit` | `produce` |
+| `document` | `produce` |
+| `merge-pr` | `produce` |
+| `ship` | `produce` |
+| `handle-review` | `produce` |
+| `review` | `verify`, and `produce` to answer review threads |
+| `verify-spec` | `verify` |
+| `qa` | `verify`, and `produce` for local self-QA |
+| `prove` | `verify`, and `produce` for local self-QA |
 
 `plan-work` also starts on the phrases that started `to-ticket` and `to-tasks`, such as "ticket this", "write a user story", "split the story into tasks" and "break this down".
 
-`verify-spec` is now the `spec` playbook of `review`: run `/sdlc:review <spec-path | spec-pr | issue>`. To verify a spec locally, give its path, as `/sdlc:review <task> --local` reviews the code of the branch.
+`produce` starts on the phrases that started `to-spec`, `implement-spec`, `open-pr`, `document` and `merge-pr`, such as "spec this task", "implement the spec", "open the PR", "document this task" and "merge the PR". It also starts on the phrases that asked `review` to answer threads, such as "address PR comments". `verify` starts on the phrases that asked `review` or `qa` for a check, such as "review this PR", "verify this spec" and "QA the PR". No old command stays as an alias.
 
-`handle-review` is now the `feedback` playbook of `review`: run `/sdlc:review <pr> --playbook feedback`. It works as `handle-review` did, for any `gh` user, and changes nothing on a PR with no thread to answer. Without `--playbook`, `/sdlc:review <pr>` selects `feedback` only on your own PR with threads to answer, and otherwise reviews the PR.
+You no longer pick the step. `/sdlc:produce <task>` reads where the task stands and runs the step that comes next. `/sdlc:verify <target>` reads which checks the head has and runs the one still missing.
+
+| Old form | Run now |
+| --- | --- |
+| `implement-spec <task> --spec-pr` | `/sdlc:produce <task>`. With `specs.build_after` `review`, the default, an open Spec PR with a `[spec]` review for its head and nothing to answer is a ready spec, and `produce` builds on it. |
+| `review <task> --local` | `/sdlc:verify <task> --local`, or `/sdlc:verify - --local` for a no-ticket fix. `produce` runs it in the local review of each build. |
+| `review <pr> --verify` | `/sdlc:verify <pr>`. It runs the fix check when each commit after the code review is named in a fix reply. For a branch, `/sdlc:verify <task> --local` runs the local fix check when `self-review.md` has a fixed row to check. |
+| `review <pr> --level ultra` or `--level high` | `/sdlc:verify <pr>`. The code review always runs all three axes. It has no level. |
+| `review <target> --playbook code` or `--playbook spec` | `/sdlc:verify <target>`. It picks the code review or the spec review from the target. |
+| `review <pr> --playbook feedback` | `/sdlc:produce <pr>`. It answers the threads when the PR, or the Spec PR of its task, has a thread to answer. |
+| `qa <task> --local` | `/sdlc:produce <task>`. It runs local self-QA after each build, and again on a `built` branch. Official QA of a PR is `/sdlc:verify <pr>`. |
 
 `root-cause` moved from `sdlc` to `misc`, so it is now `/misc:root-cause`. Install `misc` to keep it.
 
-`research` moved from `sdlc` to `misc`, so it is now `/misc:research`. Install `misc` to keep it. `to-spec` runs without it.
+`research` moved from `sdlc` to `misc`, so it is now `/misc:research`. Install `misc` to keep it. `produce` runs without it.
 
-`orchestrator` moved from `sdlc` to `misc`, so it is now `/misc:orchestrator`. Install `misc` to keep it. `implement-spec`, `qa` and `review` run without it.
+`orchestrator` moved from `sdlc` to `misc`, so it is now `/misc:orchestrator`. Install `misc` to keep it. `produce` and `verify` run without it.
 
 Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working.
 
