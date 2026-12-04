@@ -45,7 +45,7 @@ Keep a log: each check named with the head, the check that ran, its result and i
 5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another check than the brief expected, stop. When the result is `fail`, stop. Add the check, its result and its link to the log. A target that SKILL.md step 2 reads as a spec path keeps no record of a check, so after its spec review the run ends with that result. Else name the checks again as step 2 says. When the check and the head are the same as before step 4, stop with "no progress".
 6. **Go on** - Go to step 3.
 
-Never post a PR approval or an `[approval]` comment, never type `merge`, never run the `merge.md` playbook of `produce`, and never run `setup`. Change no file, commit, PR or issue in this session: the subagents make every change. Ask the person nothing: answer from `## Answers`, or stop.
+Never post a PR approval or an `[approval]` comment, never type `merge`, never run the `merge.md` playbook of `produce`, and never run `setup`. Change no file, commit, PR or issue in this session: the subagents make every change. Ask the person nothing: answer from `## Answers`, and at `full` first from `## Answers at full`, or stop.
 
 ## Answers
 
@@ -85,4 +85,4 @@ Yes: each check reads only its target and posts only on that PR, so several targ
 
 For each target: the head, the log in order with each check, its result and its link, and how the run ended: `all checked`, a failed check with `/sdlc:produce <target>` as the next step, or another stop with its cause and target.
 
-End the report with one line, for all targets together: `Hand-off: /sdlc:produce <target> …`, with each target that a check failed on, and each target at `all checked` when the run ran a check on it or the level is `full`. Else `Hand-off: none`.
+End the report with one line, for all targets together: `Hand-off: /sdlc:produce <target> …`, with each target that a check failed on, and each target at `all checked` when the run ran a check on it or the level is `full`. Else `Hand-off: none`. When a target is at `all checked` and gets no hand-off, add the line `next: the person approves and merges with /sdlc:produce <target>` above it.

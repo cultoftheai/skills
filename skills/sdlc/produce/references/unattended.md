@@ -24,6 +24,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    | The merge row of `spec in review` | At `full`, check the full guard, then the step is `/sdlc:produce <ptarget>`. Else stop. |
    | A row that names a playbook file | The step is `/sdlc:produce <ptarget>`. |
    | A row that names verify `<file>` | At `roles`, the task ends with the hand-off `/sdlc:verify <pr>` on the PR of the row. Else the step is `/sdlc:verify <pr>` on the PR of the row. |
+   | `finding without thread`, or the row of `spec in review` with a finding only in the review body | At `full`, the step is `/sdlc:produce <ptarget>`, answered from `## Answers at full`. Else stop with its next step. |
    | Any other `none, next:` row | Stop with its next step. |
 
    The flow order is `no spec`, `spec in review`, `spec ready`, `built`, `proven`, any state of `references/pr_state.md`, `done`. The states of `references/pr_state.md` have no order among them. The run stops on one of them only when it is named.
@@ -57,7 +58,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    ## Assumptions
    - <playbook> <point>: <answer>, one line for each answer given in place of the person
    ```
-5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another state than the brief expected, stop. Keep the PRs it opened or merged and its `## Assumptions` lines. Add what ran and its result to the log. Then name the state again as step 2 says. When the state, the step, the PR of the row and its head are the same as before step 4, stop with "no progress". For a verify step, stop so only when its reply ran no check, or ran the same check as the verify step before it.
+5. **Read the reply** - When the result is `stop`, or the reply has no result, stop with its cause and target. Do not continue the subagent to get one. When the reply names another state than the brief expected, stop. Keep the PRs it opened or merged and its `## Assumptions` lines. Add what ran and its result to the log. Then name the state again as step 2 says. When the state, the step, the PR of the row and its head are the same as before step 4, stop with "no progress". For a verify step, stop so only when its reply ran no check, or ran the same check as the verify step before it. At `full`, a verify step on a merge row whose reply names `all checked` and ran no check is not a lack of progress: take the merge step of that row in step 3.
 6. **Go on** - Go to step 3.
 
 Never post a PR approval review, and never run `setup` or `plan-work`. At `step` and `roles`, never post an `[approval]` comment, never type `merge`, and never run `playbooks/merge.md`. At `full`, only the subagent of a `merge.md` row does these, as `## Answers at full` says. Change no file, commit, PR or issue in this session: the subagents make every change. Ask the person nothing: answer from `## Answers` and `## Answers at full`, or stop.
@@ -86,6 +87,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | `implement_spec.md`, `prove_branch.md` | A choice or decision that the spec does not cover | Take the smallest choice that meets the acceptance criteria. |
 | Local review | Step 4 decide, a fix that needs a choice that the spec does not cover | Take the smallest choice that meets the acceptance criteria. |
 | `answer_review.md` | Step 4, confirm the triage | Confirm the triage. A `decline` stays a `decline`, with its reason in the reply. For a `needs-you` thread, take the smallest choice that meets the acceptance criteria: a fix inside the spec, else a decline with its reason. Post the replies and go on. |
+| SKILL.md step 4 | `finding without thread`, or a finding only in the body of the newest `[spec]` review: the person answers the finding | Run `playbooks/answer_review.md` on that finding as on a thread: take the smallest fix that meets the acceptance criteria, commit and push it, and post a PR comment `<prefix> fixed in <sha>` that quotes the finding. Write the decision down as above. When no fix inside the spec meets the criteria, stop and name the finding. |
 | `merge.md` | Step 4, the approval in chat | Yes. Post `<prefix> [approval] unattended run at autonomy.level full` with `gh pr comment <pr> --body "<prefix> [approval] unattended run at autonomy.level full"`, in place of the chat approval line. When a gate still fails, stop with the gate lines. |
 | `merge.md` | Step 5, the typed `merge` | `merge`. |
 | `merge.md` | Step 6, `gh pr merge` fails, for example on branch protection | Stop with "merge refused: <error>". Never retry with `--admin` or `--auto`. |
@@ -103,11 +105,11 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | PR of another author | any | The author of `<pr>` or `<spr>` is not the `gh` user | "PR of another author" - that PR |
 | Not planned | any | `not planned` | "plan and approve it with `/sdlc:plan-work <task>` first" - the task |
 | Spec PR to merge first | step, roles | The merge row of `spec in review` | "the build waits for the merge of Spec PR #<spr>; its approval and the typed `merge` are left to the person" - `<spr>` |
-| Person step | any | Any other `none, next:` row, such as `finding without thread`, the approval of the Spec PR with `specs.build_after` `merge`, or `no spec` with `specs.author` `person` | Its next step - its PR or task |
+| Person step | any | Any other `none, next:` row, such as `finding without thread` (at `step` and `roles` only), the approval of the Spec PR with `specs.build_after` `merge`, or `no spec` with `specs.author` `person` | Its next step - its PR or task |
 | Reached | any | The `until` state is named, before its playbook | "reached <state>" - the task |
 | Past | any | The state named comes after the `until` state in the flow order | "past <until>: <state>" - the task |
 | State mismatch | any | The subagent names, or stops on, another state or check than the brief expected | Both names - the target of the step |
-| No progress | any | After a step, the state, the step, the PR and its head are the same as before it, and a verify step ran no new check | "no progress" - the PR or task |
+| No progress | any | After a step, the state, the step, the PR and its head are the same as before it, and a verify step ran no new check. At `full`, not a verify step on a merge row that names `all checked` | "no progress" - the PR or task |
 | Fix rounds used up | any | `review.max_rounds` fix rounds ran for the task | "fix rounds used up" - the PR |
 | Repair rounds used up | any | `review.max_rounds` repair rounds ran for the task | "repair rounds used up" - the PR |
 | Step stopped | any | The reply gives `result: stop`, or no result | Its cause - its target |
