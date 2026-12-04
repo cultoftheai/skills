@@ -1,5 +1,5 @@
 ---
-name: verify
+name: qa
 description: Use when a spec, a branch before its PR or a pull request needs an independent check from a fresh context, and you do not want to choose the check. Reads which checks the head commit already has, names them, and runs the one check still missing - spec review, fix check, code review or Official QA, or the local review of a branch with --local. Each check runs in fresh subagents that get only paths and SHAs. Changes nothing in the repository; on a PR it only adds its own review or comment. Triggers - verify this, run the spec check, verify the PR, verify the branch, which checks are missing, run the next check, review this PR, review the diff, review the branch, verify this spec, check this spec PR, review this spec, verify the fixes, QA the PR, run QA, check it works. Not for fixing findings, answering review threads or local self-QA.
 argument-hint: "<spec-path | pr | issue | task --local | - --local>"
 ---
