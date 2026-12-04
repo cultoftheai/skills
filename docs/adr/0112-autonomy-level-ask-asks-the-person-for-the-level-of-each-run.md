@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Amends ADR 103 where it makes `step` the default answer of group 8, and ADR 105 where it lists the values of `autonomy.level`.
+Accepted. Amends ADR 103 where it makes `step` the default answer of group 8, ADR 104 where it asks `autonomy.full_repos` only for `full`, and ADR 105 where it lists the values of `autonomy.level`.
 
 ## Context
 
