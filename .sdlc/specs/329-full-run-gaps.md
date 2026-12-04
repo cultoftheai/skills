@@ -4,8 +4,8 @@ Task: #329. Story: #317.
 Shared contract: the autonomy contract of story #317 (§2: at `full` the run decides open questions and merges with no person). Found on scratch task #2, PR jakubtobiasz/sdlc-autonomous-scratch#7. Written against `main` at f40b2b5.
 
 ## Data shape
-- Cleanup PR: the open PR `sdlc/<issue>-cleanup` of each issue that the merged Code PR closes, as `references/after_merge.md` opens or finds it. At `full`, step 6 of `merge.md` then merges it, after the full guard, when the `gh` user wrote it, each file is under `<specs.path>/` or `<task.path>/`, and its checks pass. It posts the `[approval]` comment first. Else the run stops with "cleanup PR #<n> not merged: <cause>".
-- Nit thread: an unresolved thread of a `nit` finding of the newest full review, or of a newer `[verify]` review, with no reply after the finding. At `full`, step 2 of `answer_review.md` keeps it. Step 3 gives it `fix` when the fix changes only files of `gh pr diff <pr> --name-only`, else `decline` with the reason. Step 7 replies to it.
+- Cleanup PR: the open PR `sdlc/<issue>-cleanup` of each issue that the merged Code PR closes, as `references/after_merge.md` opens or finds it. At `full`, step 6 of `merge.md` then merges it, after the full guard, when the `gh` user wrote it, each file is under `<specs.path>/` or `<task.path>/`, and its checks pass. It waits up to 2 minutes for checks to be reported, and takes `no checks reported` only when the base has no workflow file. It posts the `[approval]` comment first. Else the run stops with "cleanup PR #<n> not merged: <cause>".
+- Nit thread: an unresolved thread of a `nit` finding of the newest full review, or of a newer `[verify]` review, with no reply after the finding. At `full`, step 2 of `answer_review.md` keeps it. Step 3 gives it `fix` when the fix changes only files of `gh pr diff <pr> --name-only`, else `decline` with the reason. Step 7 replies to it. At `full`, step 3 of the run also takes a step on each later state (`not documented` to `merge-ready`, not `checks running`) where a finding thread of any severity has no reply: `/sdlc:produce <pr>` runs `answer_review.md` in place of the state's playbook. It counts as a fix round, so a review with only nits gets replies too.
 - Confirmed thread: an unresolved thread whose newest `<prefix> [verify]` reply starts with `<prefix> [verify] fixed:`. At `full` with `review.resolve` `reviewer`, step 3 of `merge.md` first resolves each one as `## Resolve` of `references/threads.md` says, for the reviewer.
 - Local review line: `references/evidence.md` counts the `Verified` commit of `self-review.md` (its `Reviewed` commit when `Verified` is `no`), as step 2 of `prove_branch.md` reads it. `open_pr.md` step 4 follows it.
 
@@ -27,7 +27,6 @@ Shared contract: the autonomy contract of story #317 (§2: at `full` the run dec
 - Lint of `create-skill` on `produce`, every named path exists, `claude plugin validate skills/sdlc`, desk run on an issue of this repo.
 
 ## Assumptions
-- A review with only nit findings starts no `answer_review.md`, as today. Its nit threads get a reply only when a `blocking` or `should-fix` thread starts the playbook. The issue names `answer_review.md`.
 - The fix check of `qa` does not check a nit fix, as today.
 
 ## Open questions

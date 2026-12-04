@@ -10,7 +10,7 @@ The first `full` run on scratch task #2 merged Code PR #7 but left four gaps. Cl
 
 ## Decision
 
-`produce/references/unattended.md` gets three `## Answers at full` rows and one hard stop. After `merge.md` merges a Code PR, its subagent merges each cleanup PR of step 6: after the full guard, when the `gh` user wrote it, each file is under `<specs.path>/` or `<task.path>/`, and its checks pass. It posts the `[approval]` comment first. Else the run stops with "cleanup PR #<n> not merged: <cause>". At step 2 of `answer_review.md`, the run also keeps each nit thread with no reply. It fixes the nit when the fix stays inside the files of the PR, else it declines it with a reply. With `review.resolve` `reviewer`, step 3 of `merge.md` first resolves each thread whose newest `[verify]` reply is `fixed`, for the reviewer. `qa` still resolves nothing. `references/evidence.md` counts the `Verified` commit of `self-review.md`, its `Reviewed` commit when `Verified` is `no`, as `prove_branch.md` already does. This last change holds at every level.
+`produce/references/unattended.md` gets three `## Answers at full` rows and one hard stop. After `merge.md` merges a Code PR, its subagent merges each cleanup PR of step 6: after the full guard, when the `gh` user wrote it, each file is under `<specs.path>/` or `<task.path>/`, and its checks pass. It posts the `[approval]` comment first. Else the run stops with "cleanup PR #<n> not merged: <cause>". At step 2 of `answer_review.md`, the run also keeps each nit thread with no reply. It fixes the nit when the fix stays inside the files of the PR, else it declines it with a reply. Before `not documented` and every later state up to the merge, a finding thread of any severity with no reply makes the run take one `answer_review.md` step, counted as a fix round, so a review with only nits gets replies too. Before it merges a cleanup PR, the run waits up to 2 minutes for checks to be reported. With `review.resolve` `reviewer`, step 3 of `merge.md` first resolves each thread whose newest `[verify]` reply is `fixed`, for the reviewer. `qa` still resolves nothing. `references/evidence.md` counts the `Verified` commit of `self-review.md`, its `Reviewed` commit when `Verified` is `no`, as `prove_branch.md` already does. This last change holds at every level.
 
 ## Rejected alternatives
 
@@ -25,6 +25,5 @@ The first `full` run on scratch task #2 merged Code PR #7 but left four gaps. Cl
 ## Consequences
 
 - A `full` run ends with the cleanup PR merged, every finding thread answered, and each confirmed thread resolved.
-- A review with only nit findings starts no `answer_review.md`, so its nit threads still get no reply.
 - The fix check of `qa` does not check a nit fix.
 - At `step` and `roles` the cleanup PR, the nit threads and the resolve stay with the person.
