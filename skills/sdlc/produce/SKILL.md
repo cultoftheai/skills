@@ -85,7 +85,7 @@ flowchart TD
    | A thread with `needs_reply` | `answer_review.md` |
    | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | verify `spec.md` |
    | An open finding | `answer_review.md` |
-   | With `specs.build_after` `merge`, no review with the state `APPROVED` | none, next: the person approves PR #<spr> |
+   | With `specs.build_after` `merge`, no review with the state `APPROVED`, and the repository is not solo by the `approval` gate of `references/gates.md` | none, next: the person approves PR #<spr> |
    | With `specs.build_after` `merge`, any other case | `merge.md` |
 
    In `spec in review`, with `specs.build_after` `merge`, also say that the build waits for the merge of Spec PR #<spr>.
