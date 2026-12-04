@@ -8,8 +8,8 @@ GitHub issues (or Jira or Linear) hold the record of the work. A fix that change
 
 | Plugin | Skills | Purpose |
 | --- | --- | --- |
-| `sdlc` | setup, plan-work, produce, verify, retro, autonomous | The delivery workflow. |
-| `misc` | create-skill, root-cause, research, orchestrator | General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository. |
+| `sdlc` | setup, plan-work, produce, verify, retro | The delivery workflow. |
+| `misc` | create-skill, root-cause, research, orchestrator, autonomous | General skills that also work outside the delivery workflow, skills for writing skills in the house format of this repository, and an activator that runs a skill with no person at the keyboard. |
 
 ## Install
 
@@ -69,7 +69,7 @@ flowchart LR
 | `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it: write the spec, build, prove the branch, open the PR, answer the review, repair failed checks, update the docs, or merge. |
 | `verify` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. |
-| `autonomous` | An approved story or task, its spec file, or an open PR must become a merge-ready PR (one for each unblocked task of a story) with no person at the keyboard. Reads the state that `produce` names and the check that `verify` names, runs each playbook or check in its own fresh subagent, answers their questions from fixed unattended rules, and stops on a decision a person must make. It never approves or merges. Only a person starts it. |
+| `autonomous` | A skill must run with no person at the keyboard, on one target or a pasted list: `plan-work` from a description to tasks ready to pick, `produce` to the specs or to merge-ready PRs, `verify` to every check. Ships in `misc`. Follows the `references/unattended.md` of the skill in fresh subagents, and stops at its hard stops or at the `--until` state. It never approves or merges. Only a person starts it. |
 | `research` | `plan-work` or `produce` needs a fact from outside the code. Ships in `misc` and runs without `.sdlc/settings.json`. |
 | `root-cause` | Something breaks and you are about to fix it. Ships in `misc`. The build, fix, `answer_review.md` and `repair.md` playbooks of `produce` apply it when it is installed. |
 | `orchestrator` | A skill hands work to a subagent. Ships in `misc`. `produce`, `verify` and `autonomous` follow it when it is installed. |
@@ -165,6 +165,24 @@ A no-ticket PR skips `not documented`. A PR of another author is not refused.
 
 Each check runs in subagents with a fresh context that get only paths and SHAs. `verify` never commits, pushes, edits a file, resolves a thread, opens an issue, approves or requests changes. The checks are plain files in `skills/sdlc/verify/playbooks/`.
 
+### Running unattended with `autonomous`
+
+`/misc:autonomous <plugin:skill> <targets> [--until <state>]` runs a skill with no person at the keyboard. It works for each skill that ships `references/unattended.md`: `plan-work`, `produce` and `verify`. That file holds the loop, the answers the run gives in place of the person, the hard stops and the parallel rule. `autonomous` only follows it, and knows no state of its own. For another skill it says "`<skill>` has no unattended mode" and changes nothing.
+
+- Targets are issue numbers, keys, URLs, spec paths or PR numbers, separated by spaces, commas or new lines, or one quoted description. A pasted list works.
+- `--until <state>` stops each target when the skill names that state, before its playbook runs. A state that the skill does not name is refused before any change.
+- Targets run at the same time only when the unattended file of the skill allows it.
+- The report has one section for each target, then `## Assumptions` and `## Stops`.
+- No run approves a PR, types `merge`, runs `merge.md` or runs `setup`. Only a person starts `autonomous`.
+
+| Recipe | Run |
+| --- | --- |
+| A broad description to tasks ready to pick | `/misc:autonomous sdlc:plan-work "<description>"` |
+| The specs of a pasted list of tasks | `/misc:autonomous sdlc:produce 101 102 103 --until "spec ready"`. Use `--until "spec in review"` when the team merges Spec PRs by hand. |
+| A raw pasted text to specs | First the `plan-work` recipe, then the spec recipe on the tasks it reports. |
+| A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>` |
+| Every missing check of a PR | `/misc:autonomous sdlc:verify <pr>` |
+
 ## Renamed skills
 
 | Old name | New name |
@@ -187,6 +205,7 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 | `verify-spec` | `verify` |
 | `qa` | `verify`, and `produce` for local self-QA |
 | `prove` | `verify`, and `produce` for local self-QA |
+| `/sdlc:autonomous` | `/misc:autonomous` |
 
 `plan-work` also starts on the phrases that started `to-ticket` and `to-tasks`, such as "ticket this", "write a user story", "split the story into tasks" and "break this down".
 
@@ -209,6 +228,8 @@ You no longer pick the step. `/sdlc:produce <task>` reads where the task stands 
 `research` moved from `sdlc` to `misc`, so it is now `/misc:research`. Install `misc` to keep it. `produce` runs without it.
 
 `orchestrator` moved from `sdlc` to `misc`, so it is now `/misc:orchestrator`. Install `misc` to keep it. `produce` and `verify` run without it.
+
+`autonomous` moved from `sdlc` to `misc`, so it is now `/misc:autonomous`. Install `misc` to keep it. It takes the skill to run first: `/sdlc:autonomous 42` is now `/misc:autonomous sdlc:produce 42`.
 
 Existing repositories must run `/sdlc:setup` again, and delete `.sdlc/scripts/` and `.github/workflows/sdlc-on-merge.yml`. Issues already in flight keep working.
 

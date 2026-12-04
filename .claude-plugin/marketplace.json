@@ -15,7 +15,7 @@
     {
       "name": "misc",
       "source": "./skills/misc",
-      "description": "General skills that also work outside the delivery workflow, and skills for writing skills in the house format of this repository.",
+      "description": "General skills that also work outside the delivery workflow, skills for writing skills in the house format of this repository, and an activator that runs a skill with no person at the keyboard.",
       "category": "development"
     }
   ]
