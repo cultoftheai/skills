@@ -42,7 +42,7 @@ flowchart TD
 2. **Can continue?** - If there is no Git repo, go to step 7 and name the cause. If not, go to step 3.
 3. **Read the state** - Read `references/files.md` and `playbooks/configure_settings.md`. Record:
    - The settings: no file, or each key as kept, missing, invalid or unknown, as `## Check the settings` of `playbooks/configure_settings.md` says.
-   - The templates: each file in `<skill>/assets/templates/` of the skills next to this one, present or missing in `.sdlc/templates/`. The `specs.path`, `specs.archive_path` and `work.path` folders, present or missing.
+   - The templates: each file in `<skill>/assets/templates/` of the skills next to this one, and of `retro` in the `misc` plugin when it is installed, present or missing in `.sdlc/templates/`. The `specs.path`, `specs.archive_path` and `work.path` folders, present or missing.
    - Each helper file of `references/files.md`: its path, whether its offer condition matches, and its status.
 
    With the `file` arg, find its kind in `references/files.md` by kind or by path. If no kind matches, say so and go to step 7.
