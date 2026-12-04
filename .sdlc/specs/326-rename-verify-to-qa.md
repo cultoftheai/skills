@@ -28,7 +28,7 @@ The checking skill takes the factory name of `plan-work` and `produce`: `/sdlc:v
 - Lint of `create-skill` on `qa` and `produce`, every named path exists, desk run of `/sdlc:qa` on a real PR of this repo.
 
 ## Assumptions
-- These stay because they are not the skill name: the verb "verify" in prose and step names ("Verify findings"), `verify_brief.md` and its verifier, `git rev-parse --verify`, the trigger phrases "verify this" and "verify the PR" in the description, and the old forms `review <pr> --verify` and `verify-spec` in the README.
+- These stay because they are not the skill name: the verb "verify" in prose and step names ("Verify findings"), `verify_brief.md` and its verifier, the step "Verify" of the local review and its run "a verify", `git rev-parse --verify`, the trigger phrases "verify this" and "verify the PR" in the description, and the old forms `review <pr> --verify` and `verify-spec` in the README.
 - The specs of merged tasks in `.sdlc/specs/` (311 to 324) keep the old name, as archived specs do: they record what was built.
 
 ## Open questions
