@@ -58,7 +58,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 10. Never run `setup`. If `issue.tracker` is not `github`, stop with the cause "autonomous runs only on GitHub issues" and go to step 10. Read the settings that step 1 of `../produce/SKILL.md` reads, with its fallbacks, and `review.max_rounds` (fallback 2). Read `references/unattended.md`. Its overrides hold for the whole run, also for the reads of steps 4 and 9.
+1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 10. Never run `setup`. If `issue.tracker` is not `github`, stop with the cause "autonomous runs only on GitHub issues" and go to step 10. Read the settings that step 1 of `../produce/SKILL.md` reads, with its fallbacks, and `review.max_rounds` (fallback 2). Read `references/unattended.md`.
 2. **Read the target** - Take the first match:
    - A path that ends in `.md`: the task is the leading `<n>-` of the file name. A name with no such prefix, or no file at the path, stops the run with the cause "no spec at <path>". `<ptarget>` is the path.
    - A number that `gh pr view <target> --json number,state,author,files,body,closingIssuesReferences` finds: a PR that is not open stops with "PR <target> is not open". A Spec PR, as step 2 of `../produce/SKILL.md` tests it, stands for the task in its `Spec for #<n>` line. A Code PR must close exactly one issue and have the `gh` user (`gh api user --jq .login`) as author. Otherwise stop with "the PR closes no task", "the PR closes more than one task" or "PR of another author". The task is the one issue it closes.

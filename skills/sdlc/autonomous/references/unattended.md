@@ -12,11 +12,3 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 | `answer_review.md` | Step 4, confirm the triage | Confirm the triage. A `decline` becomes `needs-you`, except the `decline` of step 3 for a finding on the spec file of the open Spec PR. Change no file for a `needs-you` thread. When a thread is `needs-you`, post the replies, then stop and name each such thread. |
 | `merge.md` | Step 4, the approval in chat, and step 5, the typed `merge` | Never answer. The run never starts `merge.md`. If it starts, stop before its step 4 with the cause "approval and typed `merge` are left to the person". |
 | any | Any other question | Stop and name the question. |
-
-## Overrides
-
-Settings that the run reads in place of `.sdlc/settings.json`, in SKILL.md and in each subagent. Write one line under `## Assumptions` for each override that changed what a playbook did.
-
-| Setting | Value |
-| --- | --- |
-| `specs.delivery` | `pr`: deliver the spec on a Spec PR, whatever the settings say. |
