@@ -93,6 +93,20 @@ flowchart LR
 
 After the templates, `/sdlc:setup` offers to write each guide file that `guides.development`, `guides.code_review` or `guides.qa` points to. It does this on every run, also when it keeps every setting. For each guide, it asks a few short questions, reads the repository, and fills the rest from a generic guide in `skills/sdlc/setup/assets/guides/`. It shows the finished file and writes it only after a yes. It does not commit the file. The report says for each guide whether it was written, kept or declined. A guide key that is `null` gets no file.
 
+### Choosing the delivery path in `setup`
+
+Group 5 of `/sdlc:setup` asks for the delivery path of the repository. Each key shows its default, and the defaults keep the full path. A repository that already has a settings file is asked only the keys it lacks.
+
+| Key | Values | Default |
+| --- | --- | --- |
+| `specs.delivery` | `pr` puts each spec on its own Spec PR, `direct` commits it with no PR | `pr` |
+| `specs.build_after` | `review` builds on an open Spec PR once it is reviewed, `merge` waits for its merge. Ignored with `direct` | `review` |
+| `specs.author` | `produce` writes the specs, `person` writes them by hand and runs `produce <spec-path>` | `produce` |
+| `review.checks` | the reviews that run, a subset of `["spec","code"]` | `["spec","code"]` |
+| `docs.before_merge` | `true` updates the docs on the PR before the merge, `false` skips that step | `true` |
+
+No key and no answer skips the PR approval, the typed `merge` or Official QA. `review.checks` takes no `qa`.
+
 ### Planning with `plan-work`
 
 `/sdlc:plan-work <description|issue>` takes a loose description, or the number or key of an issue. On an issue it reads the type, the parent, the sub-issues, the blocked-by links and, on a story, whether it has an `## Acceptance criteria` section. It names the state before it changes anything on the tracker, and runs at most one playbook. The first state that matches wins:
