@@ -1,6 +1,6 @@
 # Unattended
 
-An unattended run of `verify` takes a spec path, a PR or an issue, and has no person to answer. It names the checks as SKILL.md does, and runs the one missing check in its own fresh subagent, again and again. It ends when the head has every check (`all checked`), at the `until` check that the activator gives, or at a hard stop. A failed check stops it with `/sdlc:produce <target>` as the next step. It changes nothing in the repository, and never approves or merges.
+An unattended run of `qa` takes a spec path, a PR or an issue, and has no person to answer. It names the checks as SKILL.md does, and runs the one missing check in its own fresh subagent, again and again. It ends when the head has every check (`all checked`), at the `until` check that the activator gives, or at a hard stop. A failed check stops it with `/sdlc:produce <target>` as the next step. It changes nothing in the repository, and never approves or merges.
 
 ## Run
 
@@ -16,13 +16,13 @@ Keep a log: each check named with the head, the check that ran, its result and i
    | --- | --- |
    | `all checked` | The run ends: the head has every check. |
    | The `until` check | Stop with "reached <check>". |
-   | Any other check | The step is `/sdlc:verify <target>`. |
+   | Any other check | The step is `/sdlc:qa <target>`. |
 
    Until states: `spec review`, `fix check`, `code review`, `official QA`, `all checked`
 4. **Run the step** - Start one fresh subagent for the step: follow `orchestrator` when it is installed. Else start a subagent with an empty context, not a fork of this session. Never run a check in this session. Give it only this brief, filled in:
 
    ```
-   Goal: run `/sdlc:verify <target>` once, with no person to answer, and report its result.
+   Goal: run `/sdlc:qa <target>` once, with no person to answer, and report its result.
 
    - Run the skill with exactly this target. Add no flag.
    - Level: <level>.
@@ -49,7 +49,7 @@ Never post a PR approval or an `[approval]` comment, never type `merge`, never r
 
 ## Answers
 
-The answers a check gets in place of the person. Write one line under `## Assumptions` of the report for each answer, as `<playbook> <point>: <answer>`. The checks of `verify` ask the person no question, so only the last row applies.
+The answers a check gets in place of the person. Write one line under `## Assumptions` of the report for each answer, as `<playbook> <point>: <answer>`. The checks of `qa` ask the person no question, so only the last row applies.
 
 | Playbook | Point | Answer |
 | --- | --- | --- |
