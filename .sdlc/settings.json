@@ -32,6 +32,17 @@
       "subtask": "Task"
     }
   },
+  "specs": {
+    "path": ".sdlc/specs",
+    "archive_path": ".sdlc/specs/archived",
+    "delivery": "pr",
+    "build_after": "review",
+    "author": "produce",
+    "on_ship": "archive"
+  },
+  "work": {
+    "path": ".sdlc/work"
+  },
   "task": {
     "path": ".sdlc/task",
     "keep": true
@@ -43,12 +54,20 @@
   "review": {
     "resolve": "reviewer",
     "prefix": ":robot:",
-    "max_rounds": 2
+    "max_rounds": 2,
+    "checks": ["spec", "code"]
+  },
+  "docs": {
+    "before_merge": true
   },
   "retro": {
     "scope": "worktree"
   },
   "research": {
     "engine": null
+  },
+  "autonomy": {
+    "level": "ask",
+    "full_repos": []
   }
 }
