@@ -17,6 +17,7 @@ The `sdlc` and `misc` plugins install on their own. A skill can read a file of a
 - The rules:
   - Ask with the interactive question tool when the harness has it: `AskUserQuestion` in Claude Code, `request_user_input` in Codex. Else ask in plain text.
   - Give each question an ID, `Q1`, `Q2` and so on, at the start of the question text, as `Q3. Build now or later?`. The header stays a short topic word with no ID. IDs count up through the whole run. A question asked again after an answer it does not take keeps its ID. Options get no ID. The suggested option comes first, with `(Recommended)`.
+  - A question with no fitting option, such as a path or a name, goes in plain text with its ID.
   - The plain-text fallback is `Q<n>. <question>`, with one option on each line as `a) <label> - <what it does>`. The person answers `Q1: a`.
   - Before a question, give only the facts that the person needs to answer. Do not repeat the question or its options.
   - Write short sentences with common words, one idea in each sentence.
