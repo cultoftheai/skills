@@ -6,6 +6,7 @@ argument-hint: "[task] [--repo]"
 
 ## Dependencies
 
+- **(skill) `create-skill`** [Must] - Read only: `../create-skill/references/talk.md` says how to ask the person and how to give the next step. Never run it.
 - **(cli tool) jq** [Must] - Reads the JSONL transcripts with the filters in `references/harness.md`.
 - **(cli tool) zstd** [Optional] - Reads compressed Codex transcripts.
 
@@ -44,7 +45,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Repo retro?** - If `--repo` is passed, go to step 2. If not, go to step 3.
+1. **Repo retro?** - Read `../create-skill/references/talk.md` and follow it in each message to the person. If `--repo` is passed, go to step 2. If not, go to step 3.
 2. **Collect repo findings** - Read `references/repo_retro.md` and do what it says. Go to step 5.
 3. **Collect evidence** - Read `references/harness.md`. For each harness in it, read the transcripts with the filter as it says. `<path>` is the worktree of the task. If the worktree is gone, ask the user for its path. If no harness has a session of the path, there is no chat data: tell the user and use only the review data. Read `.sdlc/work/<task>/review-triage.md` (falling back to legacy `.sdlc/task/<task>/REVIEW.md`, or git history if that legacy folder was removed).
 4. **Find repeats** - Group the user messages and review threads by the mistake that they correct. Keep a group only when it holds two or more corrections. Drop each lesson that a `retro.md` under `.sdlc/work/` (or a legacy `RETRO.md` under `.sdlc/task/`) marks as rejected.
@@ -63,3 +64,4 @@ flowchart TD
 
 - `retro.md` under `.sdlc/work/` with each lesson and its status (uncommitted), and the accepted changes, not committed.
 - A report to the user: each lesson with its form and status, and whether chat data was used.
+- At the end, the next step in the block of `../create-skill/references/talk.md`: review and commit the accepted changes, or `None - <reason>.` when no change was accepted.

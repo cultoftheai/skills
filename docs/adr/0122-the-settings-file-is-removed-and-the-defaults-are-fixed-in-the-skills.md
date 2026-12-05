@@ -1,8 +1,8 @@
-# 118. The settings file is removed and the defaults are fixed in the skills
+# 122. The settings file is removed and the defaults are fixed in the skills
 
 ## Status
 
-Accepted. Supersedes ADRs 80, 83, 84, 86 and 92 (the delivery path keys), ADRs 103, 104 and 112 (the autonomy keys and `autonomy.full_repos`), ADR 105 where it reads the level from the settings and guards `full` with `full_repos`, and ADRs 114, 115 and 116 (the setup playbooks, the helper-file briefs and the second setup run). Amends ADR 117: `retro` reads no settings file.
+Accepted. Supersedes ADRs 80, 83, 84, 86 and 92 (the delivery path keys), ADRs 103, 104 and 112 (the autonomy keys and `autonomy.full_repos`), ADR 105 where it reads the level from the settings and guards `full` with `full_repos`, and ADRs 114, 115 and 116 (the setup playbooks, the helper-file briefs and the second setup run). Amends ADR 117: `retro` reads no settings file. Amends ADRs 119 and 120: the direct delivery path and `specs.build_after` are gone, so a spec always goes on a Spec PR, and a later run builds once the spec review passes.
 
 ## Context
 

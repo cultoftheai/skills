@@ -6,6 +6,7 @@ description: Use when a repository has no SDLC files yet, or some are missing, a
 ## Dependencies
 
 - **(cli tool) git** [Must] - Finds the repo root.
+- **(skill) `produce`** [Must] - Read only: `../produce/references/talk.md` says how to ask the person and how to give the next step. Never run it.
 
 ## Flow Graph
 
@@ -32,7 +33,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Check prerequisites** - Run `git rev-parse --show-toplevel`. Its output is the repo root.
+1. **Check prerequisites** - Read `../produce/references/talk.md` and follow it in each message to the person. Run `git rev-parse --show-toplevel`. Its output is the repo root.
 2. **Is a Git repo?** - If the command fails, go to step 7 and say that setup needs a Git repo. If not, go to step 3.
 3. **Read the state** - For each row of the table, record each path as present or missing. A path is relative to the repo root.
 
@@ -63,3 +64,4 @@ flowchart TD
 
 - When accepted, the missing files and folders of step 3.
 - A report: whether the repo is a Git repo, each path as created or kept, and whether `retro` uses its own template.
+- At the end, the next step in the block of `../produce/references/talk.md`: review and commit the changes, then `/sdlc:plan-work` on a description or an issue. After a stop, the cause to fix first.

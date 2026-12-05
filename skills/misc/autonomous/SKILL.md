@@ -7,6 +7,7 @@ disable-model-invocation: true
 
 ## Dependencies
 
+- **(skill) `create-skill`** [Must] - Read only: `../create-skill/references/talk.md` says how to ask the person and how to give the next step. Never run it.
 - **(skill) the skill named in the `skill` arg** [Must] - Ships `references/unattended.md`. That file holds the whole run: the loop, the answers, the hard stops, the parallel rule and the report part with its `Hand-off:` line.
 - **(skill) `orchestrator`** [Optional] - Says how to start each step in a fresh subagent. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result.
 
@@ -56,7 +57,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Args complete?** - Take the first word as `<plugin:skill>`, `--until` with its quoted state, `--level` with its value, and the rest as the targets. When `skill` and `targets` are both given, go to step 2. Else name the missing arg and go to step 10. Change nothing.
+1. **Args complete?** - Read `../create-skill/references/talk.md` and follow it in each message to the person. Take the first word as `<plugin:skill>`, `--until` with its quoted state, `--level` with its value, and the rest as the targets. When `skill` and `targets` are both given, go to step 2. Else name the missing arg and go to step 10. Change nothing.
 2. **Level allowed?** - The level is `--level`. It takes `step`, `roles` or `full`. For another value, say "unknown level `<level>`" and go to step 10. Change nothing. Without `--level`:
    - When no person can answer, as in a headless run: the level is `step`. Say "no person can answer: level `step`".
    - With a person: ask "Which level for this run: step, roles or full?" and show what each level does: `step` runs one skill and reports the next command, `roles` asks before each hand-off to the next skill, `full` decides open questions itself and goes on to merged PRs with no person. Use `full` only in scratch or side projects. When the answer is not a level, ask again. The answer is the level.
@@ -92,3 +93,4 @@ flowchart TD
 - `## Assumptions`: one line for each answer the run gave in place of the person and for each decision it took at `full`, as `<playbook> <point>: <answer>`, with its skill run and target.
 - `## Stops`: each stop with its cause and its target, `chain limit` among them, and each target not started.
 - `## Merged`: each PR that the run merged at `full`, with its target. `none` when no PR merged.
+- At the end, the next step in the block of `../create-skill/references/talk.md`: each command reported as the next step, in order, or `None - <reason>.`

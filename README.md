@@ -35,6 +35,8 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 2. Give a raw request to `/sdlc:plan-work`. It writes the story.
 3. Run `/sdlc:produce` on each task, for example `/sdlc:produce 42`. It names the state of the task, runs one step and names the next one. When the next step is a check, run `/sdlc:qa` on the target it names. Run `produce` again until the PR merges.
 
+Each skill asks with the question tool of the harness when it has one, else in plain text. Each question has an ID, such as `Q1`, so you can answer `Q1: yes`. Each answer ends with a `**Next step**` block under a `---` line. A run with no person asks nothing. The rules are in `references/talk.md` of `produce` and of `create-skill`.
+
 People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge. These three always stay with the person, and no flag skips them. In a solo-maintainer repository, the merge step of `produce` asks the maintainer to approve the PR in chat and records that approval on the PR.
 
 ## Skill order
@@ -66,7 +68,7 @@ flowchart LR
 | --- | --- |
 | `setup` | A repository has no SDLC files yet, or some are missing. Creates `SDLC.md`, the guides, the templates and the `.sdlc` folders, and never overwrites a file. |
 | `plan-work` | A raw request or an issue must become a story, an epic of stories, or tasks. Names the tracker state and runs the one playbook for it. |
-| `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it: write the spec, build, prove the branch, open the PR, answer the review, repair failed checks, update the docs, or merge. |
+| `produce` | A planned task, its spec or its PR must move on toward merge. Names the delivery state and one next step, and runs the one playbook for it: write the spec, review the Spec PR, build, prove the branch, open the PR, answer the review, repair failed checks, update the docs, or merge. |
 | `qa` | A spec, a branch or a PR needs an independent check, and you do not want to choose it. Names the checks the head commit has and runs the one still missing from a fresh context. Changes nothing in the repository. |
 | `retro` | A task has shipped. Turns repeated corrections into rules. Ships in `misc`. |
 | `autonomous` | A skill must run with no person at the keyboard, on one target or a pasted list: `plan-work` from a description to tasks ready to pick, `produce` to the specs or to merge-ready PRs, `qa` to every check. Ships in `misc`. Follows the `references/unattended.md` of the skill in fresh subagents, and stops at its hard stops or at the `--until` state. At `step` and `roles` it never approves or merges. Only a person starts it. |
@@ -111,7 +113,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 
 ### Delivering with `produce`
 
-`/sdlc:produce <task|spec-path|pr>` takes the number of a task, a spec path, or a PR number. It reads where the task stands: the tracker, the plan-work state, the spec, the Spec PR, the task branch, the local proof and the PRs. It names one state and one next step before it changes anything, and runs at most one playbook. It reads the state again on every run and stores it nowhere. The first state that matches wins:
+`/sdlc:produce [task|spec-path|pr]` takes the number of a task, a spec path, or a PR number. With no target, it takes the target of the newest `produce` run in the conversation, and asks for one when there is none. It reads where the task stands: the tracker, the plan-work state, the spec, the Spec PR, the task branch, the local proof and the PRs. It names one state and one next step before it changes anything, and runs at most one playbook. The one exception is the chain after a Spec PR opens: the spec review, then on **Build now** the merge and the build. It reads the state again on every run and stores it nowhere. The first state that matches wins:
 
 | State | Playbook |
 | --- | --- |
@@ -119,11 +121,13 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `story with tasks` | none, next: `produce` on each open task |
 | `done`: the issue is closed, or a merged PR closes it | none, no next step |
 | the PR state below: an open Code PR closes the task, or is the target | the playbook of that state |
-| `no spec` | `write_spec.md` |
-| `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `qa` `spec.md`, the person approves, or `merge.md` |
+| `no spec` | `write_spec.md`: asks the open questions up to a depth the person confirms, then opens the Spec PR and runs `review_spec.md` on it, or with `direct` asks for the approval in chat |
+| `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `review_spec.md`, the person approves, or `merge.md` |
 | `spec ready`: a ready spec and nothing built | `implement_spec.md` |
 | `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` |
 | `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` |
+
+`review_spec.md` runs the spec review of `qa` in a fresh subagent that gets only the Spec PR number, the spec path and the head SHA, and reports the verdict and the findings. On a pass it asks **Build now** or **Later**. Build now merges the Spec PR through `merge.md` and its gates, then runs `implement_spec.md` on a task branch from the updated default branch, and suggests a bare `/sdlc:produce`. Later leaves the Spec PR open and gives `/sdlc:produce <task>`. An unattended run asks nothing: its own `qa` step runs the review. When the run opened the Spec PR, it then stops with the Spec PR open for review. A later run builds once the spec review passes.
 
 A spec is ready when it is merged or, while the task has no open Spec PR, given as the path. An open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. On a target that is not a task, a spec or a PR it says so and names no state.
 
@@ -181,7 +185,7 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 | A broad description to tasks ready to pick | `/misc:autonomous sdlc:plan-work "<description>"` |
 | The specs of a pasted list of tasks | `/misc:autonomous sdlc:produce 101 102 103 --until "spec ready"`. Use `--until "spec in review"` when the team merges Spec PRs by hand. |
 | A raw pasted text to specs | First the `plan-work` recipe, then the spec recipe on the tasks it reports. |
-| A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>` |
+| A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>`. A task with no spec stops at its Spec PR after the spec review, or at `roles` at the hand-off to `qa`. Run it again to build. |
 | Every missing check of a PR | `/misc:autonomous sdlc:qa <pr>` |
 | A brief to tasks, then each task to a PR and its checks, with a yes at each hand-off | `/misc:autonomous sdlc:plan-work "<brief>" --level roles` |
 | A task to a merged PR in a scratch repo | `/misc:autonomous sdlc:produce <task> --level full` |

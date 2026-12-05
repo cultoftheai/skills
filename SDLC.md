@@ -27,9 +27,9 @@ A skill runs without a guide when the file is missing or empty, and says so.
 
 1. `/sdlc:setup` makes the files above.
 2. `/sdlc:plan-work` turns a request into a story, an epic of stories, or tasks.
-3. `/sdlc:produce <task>` writes the spec on a branch `spec/<issue>-<slug>` and opens a Spec PR with `Spec for #<issue>` in its body.
-4. `/sdlc:qa` reviews the spec on the Spec PR.
-5. Once the spec review has no open finding, `produce` builds on the task branch `<issue>-<slug>`. It does not wait for the merge of the Spec PR.
+3. `/sdlc:produce <task>` asks the open questions up to a depth the person picks, writes the spec on a branch `spec/<issue>-<slug>` and opens a Spec PR with `Spec for #<issue>` in its body.
+4. `produce` runs the spec review of `qa` on the Spec PR in a fresh subagent. On a pass it asks **Build now**, which merges the Spec PR and builds, or **Later**.
+5. Once the spec review has no open finding, a later `produce` run builds on the task branch `<issue>-<slug>`. It does not wait for the merge of the Spec PR.
 6. `produce` proves the branch with a local review and a local QA, then opens the Code PR.
 7. `qa` runs the code review, then Official QA.
 8. `produce` answers the review threads, repairs failed checks, and updates the docs on the PR before the merge.

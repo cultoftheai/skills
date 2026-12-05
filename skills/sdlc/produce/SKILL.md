@@ -1,14 +1,14 @@
 ---
 name: produce
-description: Use when a planned task, its spec or its pull request must move on toward merge, or a small fix with no ticket must be made, and the person wants the next step done. Reads where the task stands (spec, Spec PR, task branch, local proof, Code PR), names one state and one next step, and runs the one playbook of that state - write the spec, build it, prove the branch, open the PR, answer review threads, repair failed checks, update the docs or merge. Triggers - produce this task, deliver this task, continue this task, what is next for this task, where does this task stand, spec this task, write the spec, pick up the next task, implement this task, implement the spec, start coding, make this small fix, open the PR, create a pull request, address PR comments, fix review feedback, answer review threads, handle review, document this task, update the docs for this PR, add an ADR, merge the PR, land this. Not for planning an issue, for checking a spec or a PR, or for a run with no person.
-argument-hint: "<task|spec-path|pr|edit>"
+description: Use when a planned task, its spec or its pull request must move on toward merge, or a small fix with no ticket must be made, and the person wants the next step done. Reads where the task stands (spec, Spec PR, task branch, local proof, Code PR), names one state and one next step, and runs the one playbook of that state - write the spec, review the Spec PR, build it, prove the branch, open the PR, answer review threads, repair failed checks, update the docs or merge. Triggers - produce this task, continue this task, what is next for this task, where does this task stand, spec this task, write the spec, pick up the next task, implement this task, implement the spec, start coding, make this small fix, open the PR, create a pull request, address PR comments, fix review feedback, answer review threads, handle review, document this task, update the docs for this PR, add an ADR, merge the PR, land this. Not for planning an issue, for checking a spec or a PR on its own (use qa), or for a run with no person.
+argument-hint: "[task|spec-path|pr|edit]"
 ---
 
 ## Dependencies
 
 - **(skill) `plan-work`** [Must] - Read only: its kind rule and state table say if the target is planned. Never run it.
-- **(skill) `qa`** [Must] - Runs the local review of `references/local_review.md`, and the checks that a state names as its next step.
-- **(skill) `orchestrator`** [Optional] - Says how to start and brief the subagents of the local review and the local QA. Ships in the `misc` plugin. Without it, start a subagent with an empty context, as `references/local_review.md` says.
+- **(skill) `qa`** [Must] - Runs the local review of `references/local_review.md`, the spec review of `playbooks/review_spec.md` in a fresh subagent, and the checks that a state names as its next step.
+- **(skill) `orchestrator`** [Optional] - Says how to start and brief the subagents of the local review, the local QA and the spec review. Ships in the `misc` plugin. Without it, start a subagent with an empty context, as `references/local_review.md` and `playbooks/review_spec.md` say.
 - **(skill) `root-cause`** [Optional] - Traces a failure to its source in the playbooks that build, fix and repair. Ships in the `misc` plugin. Without it, trace the failure to the first place where it went wrong and fix it there.
 - **(skill) `research`** [Optional] - Answers one question from outside the code for `playbooks/write_spec.md`. Ships in the `misc` plugin. Without it, read the primary source yourself.
 - **(cli tool) gh** [Must] - Reads the issue, the PRs and their reviews.
@@ -16,7 +16,7 @@ argument-hint: "<task|spec-path|pr|edit>"
 
 ## Args
 
-- **target** [Must] - Number of a task, a spec path such as `.sdlc/specs/42-login.md`, the number of a PR, or a small fix in words in quotes, such as `"fix the typo in the README"`.
+- **target** [Optional] - Number of a task, a spec path such as `.sdlc/specs/42-login.md`, the number of a PR, or a small fix in words in quotes, such as `"fix the typo in the README"`. Default: the target of the newest `produce` run in this conversation, as step 2 says.
 
 Ask interactively if any **Must** arg is missing.
 
@@ -42,8 +42,8 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load context** - Read the default branch with `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` and call it `<default_branch>`. Read the tracker reference `references/tracker_github.md`.
-2. **Read the target** - Take the first match:
+1. **Load context** - Read `references/talk.md` and follow it in each message to the person. Read the default branch with `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` and call it `<default_branch>`. Read the tracker reference `references/tracker_github.md`.
+2. **Read the target** - With no target, take the target of the newest `produce` run in this conversation. A PR target of that run stands for its task. With no such run, ask the person for the target. Then take the first match:
    - A path that ends in `.md`: the task is the leading `<n>-` of the file name. A name with no such prefix is an invalid target. The file must exist in the working tree. A missing file is an invalid target: "no spec at <path>".
    - A number that `gh pr view <n> --json number,state,files,body,closingIssuesReferences` finds is a PR. A Spec PR is a PR whose files are all under `.sdlc/specs/` and one of them, outside `.sdlc/specs/archived/`, has `additions` above 0. Its task is the `<n>` of its `Spec for #<n>` line. Any other PR is a Code PR. Its task is the one issue in `closingIssuesReferences`. With none, it is a no-ticket PR. With more than one, it is an invalid target: "the PR closes more than one task".
    - Another number: an issue. The task is that issue.
@@ -80,7 +80,7 @@ flowchart TD
    | Matches when | Playbook |
    | --- | --- |
    | A thread with `needs_reply` | `answer_review.md` |
-   | No `:robot: [spec]` review whose commit is the head | qa `spec.md` |
+   | No `:robot: [spec]` review whose commit is the head | `review_spec.md` |
    | A `blocking` or `should-fix` finding only in the body of the newest `:robot: [spec]` review | none, next: the person answers the finding on PR #<spr> |
    | An open finding | `answer_review.md` |
 4. **Anything to run?** - When the row names a playbook file, go to step 5. For "qa `<file>`", change nothing and give the next step `/sdlc:qa <pr>`, on the PR of that row. For a `none, next:` row, change nothing in the repository, on the tracker or on a PR, and give that text as the next step. Fill in each `<…>` so the person can run the command as written. Go to step 6.
@@ -90,11 +90,11 @@ flowchart TD
 ## Rules
 
 1. Name the state to the person before any change.
-2. Run at most one playbook in a run.
+2. Run at most one playbook in a run, except for this chain: `write_spec.md` may go on to `review_spec.md`, and the **Build now** of `review_spec.md` runs `merge.md` and then `implement_spec.md`, whether `review_spec.md` started from `write_spec.md` or from the `spec in review` row.
 3. Read the state again on every run. Never store it in a file, a label, a comment or a tracker stage.
 4. Give one next step: a command that the person can run as written, or the thing that only the person can do. In `done`, and after `merge.md` merges a Code PR, give no next step.
 
 ## Output
 
 - What the playbook changed, or nothing.
-- A report: the target and its task, the state found with the facts that matched it, the playbook that ran or none, the playbook's output, and the next step. On an invalid target, the cause and no state.
+- A report: the target and its task, the state found with the facts that matched it, the playbook that ran or none, the playbook's output, and at the end the next step in the block of `references/talk.md`. On an invalid target, the cause and no state.
