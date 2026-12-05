@@ -119,7 +119,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | Not planned | any | `not planned` | "plan and approve it with `/sdlc:plan-work <task>` first" - the task |
 | Spec PR to merge first | step, roles | The merge row of `spec in review` | "the build waits for the merge of Spec PR #<spr>; its approval and the typed `merge` are left to the person" - `<spr>` |
 | Person step | any | Any other `none, next:` row, such as `finding without thread` (at `step` and `roles` only), the approval of the Spec PR with `specs.build_after` `merge`, or `no spec` with `specs.author` `person` | Its next step - its PR or task |
-| Spec reviewed | step, full | This run opened the Spec PR of the task, and its spec review ran | "spec reviewed: Spec PR #<spr> left for review", with the verdict - `<spr>`. Ends the task, not the run |
+| Spec reviewed | step, full | This run opened the Spec PR of the task, and its spec review ran | "spec reviewed: Spec PR #<spr> left for review", with the verdict, and next: review Spec PR #<spr>; with findings, answer them with `/sdlc:produce <task>` - `<spr>`. Ends the task, not the run |
 | Reached | any | The `until` state is named, before its playbook | "reached <state>" - the task |
 | Past | any | The state named comes after the `until` state in the flow order | "past <until>: <state>" - the task |
 | State mismatch | any | The subagent names, or stops on, another state or check than the brief expected | Both names - the target of the step |
@@ -144,4 +144,4 @@ Yes for targets of different tasks: each task has its own branches and PRs. Run 
 
 For each task: the log in order, with each state found, the step that ran in its subagent and its result. Then the PR links, and whether the Code PR is merge-ready. At `full`, each PR merged, with its link and its merge commit. At a merge-ready PR that the run did not merge, give the gate lines that `references/pr_state.md` read and the line `approval: left to the person`. With `spec PR to merge`, also say to merge Spec PR #<spr> before the Code PR. Give any stop with its cause and target. For a story, then give each skipped task with its line, and each task not started.
 
-End the report with one line. At `roles`, when a task ended with a hand-off to qa: `Hand-off: /sdlc:qa <pr> …`, with the PR of each such task. Else `Hand-off: none`, and the person step, such as the approval and the typed `merge`, is named above it.
+End the report with one line. At `roles`, when a task ended with a hand-off to qa: `Hand-off: /sdlc:qa <pr> …`, with the PR of each such task. Else `Hand-off: none`, and the person step, such as the approval and the typed `merge`, or the review of Spec PR #<spr> after a `spec reviewed` stop, is named above it.
