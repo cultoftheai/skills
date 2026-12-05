@@ -1,6 +1,6 @@
 # Merge the PR
 
-State: `merge-ready`, `waits for approval` in a solo repository, `spec PR to merge`, or the merge row of `spec in review`. The input is the open PR `<pr>` of that row: the Code PR of the task, or its open Spec PR. `<prefix>` is `review.prefix`.
+State: `merge-ready`, `waits for approval` in a solo repository, `spec PR to merge`, the merge row of `spec in review`, or **Build now** of `review_spec.md`. The input is the open PR `<pr>` of that row: the Code PR of the task, or its open Spec PR. `<prefix>` is `review.prefix`.
 
 ## Steps
 
@@ -23,4 +23,4 @@ State: `merge-ready`, `waits for approval` in a solo repository, `spec PR to mer
 ## Output
 
 - The merged PR, with the approved head merged untouched. On a Code PR with `specs.on_ship` set to `archive` (default) or `delete`, or `task.keep` set to `false`, a cleanup PR `sdlc/<issue>-cleanup` per closed issue that moves the task spec to `<specs.archive_path>/` or removes it (and the task folder) with `SDLC-Spec-Archive: true`.
-- For the report: the gate lines, the method, the merge commit, the cleanup PR (or why none was opened) and, at `full`, its merge commit, and the branch and worktree removed (or the path the person removes). Next step: after a Spec PR, `/sdlc:produce <task>`; after a Code PR, none. After a stop: each failed gate and who can clear it.
+- For the report: the gate lines, the method, the merge commit, the cleanup PR (or why none was opened) and, at `full`, its merge commit, and the branch and worktree removed (or the path the person removes). Next step: after a Spec PR, `/sdlc:produce <task>`, or the next step of `review_spec.md` on **Build now**; after a Code PR, none. After a stop: each failed gate and who can clear it.
