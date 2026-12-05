@@ -1,6 +1,6 @@
 # CODEOWNERS
 
-Kind `codeowners`. GitHub asks the owners of each changed path for a review. When branch protection requires a review from code owners, their approval is needed to merge. A wrong owner blocks merges, so each owner comes from the history or from an answer.
+Kind `codeowners`. GitHub asks the owners of each changed path for a review. When branch protection requires a review from code owners, their approval is needed to merge. A wrong owner blocks merges, so each owner comes from the history or from an answer. There is no generic file: with no owner from the history or an answer, there is nothing to write.
 
 ## Sections
 
@@ -37,7 +37,3 @@ The Needs extra care section of the code review guide.
 - Each handle is a user or a team that `gh api users/<login>` or the teams list finds.
 - Each path exists.
 - The `*` line is the first rule.
-
-## Size
-
-As many lines as there are areas. There is no generic file: with no owner from the history or an answer, there is nothing to write.

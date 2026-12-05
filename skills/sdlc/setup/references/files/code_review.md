@@ -43,7 +43,3 @@ A review section of `CONTRIBUTING.md` or the README, and `CODE_REVIEW.md`, `REVI
 
 - Each rule under Block the merge can be checked on one diff.
 - Each severity word is `blocking`, `should-fix` or `nit`.
-
-## Size
-
-At most about 60 lines.

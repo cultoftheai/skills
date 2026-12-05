@@ -46,7 +46,3 @@ The development or contributing section of the README, the agent file of `refere
 
 - No rule repeats a rule that a lint or format config enforces.
 - The runtime version matches the version file or the manifest.
-
-## Size
-
-At most about 80 lines.
