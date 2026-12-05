@@ -163,7 +163,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` |
 | `proven`: a `self-qa.md` pass that counts for the head, no PR | `open_pr.md` |
 
-`review_spec.md` runs the spec review of `qa`, which starts a fresh subagent with only paths and SHAs, and reports the verdict and the findings. On a pass it asks **Build now** or **Later**. Build now merges the Spec PR through `merge.md` and its gates, then runs `implement_spec.md` on a task branch from the updated default branch, and suggests a bare `/sdlc:produce`. Later leaves the Spec PR open and gives `/sdlc:produce <task>`. An unattended run asks nothing: its own `qa` step runs the review, and the run goes on as `specs.build_after` says.
+`review_spec.md` runs the spec review of `qa`, which starts a fresh subagent with only paths and SHAs, and reports the verdict and the findings. On a pass it asks **Build now** or **Later**. Build now merges the Spec PR through `merge.md` and its gates, then runs `implement_spec.md` on a task branch from the updated default branch, and suggests a bare `/sdlc:produce`. Later leaves the Spec PR open and gives `/sdlc:produce <task>`. An unattended run asks nothing: its own `qa` step runs the review. When the run opened the Spec PR, it then stops with the Spec PR open for review, whatever `specs.build_after` says. A later run goes on as `specs.build_after` says.
 
 A spec is ready when it is merged, delivered direct, hand-written on the task branch, or, while the task has no open Spec PR, given as the path. With `specs.build_after` `review`, the default, an open Spec PR is also ready when it has no thread to answer, no open finding and a `[spec]` review for its head. With no settings file it says `Run /setup first.`, and on a target that is not a task, a spec or a PR it says so. Then it names no state.
 
@@ -222,7 +222,7 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 | A broad description to tasks ready to pick | `/misc:autonomous sdlc:plan-work "<description>"` |
 | The specs of a pasted list of tasks | `/misc:autonomous sdlc:produce 101 102 103 --until "spec ready"`. Use `--until "spec in review"` when the team merges Spec PRs by hand. |
 | A raw pasted text to specs | First the `plan-work` recipe, then the spec recipe on the tasks it reports. |
-| A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>` |
+| A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>`. A task with no spec stops at its reviewed Spec PR. Run it again to build. |
 | Every missing check of a PR | `/misc:autonomous sdlc:qa <pr>` |
 | A brief to tasks, then each task to a PR and its checks, with a yes at each hand-off | `/misc:autonomous sdlc:plan-work "<brief>" --level roles` |
 | A task to a merged PR in a scratch repo listed in `autonomy.full_repos` | `/misc:autonomous sdlc:produce <task> --level full` |
