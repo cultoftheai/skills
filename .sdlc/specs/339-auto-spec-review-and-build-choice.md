@@ -5,7 +5,7 @@ Builds on #337 (ADR 119). Written against `337-spec-pr-and-question-depth` at 64
 
 ## Data shape
 - New playbook `review_spec.md` of `produce`. It runs on the review row of `spec in review`: the open Spec PR `<spr>` has no `<prefix> [spec]` review whose commit is its head, and `spec` is in `review.checks`. `write_spec.md` runs it right after it opens the Spec PR, under the same condition.
-- The review runs as `/sdlc:qa <spr>` in the session. Its spec review starts the fresh verifier subagent that gets only paths and SHAs, as `qa` says.
+- The review runs as `/sdlc:qa <spr>` in one fresh subagent. Its brief holds only the Spec PR number, the spec path and the head SHA. `produce` reports the verdict and the findings from its result.
 - Verdict: `pass` when the new review has no `blocking` or `should-fix` finding. Else `findings`: the playbook reports them with no build choice, and gives `/sdlc:produce <task>` when the state row names a playbook, else the next step of the row.
 - Build choice, only on a pass: **Build now** or **Later**.
   - Build now: `merge.md` on `<spr>` with its gates, the chat approval and the typed `merge`. After the merge, the state is read again, and on `spec ready` `implement_spec.md` runs, which creates the task branch from the updated `origin/<default_branch>`. A failed gate stops the run and names who can clear it. The next step is a bare `/sdlc:produce`.
@@ -30,7 +30,7 @@ Builds on #337 (ADR 119). Written against `337-spec-pr-and-question-depth` at 64
 
 ## Test plan
 - AC1: the review row of `spec in review` names `review_spec.md`; `write_spec.md` step 7 runs it after the Spec PR opens.
-- AC2: `review_spec.md` step 1 runs `/sdlc:qa <spr>` and adds nothing to its brief; step 2 reports the verdict and the findings.
+- AC2: `review_spec.md` step 1 starts a fresh subagent whose brief holds only the Spec PR number, the spec path and the head SHA; step 2 reports the verdict and the findings from its result.
 - AC3: step 2 on findings goes to the report with no build choice.
 - AC4: step 3 asks Build now or Later only on a pass.
 - AC5: steps 4 to 6 run `merge.md`, stop on a failed gate with who can clear it, then read the state and run `implement_spec.md`.
@@ -43,7 +43,7 @@ Builds on #337 (ADR 119). Written against `337-spec-pr-and-question-depth` at 64
 ## Decisions
 - Does Build now replace `specs.build_after`? - No. Build now always merges first, and the key decides what a later or unattended run does with a reviewed open Spec PR.
 - Does the review run in the run that opens the Spec PR? - Yes, `write_spec.md` goes on to `review_spec.md`. The `spec in review` row still runs it for a head with no review.
-- How does the review stay independent? - `produce` runs `/sdlc:qa <spr>`, whose spec review starts a fresh verifier subagent with only paths and SHAs. No subagent starts inside another one.
+- How does the review stay independent? - `produce` starts a fresh subagent that runs `/sdlc:qa <spr>`, with only the Spec PR number, the spec path and the head SHA. Rejected: run `qa` in the produce session, since the session that wrote the spec would then check and post the findings.
 - What does the unattended loop do? - Its own qa step runs the spec review in a fresh subagent, or hands off to `qa` at `roles`. When the run opened the Spec PR, it then stops with the Spec PR open, whatever `specs.build_after` says. A subagent run of `write_spec.md` does not go on to `review_spec.md`, and the build choice is Later with no prompt. Rejected: go on after the review as `specs.build_after` says, since the issue asks the run to stop with the Spec PR open for review.
 - Where is a bare `/sdlc:produce` suggested? - Only after Build now. Other next steps keep the target, since they may run in a new session.
 

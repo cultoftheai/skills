@@ -13,7 +13,7 @@ After `write_spec.md` opened a Spec PR (ADR 119), the run ended. The next `produ
 ## Decision
 
 - A new playbook `review_spec.md` runs on the review row of `spec in review`. `write_spec.md` runs it right after it opens a Spec PR, when `spec` is in `review.checks`.
-- It runs `/sdlc:qa <spr>` in the session. The spec review of `qa` starts the fresh verifier subagent with only paths and SHAs, so the writer adds nothing to its brief.
+- It starts one fresh subagent, through `orchestrator` when it is installed, that runs `/sdlc:qa <spr>`. The brief holds only the Spec PR number, the spec path and the head SHA, and nothing from the session that wrote the spec. `produce` reports the verdict and the findings from the result of the subagent.
 - It reports the verdict and each finding. With a `blocking` or `should-fix` finding, it offers no build choice. It gives `/sdlc:produce <task>` when the state row names a playbook, else the next step of the row.
 - On a pass, it asks the person: **Build now** or **Later**.
   - Build now runs `merge.md` on the Spec PR with all its gates, the chat approval and the typed `merge`. Then it reads the state again and, on `spec ready`, runs `implement_spec.md`, which creates the task branch from the updated `origin/<default_branch>`. A failed gate stops the run and names who can clear it. The next step is a bare `/sdlc:produce`.
@@ -27,7 +27,7 @@ After `write_spec.md` opened a Spec PR (ADR 119), the run ended. The next `produ
 
 - Let Build now replace `specs.build_after`. An unattended run with `review` builds on the open Spec PR today, and the `step` and `roles` rows must behave as before.
 - Let Build now build on the open Spec PR when `build_after` is `review`. The issue asks Build now to merge first, and a merged spec spares the Code PR the `spec PR to merge` state.
-- Start a produce subagent that runs `qa`. `qa` then starts its verifier inside a subagent, which a harness may not allow. `qa` already gives the review its fresh context.
+- Run `/sdlc:qa <spr>` in the produce session. Its verifier subagent gets a fresh context, but the session that wrote the spec then checks and posts the findings, and the issue asks for a fresh subagent with no context of the writer.
 - Run the review only on the next `produce` run. That keeps the hand-off the issue removes.
 - Let the unattended run go on after the spec review as `specs.build_after` says, so with `review` it builds on the open Spec PR in the same run. The issue asks the run to stop with the Spec PR open for review, so a person can read the spec before any code is built on it.
 - Suggest a bare `/sdlc:produce` as every next step. A next step is often run in a new session or a subagent, where no conversation holds the target.
@@ -36,6 +36,7 @@ After `write_spec.md` opened a Spec PR (ADR 119), the run ended. The next `produ
 
 - With `specs.delivery` `pr` and `spec` in `review.checks`, one attended run writes the spec, opens the Spec PR, reviews it and can go on to merge and build.
 - Build now in a team repository with no approval from another person stops at the `approval` gate of `merge.md`.
+- The subagent runs `qa`, which starts its own verifier subagent, as the unattended loop already does with its qa steps.
 - A Spec PR with no `spec` in `review.checks` gets no automatic review and no build choice.
 - The Code PR of a task built through Build now never waits on `spec PR to merge`.
 - An unattended run on a task with no spec now ends at its Spec PR, at every level. A second run builds it, as `specs.build_after` says. `--until "spec ready"` still stops there when the passing review makes the Spec PR ready.
