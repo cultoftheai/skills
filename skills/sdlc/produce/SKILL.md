@@ -1,6 +1,6 @@
 ---
 name: produce
-description: Use when a planned task, its spec or its pull request must move on toward merge, or a small fix with no ticket must be made, and the person wants the next step done. Reads where the task stands (spec, Spec PR, task branch, local proof, Code PR), names one state and one next step, and runs the one playbook of that state - write the spec, review the Spec PR, build it, prove the branch, open the PR, answer review threads, repair failed checks, update the docs or merge. Triggers - produce this task, deliver this task, continue this task, what is next for this task, where does this task stand, spec this task, write the spec, pick up the next task, implement this task, implement the spec, start coding, make this small fix, open the PR, create a pull request, address PR comments, fix review feedback, answer review threads, handle review, document this task, update the docs for this PR, add an ADR, merge the PR, land this. Not for planning an issue, for checking a spec or a PR, or for a run with no person.
+description: Use when a planned task, its spec or its pull request must move on toward merge, or a small fix with no ticket must be made, and the person wants the next step done. Reads where the task stands (spec, Spec PR, task branch, local proof, Code PR), names one state and one next step, and runs the one playbook of that state - write the spec, review the Spec PR, build it, prove the branch, open the PR, answer review threads, repair failed checks, update the docs or merge. Triggers - produce this task, continue this task, what is next for this task, where does this task stand, spec this task, write the spec, pick up the next task, implement this task, implement the spec, start coding, make this small fix, open the PR, create a pull request, address PR comments, fix review feedback, answer review threads, handle review, document this task, update the docs for this PR, add an ADR, merge the PR, land this. Not for planning an issue, for checking a spec or a PR on its own (use qa), or for a run with no person.
 argument-hint: "[task|spec-path|pr|edit]"
 ---
 
@@ -97,7 +97,7 @@ flowchart TD
 ## Rules
 
 1. Name the state to the person before any change.
-2. Run at most one playbook in a run. One chain is the exception: `write_spec.md` goes on to `review_spec.md`, and its **Build now** runs `merge.md` and then `implement_spec.md`.
+2. Run at most one playbook in a run, except for this chain: `write_spec.md` may go on to `review_spec.md`, and the **Build now** of `review_spec.md` runs `merge.md` and then `implement_spec.md`, whether `review_spec.md` started from `write_spec.md` or from the `spec in review` row.
 3. Read the state again on every run. Never store it in a file, a label, a comment or a tracker stage.
 4. Give one next step: a command that the person can run as written, or the thing that only the person can do. In `done`, and after `merge.md` merges a Code PR, give no next step.
 

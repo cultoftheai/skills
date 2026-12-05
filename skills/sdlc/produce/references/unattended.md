@@ -1,6 +1,6 @@
 # Unattended
 
-An unattended run of `produce` takes a task, a story, a spec path or an open PR, and has no person to answer. It names the state as SKILL.md does, and runs the playbook of each state, or the check of each qa row, in its own fresh subagent. It ends at a merge-ready Code PR for the task, or for each unblocked task of a story. It also ends at the `until` state that the activator gives, or at a hard stop. At `step` and `roles` it never approves or merges. At `full` it merges each PR as `## Answers at full` says.
+An unattended run of `produce` takes a task, a story, a spec path or an open PR, and has no person to answer. It names the state as SKILL.md does, and runs the playbook of each state, or the check of each qa row, in its own fresh subagent. It ends at a merge-ready Code PR for the task, or for each unblocked task of a story. A task whose Spec PR this run opened ends after its spec review, with the Spec PR open. It also ends at the `until` state that the activator gives, or at a hard stop. At `step` and `roles` it never approves or merges. At `full` it merges each PR as `## Answers at full` says.
 
 ## Run
 
@@ -16,6 +16,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    | --- | --- |
    | The `until` state | Stop with "reached <state>". |
    | A state after the `until` state in the flow order below | Stop with "past <until>: <state>". |
+   | Any state, when this run ran `write_spec.md` for the task and then the qa step on its Spec PR, or its hand-off to `qa` at `roles` | Stop with "spec reviewed: Spec PR #<spr> left for review", whatever the verdict and `specs.build_after`. A later run follows `specs.build_after`. |
    | `not planned` | Stop. |
    | `story with tasks` | Start the task loop below. |
    | `done` | The task ends. |
@@ -37,7 +38,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
 
    Count fix rounds for `answer_review.md` on `findings open` or on an open finding of `spec in review`, and repair rounds for `repair.md`. When `review.max_rounds` such steps already ran for the task, stop. A step on a finding thread with no reply at `full` is no fix round: it answers only threads with no reply, so it cannot run twice on the same thread. At `full`, the local review counts its settle rounds in `self-review.md`, as `## Answers at full` says.
 
-   Task loop: take the task sub-issues of the story in sub-issue order, and read `gh issue view <n> --json state,blockedBy` for each. Skip a closed task. Skip a task that an open issue blocks, and log `#<n>: blocked by #<m>; start the run again on the story after #<m> merges`. Run steps 2 to 6 for each task left, with that task as the target and `<ptarget>`, and with an empty log and round counts. A merge-ready PR, a hand-off to qa, `reached` or `past` ends the task, and the loop goes on with the next task. Any other stop ends the run.
+   Task loop: take the task sub-issues of the story in sub-issue order, and read `gh issue view <n> --json state,blockedBy` for each. Skip a closed task. Skip a task that an open issue blocks, and log `#<n>: blocked by #<m>; start the run again on the story after #<m> merges`. Run steps 2 to 6 for each task left, with that task as the target and `<ptarget>`, and with an empty log and round counts. A merge-ready PR, a hand-off to qa, `spec reviewed`, `reached` or `past` ends the task, and the loop goes on with the next task. Any other stop ends the run.
 4. **Run the step** - Start one fresh subagent for the step: follow `orchestrator` when it is installed. Else start a subagent with an empty context, not a fork of this session. Never run a playbook or a check in this session. Give it only this brief, filled in:
 
    ```
@@ -75,8 +76,8 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 | `write_spec.md` | Step 4, the depth | Show no depth and ask no question. |
 | `write_spec.md` | Step 4, each open question | Take the smallest choice that meets the acceptance criteria, and write it under `## Assumptions` of the spec. Add the section when it is missing. Write `- None.` under `## Decisions`. A question on the data model or a public contract stays a hard stop, as `references/spec.md` says. With `specs.delivery` `pr`, step 7 opens the Spec PR. |
 | `write_spec.md` | Step 6, `specs.delivery` is `direct`, so the spec is shown to the person | When `spec` is in `review.checks`, follow `orchestrator` to start one fresh subagent that runs `/sdlc:qa <spec-path>`, and apply each blocking finding to the spec. Then answer yes to the step 6 approval in the session. This is not a PR approval. |
-| `write_spec.md` | Step 7, the spec review after the Spec PR opens | Do not run `review_spec.md`. End the step with the Spec PR open. Step 3 of `## Run` runs the spec review next, as a qa step. |
-| `review_spec.md` | Step 3, Build now or later | Later, with no prompt. Change nothing more, and end the step with the Spec PR open. Never run `merge.md` from this step. |
+| `write_spec.md` | Step 7, the spec review after the Spec PR opens | Do not run `review_spec.md`. End the step with the Spec PR open. Step 3 of `## Run` runs the spec review next, as a qa step, or hands off to `qa` at `roles`. Then the run stops with the Spec PR open for review, as step 3 says. |
+| `review_spec.md` | Step 3, Build now or later. Applies only if `review_spec.md` runs, which the loop never starts | Later, with no prompt. Change nothing more and never run `merge.md` from this step. The run then stops with the Spec PR open for review, as step 3 of `## Run` says. |
 | `implement_spec.md` | Step 2, the data shape | Yes. |
 | `implement_spec.md`, `prove_branch.md` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
 | Local review | Step 4 decide | Take each recommendation, also each `fix`. A fix that the local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
@@ -118,6 +119,7 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 | Not planned | any | `not planned` | "plan and approve it with `/sdlc:plan-work <task>` first" - the task |
 | Spec PR to merge first | step, roles | The merge row of `spec in review` | "the build waits for the merge of Spec PR #<spr>; its approval and the typed `merge` are left to the person" - `<spr>` |
 | Person step | any | Any other `none, next:` row, such as `finding without thread` (at `step` and `roles` only), the approval of the Spec PR with `specs.build_after` `merge`, or `no spec` with `specs.author` `person` | Its next step - its PR or task |
+| Spec reviewed | any | This run opened the Spec PR of the task, and its spec review ran or was handed off to `qa` | "spec reviewed: Spec PR #<spr> left for review", with the verdict - `<spr>`. Ends the task, not the run |
 | Reached | any | The `until` state is named, before its playbook | "reached <state>" - the task |
 | Past | any | The state named comes after the `until` state in the flow order | "past <until>: <state>" - the task |
 | State mismatch | any | The subagent names, or stops on, another state or check than the brief expected | Both names - the target of the step |

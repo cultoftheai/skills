@@ -22,4 +22,4 @@ State: the review row of `spec in review`: the open Spec PR `<spr>` has no `<pre
 ## Output
 
 - The `<prefix> [spec]` review that `qa` posted, with its link.
-- For the report: the verdict and each finding by severity, the choice of the person, and on Build now the output of `merge.md` and of `implement_spec.md`. Next step: on findings, the next step of the state; on Later or a stop of `merge.md`, `/sdlc:produce <task>`; on Build now, a bare `/sdlc:produce`.
+- For the report: the verdict and each finding by severity, the choice of the person, and on Build now the output of `merge.md` and of `implement_spec.md`. Next step: on findings, `/sdlc:produce <task>` when the state row names a playbook, else the next step of the row; on Later or a stop of `merge.md`, `/sdlc:produce <task>`; on Build now, a bare `/sdlc:produce`.
