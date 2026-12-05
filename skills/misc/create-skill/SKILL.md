@@ -50,7 +50,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Collect input** - Get `skill-name`, `purpose` and `category`. Ask for each **Must** arg that is missing. Set `target-dir`.
+1. **Collect input** - Read `references/talk.md` and follow it in each message to the person. Get `skill-name`, `purpose` and `category`. Ask for each **Must** arg that is missing. Set `target-dir`.
 2. **Target free?** - If `<target-dir>/SKILL.md` does not exist, go to step 3. If it exists, ask the user to confirm the overwrite. If the user confirms, go to step 3. If not, ask for a different `skill-name` and go to step 1.
 3. **Load template** - Read `references/templates/SKILL_TEMPLATE.md` and `references/guidelines.md`. Use the Template section for structure, the Example section for style, and the guidelines for the rules of each section.
 4. **Gather details** - From `purpose`, identify the dependencies, args, flags, flow steps, rules, output, and the content that belongs in reference files. Ask the user about each item you cannot identify with confidence.
@@ -79,3 +79,4 @@ flowchart TD
 - `<target-dir>/SKILL.md`.
 - Reference files and assets under `<target-dir>`, when the new skill needs them.
 - A report to the user: the files written, the lint result and the trigger prompts.
+- At the end, the next step in the block of `references/talk.md`: a dry run of the new skill with one of the trigger prompts.

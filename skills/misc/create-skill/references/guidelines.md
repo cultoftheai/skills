@@ -49,6 +49,8 @@ Rules for each part of a house-format skill. Step 9 of `create-skill` checks the
 
 - List the files or results that the skill produces.
 - List what the skill reports to the user at the end.
+- In a skill that asks the person something or reports to the person, read the `talk.md` of its plugin in step 1: `../produce/references/talk.md` in `sdlc`, `../create-skill/references/talk.md` in `misc`. Do not copy its rules into the skill.
+- End the report with the next-step block of `talk.md`, and say what the next step is.
 - Remove the section if the skill produces nothing.
 
 ## Reference files and assets

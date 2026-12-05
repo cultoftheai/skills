@@ -8,6 +8,7 @@ argument-hint: "[file]"
 
 - **(cli tool) git** [Must] - Reads the repository, its remote and its history.
 - **(cli tool) gh** [Must] - Reads the default branch, the PRs and their reviews.
+- **(skill) `produce`** [Must] - Read only: `../produce/references/talk.md` says how to ask the person and how to give the next step. Never run it.
 
 ## Args
 
@@ -38,7 +39,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Check prerequisites** - Record each result for the report: `git rev-parse --show-toplevel` (a Git repo), `gh auth status` (an authenticated `gh`), `git remote get-url origin` (the tracker and the host).
+1. **Check prerequisites** - Read `../produce/references/talk.md` and follow it in each message to the person. Record each result for the report: `git rev-parse --show-toplevel` (a Git repo), `gh auth status` (an authenticated `gh`), `git remote get-url origin` (the tracker and the host).
 2. **Can continue?** - If there is no Git repo, go to step 7 and name the cause. If not, go to step 3.
 3. **Read the state** - Read `references/files.md` and `playbooks/configure_settings.md`. Record:
    - The settings: no file, or each key as kept, missing, invalid or unknown, as `## Check the settings` of `playbooks/configure_settings.md` says.
@@ -78,3 +79,4 @@ flowchart TD
 
 - `.sdlc/settings.json`, and, when accepted, `.sdlc/templates/`, the specs, archive and work folders, `.sdlc/.gitignore`, and each helper file.
 - A report: each prerequisite and its result (Git repo, `gh` login, tracker, whether a tool for a Jira or Linear tracker is connected, and whether the `research.engine` tool is connected), the mode (`fresh`, `keep`, `reset` or one file), each key as kept, detected, default or chosen, each playbook as run or not needed, the templates as added or declined, and each helper file as written, kept, declined or not offered, with the reason for a file that was not offered and each guide set to `null`.
+- At the end, the next step in the block of `../produce/references/talk.md`: review and commit the changes, then `/sdlc:plan-work` on a description or an issue. After a stop, the cause to fix first.

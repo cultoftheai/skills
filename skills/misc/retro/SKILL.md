@@ -6,6 +6,7 @@ argument-hint: "[task] [--repo]"
 
 ## Dependencies
 
+- **(skill) `create-skill`** [Must] - Read only: `../create-skill/references/talk.md` says how to ask the person and how to give the next step. Never run it.
 - **(cli tool) jq** [Must] - Reads the JSONL transcripts with the filters in `references/harness.md`.
 - **(cli tool) zstd** [Optional] - Reads compressed Codex transcripts.
 
@@ -46,7 +47,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `work.path` (fallback `.sdlc/work`), `task.path` (fallback `.sdlc/task`), `retro.scope` and `templates.retro`.
+1. **Load settings** - Read `../create-skill/references/talk.md` and follow it in each message to the person. If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `work.path` (fallback `.sdlc/work`), `task.path` (fallback `.sdlc/task`), `retro.scope` and `templates.retro`.
 2. **Repo retro?** - If `--repo` is passed, go to step 3. If not, go to step 4.
 3. **Collect repo findings** - Read `references/repo_retro.md` and do what it says. Go to step 6.
 4. **Collect evidence** - Read `references/harness.md`. For each harness in it, read the transcripts with the filter as it says. `<path>` is the worktree of the task when `retro.scope` is `worktree`, and the repo root when it is `repo`. If the worktree is gone, ask the user for its path. If no harness has a session of the path, there is no chat data: tell the user and use only the review data. Read `<work.path>/<task>/review-triage.md` (falling back to legacy `<task.path>/<task>/REVIEW.md`, or git history if that legacy folder was removed).
@@ -66,3 +67,4 @@ flowchart TD
 
 - `retro.md` under `<work.path>` with each lesson and its status (uncommitted), and the accepted changes, not committed.
 - A report to the user: each lesson with its form and status, and whether chat data was used.
+- At the end, the next step in the block of `../create-skill/references/talk.md`: review and commit the accepted changes, or `None - <reason>.` when no change was accepted.
