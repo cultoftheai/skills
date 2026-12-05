@@ -14,7 +14,7 @@ Agent skills for Claude Code and Codex, shipped as two plugins: `sdlc` (the deli
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change a skill.
 - Review against [REVIEWING.md](REVIEWING.md).
 - QA a change as [TESTING.md](TESTING.md) says.
-- Specs live in `.sdlc/specs/`. The SDLC settings are in `.sdlc/settings.json`.
+- Specs live in `.sdlc/specs/`. [SDLC.md](SDLC.md) holds the default flow of the SDLC skills.
 
 ## Layout
 
@@ -22,7 +22,7 @@ Agent skills for Claude Code and Codex, shipped as two plugins: `sdlc` (the deli
 - `.claude/skills/`, `.agents/skills/`: links to the skills, so that Claude Code and Codex load the working copy.
 - `.claude-plugin/`, `.agents/plugins/`: the marketplace files.
 - `docs/adr/`: the decisions.
-- `.sdlc/`: settings, templates, specs and task files.
+- `.sdlc/`: templates, specs and task files.
 
 ## Agent rules
 

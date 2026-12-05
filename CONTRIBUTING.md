@@ -41,5 +41,5 @@
 ## Docs
 
 - Record each decision in `docs/adr/<NNNN>-<slug>.md` with the sections Status, Context, Decision, Rejected alternatives and Consequences.
-- Update the README tables in the same PR when a command, a state or a setting changes.
+- Update the README tables in the same PR when a command or a state changes.
 - Do not edit the archived specs in `.sdlc/specs/archived/` or an older ADR. Write a new ADR that names the one it changes.
