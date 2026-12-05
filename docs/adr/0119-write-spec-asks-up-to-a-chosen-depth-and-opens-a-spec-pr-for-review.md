@@ -37,4 +37,5 @@ The depth is back for specs because it is now a ceiling set from the open questi
 - A repository with `specs.delivery` `pr` gets no chat approval of the spec: the Spec PR is the review.
 - A settings file that still holds `spec.review` works as before for `pr` with `pr` and `direct` with any value. With `manual` and `pr`, or with no key and `pr`, the chat approval is gone. `setup` names the key as unknown.
 - With `direct` and `spec.storage` `issue_comment`, the spec branch is created and stays empty.
+- With `specs.build_after` `review`, the build can start after the agent spec review alone. A person reviews the spec only when they review the Spec PR.
 - The step 5 row of `unattended.md` is now the step 6 row, and holds only for `direct`.
