@@ -48,8 +48,7 @@
     "keep": true
   },
   "spec": {
-    "storage": "local",
-    "review": "manual"
+    "storage": "local"
   },
   "review": {
     "resolve": "reviewer",

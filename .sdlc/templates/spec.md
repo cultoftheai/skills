@@ -14,5 +14,8 @@ Task: #<task>. Story: #<story>.
 ## Test plan
 - <test> - <the criterion it proves>
 
+## Decisions
+- <question> - <answer>
+
 ## Open questions
 - <question> - <who can answer it>

@@ -71,7 +71,9 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 
 | Playbook | Point | Answer |
 | --- | --- | --- |
-| `write_spec.md` | Step 5, no Spec PR reviews the spec, so it is shown to the person | When `spec` is in `review.checks`, follow `orchestrator` to start one fresh subagent that runs `/sdlc:qa <spec-path>`, and apply each blocking finding to the spec. Then answer yes to the step 5 approval in the session. This is not a PR approval. |
+| `write_spec.md` | Step 4, the depth | Show no depth and ask no question. |
+| `write_spec.md` | Step 4, each open question | Take the smallest choice that meets the acceptance criteria, and write it under `## Assumptions` of the spec. Add the section when it is missing. Write `- None.` under `## Decisions`. A question on the data model or a public contract stays a hard stop, as `references/spec.md` says. With `specs.delivery` `pr`, step 7 opens the Spec PR. |
+| `write_spec.md` | Step 6, `specs.delivery` is `direct`, so the spec is shown to the person | When `spec` is in `review.checks`, follow `orchestrator` to start one fresh subagent that runs `/sdlc:qa <spec-path>`, and apply each blocking finding to the spec. Then answer yes to the step 6 approval in the session. This is not a PR approval. |
 | `implement_spec.md` | Step 2, the data shape | Yes. |
 | `implement_spec.md`, `prove_branch.md` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
 | Local review | Step 4 decide | Take each recommendation, also each `fix`. A fix that the local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
