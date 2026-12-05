@@ -23,6 +23,7 @@ Keep a log for each task: each state with the facts that matched, what ran, and 
    | `checks running` | Run `gh pr checks <pr> --watch`. Go to step 2. |
    | `spec PR to merge`, `waits for approval`, `merge-ready` | At `roles`, the task ends with the hand-off `/sdlc:qa <pr>`. Else the step is `/sdlc:qa <pr>`. When its reply names `all checked` and ran no check, the PR is merge-ready. At `step`, stop. At `full`, when the row names `merge.md` for this repository, check the full guard, then the step is `/sdlc:produce <ptarget>`. Else stop. |
    | The merge row of `spec in review` | At `full`, check the full guard, then the step is `/sdlc:produce <ptarget>`. Else stop. |
+   | The row of `spec in review` that names `review_spec.md` | At `roles`, the task ends with the hand-off `/sdlc:qa <spr>`. Else the step is `/sdlc:qa <spr>`, which runs the spec review in its own fresh subagent. Never run `review_spec.md`. |
    | A row that names a playbook file | The step is `/sdlc:produce <ptarget>`. |
    | A row that names qa `<file>` | At `roles`, the task ends with the hand-off `/sdlc:qa <pr>` on the PR of the row. Else the step is `/sdlc:qa <pr>` on the PR of the row. |
    | `finding without thread`, or the row of `spec in review` with a finding only in the review body | At `full`, the step is `/sdlc:produce <ptarget>`, answered from `## Answers at full`. Else stop with its next step. |
@@ -74,6 +75,8 @@ The answers a playbook gets in place of the person. Take the row for the playboo
 | `write_spec.md` | Step 4, the depth | Show no depth and ask no question. |
 | `write_spec.md` | Step 4, each open question | Take the smallest choice that meets the acceptance criteria, and write it under `## Assumptions` of the spec. Add the section when it is missing. Write `- None.` under `## Decisions`. A question on the data model or a public contract stays a hard stop, as `references/spec.md` says. With `specs.delivery` `pr`, step 7 opens the Spec PR. |
 | `write_spec.md` | Step 6, `specs.delivery` is `direct`, so the spec is shown to the person | When `spec` is in `review.checks`, follow `orchestrator` to start one fresh subagent that runs `/sdlc:qa <spec-path>`, and apply each blocking finding to the spec. Then answer yes to the step 6 approval in the session. This is not a PR approval. |
+| `write_spec.md` | Step 7, the spec review after the Spec PR opens | Do not run `review_spec.md`. End the step with the Spec PR open. Step 3 of `## Run` runs the spec review next, as a qa step. |
+| `review_spec.md` | Step 3, Build now or later | Later, with no prompt. Change nothing more, and end the step with the Spec PR open. Never run `merge.md` from this step. |
 | `implement_spec.md` | Step 2, the data shape | Yes. |
 | `implement_spec.md`, `prove_branch.md` | A choice or decision that the spec does not cover, outside a local review recommendation | Stop and name it. |
 | Local review | Step 4 decide | Take each recommendation, also each `fix`. A fix that the local review recommends is not a choice that the spec leaves open. Stop only on a `stop` row, or when the fix itself needs a choice that the spec does not cover. |
