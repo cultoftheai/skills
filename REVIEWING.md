@@ -21,6 +21,10 @@ Review each PR against these rules. Mark each finding with its severity: `blocki
 - Mark as `should-fix` a place in the README, another skill or a reference that still describes the old behaviour.
 - Mark as `should-fix` a departure from the acceptance criteria that only the PR body records, and not the spec or an ADR.
 - Mark as `should-fix` or `nit` a sentence that can be read two ways.
+- Mark as `should-fix` a skill that talks to the person but does not read the `talk.md` of its plugin in step 1, or copies its rules.
+- Mark as `should-fix` a question to the person with no ID, a question repeated in the text before it, or a question in plain text where the interactive question tool is there. A typed-word gate, such as the typed `merge`, stays in plain text.
+- Mark as `should-fix` an `## Output` of a skill that talks to the person and does not end with the next-step block of `talk.md`.
+- Mark as `should-fix` a difference between `skills/sdlc/produce/references/talk.md` and `skills/misc/create-skill/references/talk.md`.
 - Mark as `nit` a flow step that does not name its next step, or a flow graph that does not match the steps. See [the skill authoring guidelines](skills/misc/create-skill/references/guidelines.md).
 
 ## Do not comment

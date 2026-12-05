@@ -21,6 +21,13 @@
 - When you rename a skill, keep no alias and add a row to the "Renamed skills" table of the README.
 - Write in plain English: short sentences, the imperative, one rule on each line.
 
+## Talking to the person
+
+- Make each skill talk to the person the same way. Ask with the interactive question tool when the harness has it. Do not repeat a question in the text before it. Write simple English. Give each question an ID, such as `Q1`. End each answer with the next-step block.
+- Keep these rules in one file for each plugin: `skills/sdlc/produce/references/talk.md` and `skills/misc/create-skill/references/talk.md`. Keep the two files the same, because each plugin installs on its own.
+- In a skill that asks the person something or reports to the person, read the `talk.md` of its plugin in step 1. End its `## Output` with the next-step block. Do not copy the rules into the skill.
+- Keep a run with no person as it is. It asks nothing.
+
 ## Tests
 
 - QA each changed skill on a scratch repository, as [TESTING.md](TESTING.md) says.

@@ -13,6 +13,7 @@ State: the review row of `spec in review`: the open Spec PR `<spr>` has no `<pre
    - Run the skill with exactly this target. Add no flag.
    - Expected: the check `spec review`. When qa names another check, run none and stop with "state mismatch: spec review expected, <found> found".
    - Wait for each subagent that the skill starts. Reply only when the skill has ended.
+   - Give no next-step block: the skill that started you gives the next step.
 
    End with these lines:
    check: <the check that qa named>

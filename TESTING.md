@@ -16,5 +16,6 @@ This repository holds skills. There is no app and no test runner. QA runs a skil
 
 - Run `claude plugin validate skills/sdlc` and `claude plugin validate skills/misc`. Each must end with "Validation passed".
 - Check that each `references/` and `assets/` path in a changed SKILL.md exists.
+- Run `diff skills/sdlc/produce/references/talk.md skills/misc/create-skill/references/talk.md`. It must print nothing.
 - Run the lint rules of `skills/misc/create-skill/references/guidelines.md` on each changed skill.
 - For each check, record the command or action and what you saw.

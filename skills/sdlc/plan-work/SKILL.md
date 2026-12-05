@@ -4,6 +4,10 @@ description: Use when a raw request (a client email, meeting notes, a one-line i
 argument-hint: "<description|issue>"
 ---
 
+## Dependencies
+
+- **(skill) `produce`** [Must] - Read only: `../produce/references/talk.md` says how to ask the person and how to give the next step. Never run it.
+
 ## Args
 
 - **input** [Must] - A loose description as text or a file path, or the number or key of an issue.
@@ -32,7 +36,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `issue.*` and `templates.*`. Read the reference for `issue.tracker`: `references/tracker_github.md`, `references/tracker_jira.md` or `references/tracker_linear.md`. Every playbook uses this reference.
+1. **Load settings** - Read `../produce/references/talk.md` and follow it in each message to the person. If `.sdlc/settings.json` does not exist, stop and say `Run /setup first.` Read `issue.*` and `templates.*`. Read the reference for `issue.tracker`: `references/tracker_github.md`, `references/tracker_jira.md` or `references/tracker_linear.md`. Every playbook uses this reference.
 2. **Read the input** - A number such as `42` or `#42`, or a key such as `ABC-12`, is an issue. Anything else is a loose description: the text, or the file at that path. For an issue, read its state as `## Read state` in the tracker reference says. If no tool is connected for the tracker and the person does not connect one, go to step 6 and name the missing tool. The state is:
    - The title, body, comments, kind and state of the issue.
    - Its parent with its kind, and each sub-issue with its kind and state.
@@ -66,4 +70,4 @@ flowchart TD
 ## Output
 
 - What the playbook creates or changes on the tracker, or nothing.
-- A report: the state found, the playbook that ran or none, the playbook's output, and the next step.
+- A report: the state found, the playbook that ran or none, the playbook's output, and at the end the next step in the block of `../produce/references/talk.md`.

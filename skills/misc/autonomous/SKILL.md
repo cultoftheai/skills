@@ -7,6 +7,7 @@ disable-model-invocation: true
 
 ## Dependencies
 
+- **(skill) `create-skill`** [Must] - Read only: `../create-skill/references/talk.md` says how to ask the person and how to give the next step. Never run it.
 - **(skill) the skill named in the `skill` arg** [Must] - Ships `references/unattended.md`. That file holds the whole run: the loop, the answers, the hard stops, the parallel rule and the report part with its `Hand-off:` line.
 - **(skill) `orchestrator`** [Optional] - Says how to start each step in a fresh subagent. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result.
 - **(cli tool) gh** [Optional] - Names the repo for the `full` guard. Needed only at `full` and `ask`.
@@ -57,10 +58,10 @@ flowchart TD
 
 ## Flow steps
 
-1. **Args complete?** - Take the first word as `<plugin:skill>`, `--until` with its quoted state, `--level` with its value, and the rest as the targets. When `skill` and `targets` are both given, go to step 2. Else name the missing arg and go to step 10. Change nothing.
+1. **Args complete?** - Read `../create-skill/references/talk.md` and follow it in each message to the person. Take the first word as `<plugin:skill>`, `--until` with its quoted state, `--level` with its value, and the rest as the targets. When `skill` and `targets` are both given, go to step 2. Else name the missing arg and go to step 10. Change nothing.
 2. **Level allowed?** - The level is `--level`, else `autonomy.level` of `.sdlc/settings.json` when the file has it, else `step`. Read no other key of that file than `autonomy.level` and `autonomy.full_repos`. `--level` takes `step`, `roles` or `full`, and the key also takes `ask`. For another value, say "unknown level `<level>`" and go to step 10. Change nothing.
    - `ask`, when no person can answer, as in a headless run: the level is `step`. Say "`autonomy.level` is `ask` and no person can answer: level `step`".
-   - `ask`, with a person: read the list and the repo as the `full` item says. Ask "Which level for this run: step, roles or full?" and show what each level does: `step` runs one skill and reports the next command, `roles` asks before each hand-off to the next skill, `full` decides open questions itself and goes on to merged PRs with no person. Offer `full` only when the repo is in the list. Else name `full` as unavailable and say why: the repo is not in `autonomy.full_repos`, or `gh` cannot name the repo. When the answer is not an offered level, ask again. The answer is the level. An answer of `full` then goes through the `full` item.
+   - `ask`, with a person: read the list and the repo as the `full` item says. Ask "Which level for this run: step, roles or full?" and give what each level does with its option: `step` runs one skill and reports the next command, `roles` asks before each hand-off to the next skill, `full` decides open questions itself and goes on to merged PRs with no person. Offer `full` only when the repo is in the list. Else name `full` as unavailable and say why: the repo is not in `autonomy.full_repos`, or `gh` cannot name the repo. When the answer is not an offered level, ask again. The answer is the level. An answer of `full` then goes through the `full` item.
    - `full`: read `autonomy.full_repos` (missing reads as `[]`) and the repo with `gh repo view --json nameWithOwner --jq .nameWithOwner`. When `gh` cannot name the repo, say "`full` needs the repo name from `gh`" and go to step 10. When the repo is not in the list, say "`full` needs <owner/repo> in `autonomy.full_repos`" and go to step 10. The flag does not bypass the list.
 
    Say `level: <level>`, and at `full` also "this run decides open questions and merges PRs with no person". Go to step 3.
@@ -94,3 +95,4 @@ flowchart TD
 - `## Assumptions`: one line for each answer the run gave in place of the person and for each decision it took at `full`, as `<playbook> <point>: <answer>`, with its skill run and target.
 - `## Stops`: each stop with its cause and its target, `chain limit` among them, and each target not started.
 - `## Merged`: each PR that the run merged at `full`, with its target. `none` when no PR merged.
+- At the end, the next step in the block of `../create-skill/references/talk.md`: each command reported as the next step, in order, or `None - <reason>.`

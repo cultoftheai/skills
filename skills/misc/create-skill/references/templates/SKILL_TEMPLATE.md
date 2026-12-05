@@ -59,6 +59,7 @@ flowchart TD
 
 - {{File or result the skill produces}}
 - {{What the skill reports to the user at the end}}
+- {{At the end, the next step in the block of the talk.md of the plugin}}
 ````
 
 ## Example
@@ -105,7 +106,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Fetch threads** - Use `gh` to list the unresolved review threads of the pull request.
+1. **Fetch threads** - Read `../create-skill/references/talk.md` and follow it in each message to the person. Use `gh` to list the unresolved review threads of the pull request.
 2. **Threads left?** - If an unresolved thread is left, go to step 3. If not, go to step 4.
 3. **Fix thread** - With `--dry-run`, list the fix for the next thread and go to step 2. If not, change the code for the next thread, commit, and reply on the thread with the commit hash. Go to step 2.
 4. **Push and report** - Push the branch and give the user the report from the Output section.
@@ -121,4 +122,5 @@ flowchart TD
 - One commit for each fixed thread, pushed to the pull request branch.
 - A reply on each fixed thread.
 - A report to the user: the fixed threads, and the skipped threads with the reason.
+- At the end, the next step in the block of `../create-skill/references/talk.md`: ask the reviewers for a new review of the pull request.
 ````

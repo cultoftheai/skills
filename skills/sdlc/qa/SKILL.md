@@ -6,6 +6,7 @@ argument-hint: "<spec-path | pr | issue | task --local | - --local>"
 
 ## Dependencies
 
+- **(skill) `produce`** [Must] - Read only: `../produce/references/talk.md` says how to ask the person and how to give the next step. Never run it.
 - **(skill) `orchestrator`** [Optional] - Says how to start and brief the subagent of a check. Ships in the `misc` plugin. When it is not installed, start a subagent with an empty context, not a copy of this conversation (in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history), give it only the brief, and take its final message as its result.
 - **(cli tool) gh** [Must] - Reads the PR, its reviews, threads, comments and checks, and the issue, and posts the review or comment of a check. Needs a logged-in user.
 - **(cli tool) git** [Must] - Fetches the PR head and reads its commits. Never commits or pushes.
@@ -43,7 +44,7 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 6. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `specs.delivery` (fallback `pr`), `specs.author` (fallback `produce`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `spec.storage` (default `local`), `review.prefix` (default `:robot:`) and `review.checks` (default `["spec","code"]`). Read `references/checks.md` and `references/threads.md`.
+1. **Load settings** - Read `../produce/references/talk.md` and follow it in each message to the person. If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 6. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `specs.delivery` (fallback `pr`), `specs.author` (fallback `produce`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `spec.storage` (default `local`), `review.prefix` (default `:robot:`) and `review.checks` (default `["spec","code"]`). Read `references/checks.md` and `references/threads.md`.
 2. **Read the target** - Take the first line that matches:
    - `--local` with a task number or `-`: a local target. Its folder is `<work.path>/<task>/`, or `<work.path>/fix/` for `-`.
    - A path that ends in `.md`: a spec path. When no file is at that path, it is an invalid target.
@@ -69,3 +70,4 @@ flowchart TD
 
 - What the check posts, as the Output section of its playbook says, or nothing.
 - A report: the target and its head commit, the checks it has, the check that ran or none with the reason, and the report of the playbook.
+- At the end, the next step in the block of `../produce/references/talk.md`: `/sdlc:qa <target>` when the check passed and the head still misses a check, `/sdlc:produce <target>` after any other check or at `all checked`, with `--local` `None - the caller takes the findings.`, and after a stop, the cause to fix first, such as `/sdlc:setup`.
