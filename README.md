@@ -35,6 +35,8 @@ Then install `sdlc` and `misc` from `/plugins` and start a new session.
 2. Give a raw request to `/sdlc:plan-work`. It writes the story.
 3. Run `/sdlc:produce` on each task, for example `/sdlc:produce 42`. It names the state of the task, runs one step and names the next one. When the next step is a check, run `/sdlc:qa` on the target it names. Run `produce` again until the PR merges.
 
+Each skill asks with the question tool of the harness when it has one, else in plain text. Each question has an ID, such as `Q1`, so you can answer `Q1: yes`. Each answer ends with a `**Next step**` block under a `---` line. A run with no person asks nothing. The rules are in `references/talk.md` of `produce` and of `create-skill`.
+
 People stay in the loop at these points: they approve the story, approve the PR, and confirm the merge. These three always stay with the person, and no flag skips them. In a solo-maintainer repository, the merge step of `produce` asks the maintainer to approve the PR in chat and records that approval on the PR.
 
 ## Skill order
