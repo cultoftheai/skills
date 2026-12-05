@@ -15,7 +15,7 @@ Task: #<task>. Story: #<story>.
 - <test> - <the criterion it proves>
 
 ## Decisions
-- <question> - <answer>
+- <question the person answered> - <answer>, or `- None.`. Choices taken with no person go under `## Assumptions`.
 
 ## Open questions
 - <question> - <who can answer it>
