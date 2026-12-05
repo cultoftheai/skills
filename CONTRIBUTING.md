@@ -7,7 +7,8 @@
 
 ## Commands
 
-- This repository has no build, no test runner and no CI. Run the checks in [TESTING.md](TESTING.md).
+- Run `claude plugin validate skills/sdlc` and `claude plugin validate skills/misc` after each change to a skill or a manifest.
+- This repository has no build, no test runner and no CI. Run the other checks in [TESTING.md](TESTING.md).
 
 ## Code
 

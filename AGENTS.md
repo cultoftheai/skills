@@ -6,7 +6,8 @@ Agent skills for Claude Code and Codex, shipped as two plugins: `sdlc` (the deli
 
 ## Commands
 
-- There is no build, no test runner and no CI. Run the checks in [TESTING.md](TESTING.md).
+- Run `claude plugin validate skills/sdlc` and `claude plugin validate skills/misc` after each change to a skill or a manifest.
+- There is no build, no test runner and no CI. Run the other checks in [TESTING.md](TESTING.md).
 
 ## Guides
 
