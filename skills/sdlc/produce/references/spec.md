@@ -5,4 +5,5 @@ At most about 40 lines, not counting `## Decisions` and `## Assumptions`. It say
 Write `<specs.path>/<issue>-<slug>.md` from `templates.spec`. If that file does not exist, use `assets/templates/spec.md` and say so in the report.
 
 - Follow the patterns in the development guide.
+- `## Decisions` holds only questions the person answered. Choices taken with no person go under `## Assumptions`.
 - An open question that changes the data model or a public contract, and that is still open after the questions, is a hard stop. Write no spec, and name the question in the report.
