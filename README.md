@@ -222,7 +222,7 @@ Each check runs in subagents with a fresh context that get only paths and SHAs. 
 | A broad description to tasks ready to pick | `/misc:autonomous sdlc:plan-work "<description>"` |
 | The specs of a pasted list of tasks | `/misc:autonomous sdlc:produce 101 102 103 --until "spec ready"`. Use `--until "spec in review"` when the team merges Spec PRs by hand. |
 | A raw pasted text to specs | First the `plan-work` recipe, then the spec recipe on the tasks it reports. |
-| A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>`. A task with no spec stops at its reviewed Spec PR. Run it again to build. |
+| A task, a story or a PR to merge-ready PRs | `/misc:autonomous sdlc:produce <target>`. A task with no spec stops at its Spec PR after the spec review, or at `roles` at the hand-off to `qa`. Run it again to build. |
 | Every missing check of a PR | `/misc:autonomous sdlc:qa <pr>` |
 | A brief to tasks, then each task to a PR and its checks, with a yes at each hand-off | `/misc:autonomous sdlc:plan-work "<brief>" --level roles` |
 | A task to a merged PR in a scratch repo listed in `autonomy.full_repos` | `/misc:autonomous sdlc:produce <task> --level full` |
