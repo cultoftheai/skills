@@ -7,8 +7,8 @@ argument-hint: "[task|spec-path|pr|edit]"
 ## Dependencies
 
 - **(skill) `plan-work`** [Must] - Read only: its kind rule and state table say if the target is planned. Never run it.
-- **(skill) `qa`** [Must] - Runs the local review of `references/local_review.md` and the spec review of `playbooks/review_spec.md`, and the checks that a state names as its next step.
-- **(skill) `orchestrator`** [Optional] - Says how to start and brief the subagents of the local review and the local QA. Ships in the `misc` plugin. Without it, start a subagent with an empty context, as `references/local_review.md` says.
+- **(skill) `qa`** [Must] - Runs the local review of `references/local_review.md`, the spec review of `playbooks/review_spec.md` in a fresh subagent, and the checks that a state names as its next step.
+- **(skill) `orchestrator`** [Optional] - Says how to start and brief the subagents of the local review, the local QA and the spec review. Ships in the `misc` plugin. Without it, start a subagent with an empty context, as `references/local_review.md` and `playbooks/review_spec.md` say.
 - **(skill) `root-cause`** [Optional] - Traces a failure to its source in the playbooks that build, fix and repair. Ships in the `misc` plugin. Without it, trace the failure to the first place where it went wrong and fix it there.
 - **(skill) `research`** [Optional] - Answers one question from outside the code for `playbooks/write_spec.md`. Ships in the `misc` plugin. Without it, read the primary source yourself.
 - **(cli tool) gh** [Must] - Reads the issue, the PRs and their reviews.
