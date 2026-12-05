@@ -30,7 +30,9 @@ Builds on #339 (ADR 120). Written against `339-auto-spec-review-and-build-choice
 - `skills/sdlc/produce/references/talk.md`, `skills/misc/create-skill/references/talk.md` - new, the same text.
 - `skills/sdlc/{plan-work,produce,qa,setup}/SKILL.md`, `skills/misc/{autonomous,create-skill,retro}/SKILL.md` - step 1 reads `talk.md`; `## Output` ends with the next-step block.
 - `skills/misc/autonomous/SKILL.md` step 2 - what each level does goes in its option, not in text before the question.
-- `skills/misc/create-skill/references/guidelines.md` - the Args and Output rules point to `talk.md`.
+- `skills/misc/create-skill/references/guidelines.md` - the Output rules point to `talk.md`.
+- `skills/misc/create-skill/references/templates/SKILL_TEMPLATE.md` - the Output of the template and the example ends with the next-step block, and the example reads `talk.md` in step 1.
+- `skills/{sdlc/plan-work,sdlc/qa,sdlc/setup,misc/autonomous,misc/retro}/SKILL.md` - a read-only dependency on the host skill of `talk.md`.
 - `CONTRIBUTING.md` - a section with the rules for authors and the two copies.
 - `REVIEWING.md` - a check for the rules.
 - `TESTING.md` - a check that the two copies are the same.
