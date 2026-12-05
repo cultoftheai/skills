@@ -108,7 +108,7 @@ Group 5 of `/sdlc:setup` asks for the delivery path of the repository. Each key 
 
 | Key | Values | Default |
 | --- | --- | --- |
-| `specs.delivery` | `pr` puts each spec on its own Spec PR, `direct` commits it with no PR | `pr` |
+| `specs.delivery` | `pr` puts each spec on its own Spec PR for review, `direct` commits it with no PR after the person approves it in chat | `pr` |
 | `specs.build_after` | `review` builds on an open Spec PR once it is reviewed, `merge` waits for its merge. Ignored with `direct` | `review` |
 | `specs.author` | `produce` writes the specs, `person` writes them by hand and runs `produce <spec-path>` | `produce` |
 | `review.checks` | the reviews that run, a subset of `["spec","code"]` | `["spec","code"]` |
@@ -157,7 +157,7 @@ The playbooks are plain files in `skills/sdlc/plan-work/playbooks/`, one for eac
 | `story with tasks` | none, next: `produce` on each open task |
 | `done`: the issue is closed, or a merged PR closes it | none, no next step |
 | the PR state below: an open Code PR closes the task, or is the target | the playbook of that state |
-| `no spec` | `write_spec.md` |
+| `no spec` | `write_spec.md`: asks the open questions up to a depth the person confirms, then opens the Spec PR for review, or with `direct` asks for the approval in chat |
 | `spec in review`: an open Spec PR that is not ready | `answer_review.md`, `qa` `spec.md`, the person approves, or `merge.md` |
 | `spec ready`: a ready spec and nothing built | `implement_spec.md` |
 | `built`: code commits on the task branch, no local proof for its head | `prove_branch.md` |
