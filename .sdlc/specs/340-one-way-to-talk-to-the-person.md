@@ -19,6 +19,7 @@ Builds on #339 (ADR 120). Written against `339-auto-spec-review-and-build-choice
   ```
 
   Several next steps are bullets in run order. No next step is `None - <reason>.`. Machine lines that a brief asks for, such as the `result:` lines of an unattended brief, stay after the block.
+- A question with no fitting option, such as a path or a name, goes in plain text with its ID.
 - A typed-word gate, such as the typed `merge`, stays a plain-text question with an ID. It never becomes an option to click.
 - A run with no person to answer asks nothing, as today.
 
