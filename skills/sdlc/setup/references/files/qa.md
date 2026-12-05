@@ -44,7 +44,3 @@ The run and test sections of the README and of the development guide, and `QA.md
 
 - Each port and URL matches a config file or an answer.
 - The file names environment variables only, never their values.
-
-## Size
-
-At most about 60 lines.

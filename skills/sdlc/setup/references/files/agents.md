@@ -39,7 +39,3 @@ Kind `agents`. A coding agent loads this file at the start of every session, so 
 ## Checks
 
 - No section copies a guide. It links to it.
-
-## Size
-
-At most about 50 lines.

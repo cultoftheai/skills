@@ -39,7 +39,3 @@ None.
 
 - Each checklist item comes from a guide rule or an answer, and no CI check covers it.
 - Each hint is an HTML comment, so it does not show in the PR.
-
-## Size
-
-At most about 25 lines.
