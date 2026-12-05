@@ -5,7 +5,7 @@ State: the review row of `spec in review`: the open Spec PR `<spr>` has no `<pre
 ## Steps
 
 1. **Run the spec review** - Run `/sdlc:qa <spr>`: read `../qa/SKILL.md` and run its steps with the target `<spr>` and no flag. Its spec review starts a fresh subagent that gets only paths and SHAs. Add nothing from this session to its brief. When `qa` names another check than `spec review`, or posts no `<prefix> [spec]` review, say so and go to SKILL.md step 6.
-2. **Review passed?** - Read the new `<prefix> [spec]` review: its link, and each finding with its severity and location, inline or in its body. The review passes when it has no `blocking` or `should-fix` finding. Report the verdict and each finding. On a pass, go to step 3. Else offer no build choice: name the state again as SKILL.md steps 2 and 3 say, without running its playbook, give the next step of its row, and go to SKILL.md step 6.
+2. **Review passed?** - Read the new `<prefix> [spec]` review: its link, and each finding with its severity and location, inline or in its body. The review passes when it has no `blocking` or `should-fix` finding. Report the verdict and each finding. On a pass, go to step 3. Else offer no build choice: name the state again as SKILL.md steps 2 and 3 say, without running its playbook. Give `/sdlc:produce <task>` as the next step when its row names a playbook, else the next step of its row. Go to SKILL.md step 6.
 3. **Build now or later?** - Ask the person to pick one:
    - **Build now** - merge Spec PR #<spr> through `merge.md` and its gates, then build the task in this conversation. Go to step 4.
    - **Later** - leave Spec PR #<spr> for review and merge. Change nothing more, give `/sdlc:produce <task>` as the next step, and go to SKILL.md step 6.
