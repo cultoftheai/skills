@@ -70,4 +70,4 @@ flowchart TD
 
 - What the check posts, as the Output section of its playbook says, or nothing.
 - A report: the target and its head commit, the checks it has, the check that ran or none with the reason, and the report of the playbook.
-- At the end, the next step in the block of `../produce/references/talk.md`: `/sdlc:qa <target>` when the check passed and the head still misses a check, `/sdlc:produce <target>` after any other check or at `all checked`, and with `--local` `None - the caller takes the findings.`
+- At the end, the next step in the block of `../produce/references/talk.md`: `/sdlc:qa <target>` when the check passed and the head still misses a check, `/sdlc:produce <target>` after any other check or at `all checked`, with `--local` `None - the caller takes the findings.`, and after a stop, the cause to fix first, such as `/sdlc:setup`

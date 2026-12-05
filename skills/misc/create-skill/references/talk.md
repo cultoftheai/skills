@@ -34,10 +34,11 @@ End each answer with this block, after a blank line:
 
 **Next step**
 
-`/sdlc:produce 42`
+`/<plugin>:<skill> <target>`
 ```
 
 - Write a command in backticks, so the person can run it as written. Write a thing that only the person can do as a plain sentence.
 - Write each of several next steps as a bullet, in the order to run them.
 - When there is no next step, write `None - <reason>.`
+- When a skill runs inside another skill, as `produce` runs `qa`, give no block. Only the outer skill ends its answer with one.
 - Put nothing of the answer after the block. Lines for a machine that a brief asks for, such as `result:`, stay after the block.

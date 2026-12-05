@@ -19,7 +19,7 @@ Detect first. Each question then shows the detected value, or the default in `re
 
 ## Groups
 
-Ask in this order. Each group is one message.
+Ask in this order. Each group is one turn: up to 4 interactive questions in each call, and each key with no fitting option in plain text with its ID.
 
 1. Repository: `default_branch`, `issue.tracker`.
    - When `issue.tracker` is picked, ask it even when it was detected. On a move, offer the tracker that the person named. Offer GitHub (marked as detected when it was), Jira and Linear, and let the person type another tracker. A typed tracker other than `github`, `jira` or `linear` is a hard stop: name it and go to step 9. For Jira and Linear, say that the skills work through the connected Jira or Linear tool.
