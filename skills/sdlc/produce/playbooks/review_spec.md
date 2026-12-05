@@ -1,10 +1,10 @@
 # Review the spec
 
-State: the review row of `spec in review`: the open Spec PR `<spr>` has no `<prefix> [spec]` review whose commit is its head, and `spec` is in `review.checks`. `write_spec.md` also runs it right after it opens the Spec PR. The input is the task and `<spr>`. `<prefix>` is `review.prefix`.
+State: the review row of `spec in review`: the open Spec PR `<spr>` has no `:robot: [spec]` review whose commit is its head. `write_spec.md` also runs it right after it opens the Spec PR. The input is the task and `<spr>`.
 
 ## Steps
 
-1. **Run the spec review** - Read the head and the spec path with `gh pr view <spr> --json headRefOid,files`: the spec path is the file of the PR under `<specs.path>/`. Start one fresh subagent: follow `orchestrator` when it is installed. Else start a subagent with an empty context, not a copy of this conversation: in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history. Give it only this brief, filled in, and take its final message as its result:
+1. **Run the spec review** - Read the head and the spec path with `gh pr view <spr> --json headRefOid,files`: the spec path is the file of the PR under `.sdlc/specs/`. Start one fresh subagent: follow `orchestrator` when it is installed. Else start a subagent with an empty context, not a copy of this conversation: in Claude Code a new `Agent` call that does not fork, in Codex a new `codex exec "<brief>"` session, which has no history. Give it only this brief, filled in, and take its final message as its result:
 
    ```
    Goal: run `/sdlc:qa <spr>` once and report the spec review it posts.
@@ -17,13 +17,13 @@ State: the review row of `spec in review`: the open Spec PR `<spr>` has no `<pre
 
    End with these lines:
    check: <the check that qa named>
-   review: <the link of the <prefix> [spec] review, or none>
+   review: <the link of the :robot: [spec] review, or none>
    verdict: pass|findings
    findings: <each finding with its severity and location, or none>
    ```
 
-   When the result names another check than `spec review`, has no `<prefix> [spec]` review for the head, or has no result, say so and go to SKILL.md step 6.
-2. **Review passed?** - Read the result of the subagent, and check its link against the new `<prefix> [spec]` review on the PR: each finding with its severity and location, inline or in its body. The review passes when it has no `blocking` or `should-fix` finding. Report the verdict and each finding. On a pass, go to step 3. Else offer no build choice: name the state again as SKILL.md steps 2 and 3 say, without running its playbook. Give `/sdlc:produce <task>` as the next step when its row names a playbook, else the next step of its row. Go to SKILL.md step 6.
+   When the result names another check than `spec review`, has no `:robot: [spec]` review for the head, or has no result, say so and go to SKILL.md step 6.
+2. **Review passed?** - Read the result of the subagent, and check its link against the new `:robot: [spec]` review on the PR: each finding with its severity and location, inline or in its body. The review passes when it has no `blocking` or `should-fix` finding. Report the verdict and each finding. On a pass, go to step 3. Else offer no build choice: name the state again as SKILL.md steps 2 and 3 say, without running its playbook. Give `/sdlc:produce <task>` as the next step when its row names a playbook, else the next step of its row. Go to SKILL.md step 6.
 3. **Build now or later?** - Ask the person to pick one:
    - **Build now** - merge Spec PR #<spr> through `merge.md` and its gates, then build the task in this conversation. Go to step 4.
    - **Later** - leave Spec PR #<spr> for review and merge. Change nothing more, give `/sdlc:produce <task>` as the next step, and go to SKILL.md step 6.
@@ -40,5 +40,5 @@ State: the review row of `spec in review`: the open Spec PR `<spr>` has no `<pre
 
 ## Output
 
-- The `<prefix> [spec]` review that `qa` posted from the subagent, with its link.
+- The `:robot: [spec]` review that `qa` posted from the subagent, with its link.
 - For the report: the verdict and each finding by severity, the choice of the person, and on Build now the output of `merge.md` and of `implement_spec.md`. Next step: on findings, `/sdlc:produce <task>` when the state row names a playbook, else the next step of the row; on Later or a stop of `merge.md`, `/sdlc:produce <task>`; on Build now, a bare `/sdlc:produce`.

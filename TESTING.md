@@ -4,7 +4,7 @@ This repository holds skills. There is no app and no test runner. QA runs a skil
 
 ## Before the run
 
-- Use a scratch GitHub repository with `.sdlc/settings.json` and the plugins installed. Never use a real project.
+- Use a scratch GitHub repository with the plugins installed, and run `/sdlc:setup` in it. Never use a real project.
 - Make a scratch task with acceptance criteria for the run.
 
 ## Headless QA

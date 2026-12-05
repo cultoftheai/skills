@@ -8,7 +8,7 @@ Level: the activator gives the level: `step`, `roles` or `full`. Put it in each 
 
 Keep a log: each check named with the head, the check that ran, its result and its review or comment link.
 
-1. **Load settings** - Load the settings as SKILL.md step 1 says, with its defaults. With no settings file, stop.
+1. **Load context** - Load the context as SKILL.md step 1 says.
 2. **Name the checks** - Read the target and name its checks as SKILL.md steps 2 and 3 say. Read only: run no check and post nothing. The checks are those of `references/checks.md`. A `--local` target or an invalid target stops the run. Add the head and the check named to the log.
 3. **Pick the step** - Take the first match:
 
@@ -67,7 +67,6 @@ At `full`, a row of this table wins over a row of `## Answers` for the same poin
 
 | Stop | Levels | When | Report |
 | --- | --- | --- | --- |
-| No settings | any | `.sdlc/settings.json` does not exist | `Run /setup first.` Never run `setup`. |
 | Invalid target | any | SKILL.md step 2 names an invalid target | Its cause - the target |
 | Local target | any | The target has `--local` | "the local review gives its findings to its caller; run it from `/sdlc:produce`" - the target |
 | Failed check | any | A check gives the result `fail` | The check, its findings and its link, and the next step `/sdlc:produce <target>`, with the PR, the issue or the spec path that was the target |

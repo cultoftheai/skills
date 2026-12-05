@@ -6,7 +6,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
 
 1. **Find the broken pairs** - From the state read, take the pair of the issue under its parent, and the pair of each sub-issue under the issue, open or closed. A pair is broken when it is not a story under an epic or a task under a story. Check every pair. Do not stop at the first broken one.
 2. **Name each pair** - Name the state as `invalid shape`. Write one line for each broken pair: `<child link> (<kind>) under <parent link> (<kind>): expected <shape>. Step: <step>.` Write `no kind` for an issue that has none, and `closed` after the kind of a closed child, as in `(task, closed)`.
-   - Link: the web URL of the issue as the tracker tool gives it (GitHub `url`, which `parent` and `subIssues` carry; Linear `url`; Jira `<site>/browse/<key>`, where `<site>` is the scheme and host of the `self` URL that the Jira tool gives for the issue; when `self` is a gateway URL on `https://api.atlassian.com/ex/jira/<cloud id>/`, `<site>` is the site URL that the Jira tool gives for that cloud id, read once). When the state read lacks it (on GitHub, for the input issue itself), read the issue again for it. That is a read, not a change. When no URL can be had, give the number or key and say that the link is missing.
+   - Link: the web URL of the issue, the `url` that GitHub gives and that `parent` and `subIssues` carry. When the state read lacks it (for the input issue itself), read the issue again for it. That is a read, not a change. When no URL can be had, give the number and say that the link is missing.
    - Expected shape, by the kind of the child:
      - A task: `a task under a story`.
      - A story: `a story under an epic`.
@@ -24,7 +24,7 @@ State: `invalid shape`. The issue, its parent or a sub-issue forms a pair that i
      | 6 | A story under a story | Make it a task of that story when it is one slice of it, else move it under an epic. |
      | 7 | A story under a task | Move it under an epic. |
 
-     To make an issue a kind is to set its tracker type: the value of `issue.types` for that kind, or of `subtask` for a task under a story. Where SKILL.md step 2 takes the kind from the body (a tracker with no types, or a type that two kinds share), it is also to give its body the heading of the kind and take out the heading of any other kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
+     To make an issue a kind is to give its body the heading of the kind and take out the heading of any other kind: `## Stories` for an epic, `## Problem` for a story, `## Goal` for a task.
    - Conflict: when the steps of two lines make one issue two different kinds, add one line after them: `Conflict: <issue link> gets the kind <kind> in one step and <kind> in another. Take one of the two steps, then run plan-work again.`
 3. **Report** - Add the line `Nothing was changed on the tracker.`, word for word, and the next step: take the steps (of a conflict, only one of the two), then run `plan-work` on the issue again, and on each other issue that a step makes a kind. Go to SKILL.md step 6.
 

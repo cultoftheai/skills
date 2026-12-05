@@ -4,13 +4,13 @@ State: `epic with missing stories`. The input is an open epic with a story line 
 
 ## Steps
 
-1. **Find the missing lines** - Take each story line of the epic from the state read. A line is missing when it neither holds the number or key of a child issue as a whole reference (such as `#42` or `ABC-12`, so `#42` does not hold `#4`) nor is the whole title of a child issue, ignoring case (so the line "Login with SSO" is not the title "Login"). A child counts whether it is open or closed.
+1. **Find the missing lines** - Take each story line of the epic from the state read. A line is missing when it neither holds the number of a child issue as a whole reference (such as `#42`, so `#42` does not hold `#4`) nor is the whole title of a child issue, ignoring case (so the line "Login with SSO" is not the title "Login"). A child counts whether it is open or closed.
 2. **Draft the stories** - From the title, body and comments of the epic in the state read, draft one story for each missing line. Ask the person no questions.
    - Title: the story line.
    - Body: exactly two sections, `## Problem` and `## Outcome`, written from the epic. Add no other section. The `plan-work` run on each new story adds the rest.
    - Blockers: give a draft another story of the epic as a blocker only when the draft cannot start before that story merges. Stories that can be built in parallel get none. The blocker can be another draft or an existing child. Only drafts get blockers.
 3. **Approved?** - Show each draft's title, problem, outcome and blockers. If the person changes a draft, go to step 2. If the person declines, create nothing and go to SKILL.md step 6. If the person approves, go to step 4.
-4. **Create the stories** - Create the drafts under the epic in blocking order, so that each blocker exists first. Give each one the type `issue.types.story` when it is set, and its blockers. Do this as `## Create` in the tracker reference says. Go to SKILL.md step 6.
+4. **Create the stories** - Create the drafts under the epic in blocking order, so that each blocker exists first. Give each one its blockers. Do this as `## Create` in the tracker reference says. Go to SKILL.md step 6.
 
 ## Rules
 
