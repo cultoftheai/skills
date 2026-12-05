@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Amends ADR 119: with `specs.delivery` `pr`, `write_spec.md` goes on to the spec review after it opens the Spec PR. Keeps `specs.build_after` for the runs that do not take **Build now**.
+Accepted. Amends ADR 119: with `specs.delivery` `pr`, `write_spec.md` goes on to the spec review after it opens the Spec PR. Amends ADR 92: an unattended run that opened a Spec PR stops after its spec review, whatever `specs.build_after` says. Keeps `specs.build_after` for the runs that do not take **Build now**.
 
 ## Context
 
