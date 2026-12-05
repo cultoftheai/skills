@@ -79,7 +79,14 @@ flowchart LR
 
 ### Setting up with `setup`
 
-`/sdlc:setup` creates the SDLC files of the repository from basic files that are easy to change. It asks no questions about configuration. It shows the files it will create and asks one yes or no before it writes. It never overwrites a file that exists, and lists what it created and what it kept. Nothing is committed.
+`/sdlc:setup` creates the SDLC files of the repository from basic files that are easy to change. It asks no questions about configuration.
+
+1. It says whether `.sdlc/` exists and lists each file that is already there as kept.
+2. It asks one yes or no question for each missing item: `SDLC.md`, `CONTRIBUTING.md`, `REVIEWING.md`, `TESTING.md`, and the templates as one item. It creates the folders and `.sdlc/.gitignore` without asking.
+3. It sums up each path as created, kept or declined.
+4. It offers to fill the guides from the repository: the guides it created, and the guides that are still the basic file. It scans the repository, asks in one turn only what the scan did not answer, shows each draft and writes it after a yes. `skills/sdlc/setup/references/fill.md` says what it scans and asks for each guide.
+
+It never overwrites a file without a yes, and nothing is committed.
 
 | Path | Holds |
 | --- | --- |

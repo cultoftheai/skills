@@ -14,7 +14,7 @@ Each `sdlc` skill read `.sdlc/settings.json` and stopped with `Run /setup first.
 - Fix each value in the skill text where it is used: the paths under `.sdlc/`, the guides `CONTRIBUTING.md`, `REVIEWING.md` and `TESTING.md` at the repo root, the templates in `.sdlc/templates/` with the skill's own template as the fallback, a Spec PR for each spec, both reviews, `:robot:` as the prefix, 2 rounds and the docs before the merge.
 - Read the default branch from `gh repo view` once at load.
 - Support GitHub issues only. Drop Jira and Linear.
-- `setup` only creates the missing files: `SDLC.md`, the three guides, the templates and the `.sdlc` folders. It asks one yes or no and never overwrites a file.
+- `setup` checks whether `.sdlc/` exists, asks one yes or no for each missing file (`SDLC.md`, the three guides, the templates as one item), and creates the `.sdlc` folders without asking. It sums up what it created, then offers to fill the guides from a scan of the repository. It asks only what the scan does not answer and writes each guide after a yes. It never overwrites a file without a yes.
 - `SDLC.md` at the repo root documents the default flow. No skill reads it.
 - `/misc:autonomous` asks the level on each run, unless `--level` gives it. With no person it uses `step`. `autonomy.full_repos` and its guard are gone. `full` keeps its warning.
 
