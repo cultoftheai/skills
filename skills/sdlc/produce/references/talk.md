@@ -5,11 +5,12 @@ Follow this file in each message to the person, in SKILL.md and in each playbook
 ## Ask
 
 - Ask with the interactive question tool when the harness has it: `AskUserQuestion` in Claude Code, `request_user_input` in Codex. Else ask in plain text, as `## Plain text` says.
-- Give each question an ID: `Q1`, `Q2` and so on. Count up through the whole run, across the playbooks. Never use an ID twice.
-- Ask a question again with the same ID when the answer is not one that the question takes.
+- Give each question an ID: `Q1`, `Q2` and so on. Count up through the whole run, across the playbooks. Never give a new question an ID that the run already used.
+- When an answer is not one that the question takes, ask the question again with the same ID.
 - Put the ID at the start of the question text, for example `Q3. Build now or later?`. Keep the header a short topic word, such as `Build`, with no ID.
 - Give each question of one tool call its own ID, in order. The tool takes up to 4 questions in one call. Ask the rest in the next call.
-- Give 2 to 4 options. Put the suggested answer first and add `(Recommended)` to its label. Give an option no ID.
+- Give 2 to 4 options. Put the suggested answer first and add `(Recommended)` to its label. Give an option no ID. The person can always type another answer.
+- When no option fits, such as for a path or a name, ask in plain text with the ID.
 - Before the question, give only the facts that the person needs to answer, such as a draft, a table or a finding. Do not write the question or its options in that text.
 - Ask a typed-word gate, such as the typed `merge`, in plain text. Never make it an option to click.
 
