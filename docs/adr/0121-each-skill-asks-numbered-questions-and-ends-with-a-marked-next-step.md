@@ -13,7 +13,7 @@ The `sdlc` and `misc` plugins install on their own. A skill can read a file of a
 ## Decision
 
 - One run-time file, `references/talk.md`, holds the rules. Each plugin has one copy in a host skill: `skills/sdlc/produce/references/talk.md` and `skills/misc/create-skill/references/talk.md`. The two files are the same. `TESTING.md` checks them with `diff`.
-- Each skill that asks the person something or reports to the person reads the copy of its plugin in step 1: `plan-work`, `produce`, `qa`, `setup`, `autonomous`, `create-skill` and `retro`. Its playbooks and references follow it from the context. No skill copies the rules.
+- Each skill that asks the person something or reports to the person reads the copy of its plugin in step 1: `plan-work`, `produce`, `qa`, `setup`, `autonomous`, `create-skill` and `retro`. Its playbooks and references follow it from the context. No skill copies the rules. A dependency on a sibling skill in the same plugin is [Must], as `produce` already names `plan-work` and `qa`: the plugin always ships both skills, so the read cannot fail. `CONTRIBUTING.md` asks for optional dependencies on other skills because a skill of the other plugin may be missing.
 - The rules:
   - Ask with the interactive question tool when the harness has it: `AskUserQuestion` in Claude Code, `request_user_input` in Codex. Else ask in plain text.
   - Give each question an ID, `Q1`, `Q2` and so on, at the start of the question text, as `Q3. Build now or later?`. The header stays a short topic word with no ID. IDs count up through the whole run. A question asked again after an answer it does not take keeps its ID. Options get no ID. The suggested option comes first, with `(Recommended)`.
@@ -23,7 +23,9 @@ The `sdlc` and `misc` plugins install on their own. A skill can read a file of a
   - Write short sentences with common words, one idea in each sentence.
   - A typed-word gate, such as the typed `merge` of `merge.md`, stays a plain-text question with an ID. It never becomes an option to click.
   - End each answer with the next-step block: a blank line, a `---` line, a `**Next step**` label and the command in backticks or the action of the person. Several next steps are bullets in run order. No next step is `None - <reason>.`. Machine lines that a brief asks for, such as the `result:` lines of an unattended brief, stay after the block.
-- The `## Output` section of each of these skills ends with the block. `qa` names a next step for the first time: `/sdlc:qa <target>` when the check passed and the head still misses a check, else `/sdlc:produce <target>`, and `None` with `--local`.
+- A skill that runs inside another skill, as `produce` runs `qa` in `review_spec.md`, gives no block. Only the outer skill does.
+- A group of the `setup` walkthrough is one turn: up to 4 interactive questions in each call, and each key with no fitting option in plain text with its ID.
+- The `## Output` section of each of these skills ends with the block. `qa` names a next step for the first time: `/sdlc:qa <target>` when the check passed and the head still misses a check, else `/sdlc:produce <target>`, `None` with `--local`, and after a stop the cause to fix first, such as `/sdlc:setup`.
 - A run with no person to answer asks nothing, as before. No `references/unattended.md` changes.
 - `CONTRIBUTING.md` has a section for authors, `REVIEWING.md` a check, and the guidelines and the template of `create-skill` point to `talk.md`.
 - An advisor subagent weighed the location of the file, the block format and the place of the ID. Its recommendation was taken.
