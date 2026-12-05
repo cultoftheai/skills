@@ -16,7 +16,7 @@ argument-hint: "<task|spec-path|pr|edit>"
 
 ## Args
 
-- **target** [Must] - Number or key of a task, a spec path such as `.sdlc/specs/42-login.md`, the number of a PR, or a small fix in words in quotes, such as `"fix the typo in the README"`.
+- **target** [Must] - Number of a task, a spec path such as `.sdlc/specs/42-login.md`, the number of a PR, or a small fix in words in quotes, such as `"fix the typo in the README"`.
 
 Ask interactively if any **Must** arg is missing.
 
@@ -24,7 +24,7 @@ Ask interactively if any **Must** arg is missing.
 
 ```mermaid
 flowchart TD
-    A[1. Load settings]
+    A[1. Load context]
     B[2. Read the target]
     C[3. Name the state]
     D{4. Anything to run?}
@@ -32,7 +32,6 @@ flowchart TD
     F[6. Report]
 
     A --> B
-    A -->|No settings| F
     B -->|Invalid target| F
     B --> C
     C --> D
@@ -43,19 +42,17 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.`, name no state and go to step 6. Read `default_branch`, `issue.*`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `specs.delivery` (fallback `pr`), `specs.build_after` (fallback `review`), `specs.author` (fallback `produce`), `spec.storage` (fallback `local`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `review.prefix` (fallback `:robot:`), `review.checks` (fallback `["spec","code"]`) and `docs.before_merge` (fallback `true`). Read the reference for `issue.tracker`: `references/tracker_github.md`, `references/tracker_jira.md` or `references/tracker_linear.md`.
+1. **Load context** - Read the default branch with `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` and call it `<default_branch>`. Read the tracker reference `references/tracker_github.md`.
 2. **Read the target** - Take the first match:
    - A path that ends in `.md`: the task is the leading `<n>-` of the file name. A name with no such prefix is an invalid target. The file must exist in the working tree. A missing file is an invalid target: "no spec at <path>".
-   - A number that `gh pr view <n> --json number,state,files,body,closingIssuesReferences` finds is a PR. A Spec PR is a PR whose files are all under `<specs.path>/` and one of them, outside `<specs.archive_path>/`, has `additions` above 0. Its task is the `<n>` of its `Spec for #<n>` line. With `specs.delivery` `direct`, a Spec PR is an invalid target: "`specs.delivery` is `direct`, so a spec gets no PR". Any other PR is a Code PR. Its task is the one issue in `closingIssuesReferences`. With none, it is a no-ticket PR. With more than one, it is an invalid target: "the PR closes more than one task".
-   - Another number or key: an issue. The task is that issue.
+   - A number that `gh pr view <n> --json number,state,files,body,closingIssuesReferences` finds is a PR. A Spec PR is a PR whose files are all under `.sdlc/specs/` and one of them, outside `.sdlc/specs/archived/`, has `additions` above 0. Its task is the `<n>` of its `Spec for #<n>` line. Any other PR is a Code PR. Its task is the one issue in `closingIssuesReferences`. With none, it is a no-ticket PR. With more than one, it is an invalid target: "the PR closes more than one task".
+   - Another number: an issue. The task is that issue.
    - Text of two or more words: a fix in words. It has no task.
    - Anything else is an invalid target: "not a task, a spec or a PR".
 
-   On an invalid target, say why, name no state and go to step 6. For a fix in words, run `git fetch origin <default_branch>`, then read `references/evidence.md` and the checked-out branch: its name, its commits in `git log origin/<default_branch>..HEAD`, its PRs (`gh pr list --head <branch> --state all --json number,state`) and the newest run of `<work.path>/fix/self-qa.md`. When the branch starts with `fix/` and has an open PR, that no-ticket PR is the target: read it as the last item of the list below says, and go to step 3. Otherwise go to step 3. For every other target, read the state. Read the issue as the tracker reference says. Read its plan-work state as steps 2 and 3 of `../plan-work/SKILL.md` say, without running a playbook, with `## Read state` of the tracker reference. Read `references/threads.md` and `references/evidence.md`. Run `git fetch origin`. Then read:
-   - The PRs of the task: `gh pr list --state all --search "<task>" --json number,state,title,body,headRefName,closingIssuesReferences`. Keep each PR that has the task in `closingIssuesReferences`, and each Spec PR whose body has `Spec for #<task>` and whose head branch starts with `spec/<task>-`. With `specs.delivery` `direct`, keep no Spec PR.
-   - The merged spec: `<specs.path>/<task>-*.md` on `origin/<default_branch>`, outside `<specs.archive_path>/`, the legacy `<task.path>/<task>/SPEC.md`, or the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`.
-   - A spec delivered direct: with `specs.delivery` `direct`, `<specs.path>/<task>-*.md` on a local or `origin` branch `spec/<task>-*`.
-   - A hand-written spec: with `specs.author` `person`, `<specs.path>/<task>-*.md` on a local or `origin` task branch `<task>-*`.
+   On an invalid target, say why, name no state and go to step 6. For a fix in words, run `git fetch origin <default_branch>`, then read `references/evidence.md` and the checked-out branch: its name, its commits in `git log origin/<default_branch>..HEAD`, its PRs (`gh pr list --head <branch> --state all --json number,state`) and the newest run of `.sdlc/work/fix/self-qa.md`. When the branch starts with `fix/` and has an open PR, that no-ticket PR is the target: read it as the last item of the list below says, and go to step 3. Otherwise go to step 3. For every other target, read the state. Read the issue as the tracker reference says. Read its plan-work state as steps 2 and 3 of `../plan-work/SKILL.md` say, without running a playbook, with `## Read state` of the tracker reference. Read `references/threads.md` and `references/evidence.md`. Run `git fetch origin`. Then read:
+   - The PRs of the task: `gh pr list --state all --search "<task>" --json number,state,title,body,headRefName,closingIssuesReferences`. Keep each PR that has the task in `closingIssuesReferences`, and each Spec PR whose body has `Spec for #<task>` and whose head branch starts with `spec/<task>-`.
+   - The merged spec: `.sdlc/specs/<task>-*.md` on `origin/<default_branch>`, outside `.sdlc/specs/archived/`, or the legacy `.sdlc/task/<task>/SPEC.md`.
    - On the open Spec PR: its threads (`## List` of `references/threads.md`), its reviews with their `commit_id` (`gh api repos/{owner}/{repo}/pulls/<spr>/reviews`) and its head (`gh pr view <spr> --json headRefOid`).
    - The task branch, its code commits and its evidence, as `references/evidence.md` says.
    - On an open Code PR of the task, or an open Code PR as the target: read `references/pr_state.md` and `references/gates.md`, then read that PR as `## Read the PR` of `references/pr_state.md` says.
@@ -67,29 +64,25 @@ flowchart TD
    | 2 | `story with tasks` | The plan-work state is `story with tasks` | none, next: `/sdlc:produce <task>` for each open task |
    | 3 | `done` | The issue is closed, or a merged PR has the task in `closingIssuesReferences` | none, no next step |
    | 4 | the state of `references/pr_state.md` | An open PR has the task in `closingIssuesReferences`, or the target is an open Code PR | the playbook of that state |
-   | 5 | `no spec` | No merged spec, no spec delivered direct, no hand-written spec, no open Spec PR, and the target is not a spec path | `write_spec.md`. With `specs.author` `person`: none, next: write `<specs.path>/<task>-<slug>.md`, where `<slug>` is a short kebab-case name from the issue title, then `/sdlc:produce <specs.path>/<task>-<slug>.md` |
+   | 5 | `no spec` | No merged spec, no open Spec PR, and the target is not a spec path | `write_spec.md` |
    | 6 | `spec in review` | An open Spec PR that is not ready | the sub-step below |
    | 7 | `spec ready` | A ready spec, and no task branch with code commits | `implement_spec.md` |
    | 8 | `built` | A task branch with code commits, and its newest `self-qa.md` run is not a pass that counts for its head | `prove_branch.md` |
    | 9 | `proven` | A task branch whose newest `self-qa.md` run is a pass that counts for its head | `open_pr.md` |
    | 10 | `fix to make` | A fix in words, as below | `make_fix.md` |
 
-   A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". A fix in words takes row 9 when the checked-out branch starts with `fix/`, its slug and commit subjects are the same edit, it has commits and no PR, and its newest run of `<work.path>/fix/self-qa.md` is a pass that counts for its head. In every other case it takes row 10.
+   A no-ticket PR skips rows 1 to 3 and 5 to 9: open, it takes row 4; merged, `done`; closed, an invalid target, "the PR is closed". A fix in words takes row 9 when the checked-out branch starts with `fix/`, its slug and commit subjects are the same edit, it has commits and no PR, and its newest run of `.sdlc/work/fix/self-qa.md` is a pass that counts for its head. In every other case it takes row 10.
 
-   A spec is ready when it is merged, delivered direct, hand-written on the task branch, or, while the task has no open Spec PR, given as the target path. With `specs.build_after` `review`, an open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `<prefix> [spec]` review whose commit is its head. That review is needed only when `spec` is in `review.checks`. With `specs.build_after` `merge`, an open Spec PR is never ready. An open finding is a `blocking` or `should-fix` finding of the newest `<prefix> [spec]` review, inline or in its body, except an inline finding whose newest reply is a `<prefix> declined:` or `<prefix> follow-up:` reply.
+   A spec is ready when it is merged, or, while the task has no open Spec PR, given as the target path. An open Spec PR is also ready when it has no thread with `needs_reply`, no open finding, and a `:robot: [spec]` review whose commit is its head. An open finding is a `blocking` or `should-fix` finding of the newest `:robot: [spec]` review, inline or in its body, except an inline finding whose newest reply is a `:robot: declined:` or `:robot: follow-up:` reply.
 
    Sub-step of `spec in review` on the Spec PR `<spr>`, first match:
 
    | Matches when | Playbook |
    | --- | --- |
    | A thread with `needs_reply` | `answer_review.md` |
-   | No `<prefix> [spec]` review whose commit is the head, and `spec` is in `review.checks` | qa `spec.md` |
-   | A `blocking` or `should-fix` finding only in the body of the newest `<prefix> [spec]` review | none, next: the person answers the finding on PR #<spr> |
+   | No `:robot: [spec]` review whose commit is the head | qa `spec.md` |
+   | A `blocking` or `should-fix` finding only in the body of the newest `:robot: [spec]` review | none, next: the person answers the finding on PR #<spr> |
    | An open finding | `answer_review.md` |
-   | With `specs.build_after` `merge`, no review with the state `APPROVED`, and the repository is not solo by the `approval` gate of `references/gates.md` | none, next: the person approves PR #<spr> |
-   | With `specs.build_after` `merge`, any other case | `merge.md` |
-
-   In `spec in review`, with `specs.build_after` `merge`, also say that the build waits for the merge of Spec PR #<spr>.
 4. **Anything to run?** - When the row names a playbook file, go to step 5. For "qa `<file>`", change nothing and give the next step `/sdlc:qa <pr>`, on the PR of that row. For a `none, next:` row, change nothing in the repository, on the tracker or on a PR, and give that text as the next step. Fill in each `<…>` so the person can run the command as written. Go to step 6.
 5. **Run the playbook** - Read `playbooks/<file>` and run its steps with the target, the task and what step 2 read.
 6. **Report** - Give the report from the Output section.
@@ -104,4 +97,4 @@ flowchart TD
 ## Output
 
 - What the playbook changed, or nothing.
-- A report: the target and its task, the state found with the facts that matched it, the playbook that ran or none, the playbook's output, and the next step. On no settings or an invalid target, the cause and no state.
+- A report: the target and its task, the state found with the facts that matched it, the playbook that ran or none, the playbook's output, and the next step. On an invalid target, the cause and no state.

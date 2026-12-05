@@ -6,7 +6,7 @@ An unattended run of `plan-work` takes a loose description, an epic or a story, 
 
 Level: the activator gives the level: `step`, `roles` or `full`. Put it in the brief. At `step` and `roles` the run is as below. At `roles` only the activator changes: it asks the person before it runs the hand-off. At `full` each question gets a decision from `## Answers at full`, so the run does not stop on an open or unanswered question.
 
-1. **Load settings** - Load the settings as SKILL.md step 1 says. When `.sdlc/settings.json` does not exist, stop with "No settings". Never run `setup`.
+1. **Load context** - Load the context as SKILL.md step 1 says. Never run `setup`.
 2. **Name the state** - The queue starts with the target: an issue, or the loose description. Take the first item of the queue. Read its state and name it as SKILL.md steps 2 and 3 say. Read only: change nothing on the tracker.
 3. **Stop or pass** - Take the first match:
    - The `until` state that the activator gave: leave the issue and every issue under it, keep "reached <state>", and go to step 6.
@@ -70,8 +70,7 @@ A stop holds the issue and every issue under it, and the run goes on with the re
 
 | Stop | Levels | When | Report |
 | --- | --- | --- | --- |
-| No settings | any | `.sdlc/settings.json` does not exist | `Run /setup first.` Ends the run. Target: the repository. |
-| No tracker tool | any | SKILL.md step 2 finds no tool for `issue.tracker` | The missing tool. Ends the run. Target: the target of the run. |
+| No tracker tool | any | SKILL.md step 2 finds no `gh` | The missing tool. Ends the run. Target: the target of the run. |
 | Tracker error | any | A read, a create or an edit on the tracker fails | The command and its error, and for a split the tasks created and the tasks not created. Ends the run. Target: the issue. |
 | Duplicate | any | Step 2 of `frame_raw_description.md` or `complete_story.md` names a duplicate | Each duplicate with its link. Target: the issue or the description. |
 | Criteria missing | any | Step 5 of `frame_raw_description.md` or `complete_story.md` writes nothing | What is missing. Target: the issue or the description. |

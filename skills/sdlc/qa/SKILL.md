@@ -24,7 +24,7 @@ Ask interactively if any **Must** arg is missing.
 
 ```mermaid
 flowchart TD
-    A[1. Load settings]
+    A[1. Load context]
     B[2. Read the target]
     C[3. Name the checks]
     D{4. Anything to check?}
@@ -32,7 +32,6 @@ flowchart TD
     F[6. Report]
 
     A --> B
-    A -->|No settings| F
     B --> C
     B -->|Invalid target| F
     C --> D
@@ -43,12 +42,12 @@ flowchart TD
 
 ## Flow steps
 
-1. **Load settings** - If `.sdlc/settings.json` does not exist, say `Run /setup first.` and go to step 6. Read `default_branch`, `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `specs.delivery` (fallback `pr`), `specs.author` (fallback `produce`), `task.path` (fallback `.sdlc/task`), `work.path` (fallback `.sdlc/work`), `spec.storage` (default `local`), `review.prefix` (default `:robot:`) and `review.checks` (default `["spec","code"]`). Read `references/checks.md` and `references/threads.md`.
+1. **Load context** - Read the default branch with `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` and call it `<default_branch>`. Read `references/checks.md` and `references/threads.md`.
 2. **Read the target** - Take the first line that matches:
-   - `--local` with a task number or `-`: a local target. Its folder is `<work.path>/<task>/`, or `<work.path>/fix/` for `-`.
+   - `--local` with a task number or `-`: a local target. Its folder is `.sdlc/work/<task>/`, or `.sdlc/work/fix/` for `-`.
    - A path that ends in `.md`: a spec path. When no file is at that path, it is an invalid target.
-   - `gh pr view <target> --json number,state,files,body,closingIssuesReferences,headRefOid` finds a PR. A PR that is not open is an invalid target ("the PR is not open"). A Spec PR lists at least one file, every path under `<specs.path>/`, and one path outside `<specs.archive_path>/` with `additions` above 0. With `specs.delivery` `direct`, a Spec PR is an invalid target ("`specs.delivery` is `direct`, so a spec gets no PR"). Any other PR is a Code PR.
-   - A number or key of an issue: take its open Code PR: for each PR in `gh issue view <n> --json closedByPullRequestsReferences`, keep it when `gh pr view <m> --json state` is `OPEN`, and read it as a PR, as the line above says. More than one open PR is an invalid target ("more than one open PR closes the issue"). With none, take its open Spec PR (`gh pr list --state open --json number,headRefName` with a head that starts with `spec/<n>-`, only with `specs.delivery` `pr`), else its spec (`<specs.path>/<n>-*.md`, `<task.path>/<n>/SPEC.md`, the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`, with `specs.delivery` `direct` `<specs.path>/<n>-*.md` on a local or `origin` branch `spec/<n>-*`, or with `specs.author` `person` `<specs.path>/<n>-*.md` on a local or `origin` task branch `<n>-*`) as a spec path. A spec found on a branch is read at the head of that branch. With none of these, it is an invalid target ("no spec and no open PR").
+   - `gh pr view <target> --json number,state,files,body,closingIssuesReferences,headRefOid` finds a PR. A PR that is not open is an invalid target ("the PR is not open"). A Spec PR lists at least one file, every path under `.sdlc/specs/`, and one path outside `.sdlc/specs/archived/` with `additions` above 0. Any other PR is a Code PR.
+   - A number or key of an issue: take its open Code PR: for each PR in `gh issue view <n> --json closedByPullRequestsReferences`, keep it when `gh pr view <m> --json state` is `OPEN`, and read it as a PR, as the line above says. More than one open PR is an invalid target ("more than one open PR closes the issue"). With none, take its open Spec PR (`gh pr list --state open --json number,headRefName` with a head that starts with `spec/<n>-`), else its spec (`.sdlc/specs/<n>-*.md` or `.sdlc/task/<n>/SPEC.md`) as a spec path. With none of these, it is an invalid target ("no spec and no open PR").
    - Anything else is an invalid target ("not a spec, a PR, an issue or a --local task").
 
    On an invalid target, check nothing and go to step 6.
@@ -63,7 +62,7 @@ flowchart TD
 2. Run at most one check in a run.
 3. Run each check in subagents with a fresh context. Give them only the paths, numbers and SHAs their brief asks for: no summary, plan or opinion from this session.
 4. Never commit, push, edit or write a file in the repository, resolve a thread, open an issue, approve or request changes. On a PR, add only the review or comment of the check that runs.
-5. Ask no round-limit question. Do not read `review.max_rounds`.
+5. Ask no round-limit question.
 
 ## Output
 

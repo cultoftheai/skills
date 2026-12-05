@@ -4,17 +4,17 @@ State: `official QA`. Input: a Code PR and its head commit from SKILL.md step 3.
 
 ## Steps
 
-1. **Read settings** - Read `work.path` (fallback `.sdlc/work`), `specs.path` (fallback `.sdlc/specs`), `specs.archive_path` (fallback `.sdlc/specs/archived`), `task.path` (fallback `.sdlc/task`), `spec.storage` (default `local`), `review.prefix` (default `:robot:`) and `guides.qa`. If `guides.qa` is `null`, say that the run has no QA guide.
+1. **Read the guide** - The QA guide is `TESTING.md` at the repo root. If it is missing or empty, say that the run has no QA guide.
 2. **Collect inputs** - Run `gh pr view <pr> --json number,headRefOid,closingIssuesReferences`. Take `<task>` from `closingIssuesReferences` (none for a no-ticket fix). Make a temporary folder outside the repository. When `<task>` exists, save the acceptance criteria from `gh issue view <task> --json title,body`.
-3. **Check out the head** - Run `git fetch origin pull/<pr>/head`. Attach a clean detached worktree at `headRefOid` in the temporary folder, outside the repository, so the run writes nothing in the person's checkout. If the head cannot be checked out cleanly, post nothing, say what you tried and the error, and go to step 7. Save the test plan from the spec in that worktree: `<specs.path>/<task>-*.md` (excluding `<specs.archive_path>/`, fallback `<task.path>/<task>/SPEC.md`, or the issue comment that starts with `## SPEC.md` when `spec.storage` is `issue_comment`).
-4. **Brief the QA agent** - Read `references/official_qa_brief.md`. Follow `orchestrator` to start one fresh-context subagent with that brief, the worktree path, the head commit, the saved paths, the `guides.qa` path (or `none`) and an output path in the temporary folder.
+3. **Check out the head** - Run `git fetch origin pull/<pr>/head`. Attach a clean detached worktree at `headRefOid` in the temporary folder, outside the repository, so the run writes nothing in the person's checkout. If the head cannot be checked out cleanly, post nothing, say what you tried and the error, and go to step 7. Save the test plan from the spec in that worktree: `.sdlc/specs/<task>-*.md` (excluding `.sdlc/specs/archived/`, fallback `.sdlc/task/<task>/SPEC.md`).
+4. **Brief the QA agent** - Read `references/official_qa_brief.md`. Follow `orchestrator` to start one fresh-context subagent with that brief, the worktree path, the head commit, the saved paths, the `TESTING.md` path (or `none` without a QA guide) and an output path in the temporary folder.
 5. **Check the result** - Read the subagent's JSON output. Remove the worktree of step 3. Check that `commit` equals `headRefOid` and that `gh pr view <pr> --json headRefOid` still gives it. If the head moved, post nothing, say so, and go to step 7. Check that each check records the command or action and what was observed. A check without them makes the result `fail`.
 6. **Post the result** - Write the comment below to a temporary file outside the repository. Check that `headRefOid` still matches, then post it with `gh pr comment <pr> --body-file <file>`.
 7. **Report** - Add the report from the Output section of this file. Go to SKILL.md step 6.
 
 Official QA PR comment:
 ```
-<review.prefix> [qa] <pass|fail>
+:robot: [qa] <pass|fail>
 Commit: <full 40-char headRefOid>
 Date: <ISO date>
 
@@ -33,5 +33,5 @@ Date: <ISO date>
 
 ## Output
 
-- One PR comment that starts with `<review.prefix> [qa] pass` or `<review.prefix> [qa] fail` and has the `Commit:` line of the head, or nothing when the head moved or could not be checked out.
+- One PR comment that starts with `:robot: [qa] pass` or `:robot: [qa] fail` and has the `Commit:` line of the head, or nothing when the head moved or could not be checked out.
 - A report: the result, the checks passed out of the total, the comment link, or why nothing was posted.

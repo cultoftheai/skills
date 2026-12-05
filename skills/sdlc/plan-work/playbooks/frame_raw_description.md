@@ -10,12 +10,12 @@ State: `raw description`. The input is loose text, or an issue with no kind that
 4. **Write the story** - Decide between one story and an epic, and write the issue bodies:
    - Story or epic: two outcomes are separate only when either one can be released without the other and still help someone. One outcome gives one story. Two or more outcomes give an epic with one child story for each.
    - Story:
-     - Fill in the template at `templates.story`. If that file does not exist, use the skill's `assets/templates/story.md` and say so in the report.
+     - Fill in the template at `.sdlc/templates/story.md`. If that file does not exist, use the skill's `assets/templates/story.md` and say so in the report.
      - Keep every section of the template and fill each one. Leave no `<...>` placeholder.
      - At most about 30 lines. Use the project's own terms from the request and the code. Every acceptance criterion is behaviour that someone can observe without reading the code.
      - Test each criterion: could someone who did not write the story say if it holds? If not, rewrite it.
    - Epic:
-     - Fill in the template at `templates.epic`. If that file does not exist, use the skill's `assets/templates/epic.md` and say so in the report.
+     - Fill in the template at `.sdlc/templates/epic.md`. If that file does not exist, use the skill's `assets/templates/epic.md` and say so in the report.
      - Write no acceptance criteria for the epic.
      - Give each child story only a title and a body with the `## Problem` and `## Outcome` sections of the story template. Its own `plan-work` run adds the rest.
      - Write each story line under `## Stories` as the exact title of its child story.

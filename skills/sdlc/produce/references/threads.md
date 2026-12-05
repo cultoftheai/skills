@@ -1,7 +1,6 @@
 # Review threads
 
-List, reply to and resolve the review threads of a pull request with `gh api graphql`. Run each command from the repo root. `<prefix>` is `review.prefix` (default `:robot:`).
-
+List, reply to and resolve the review threads of a pull request with `gh api graphql`. Run each command from the repo root.
 ## List
 
 ```sh
@@ -25,17 +24,17 @@ query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
     | [.comments.nodes[] | {author: (.author.login // "ghost"), bot: (.author.__typename == "Bot"), body, url, created_at: .createdAt}] as $comments
     | {id, path, line, outdated: .isOutdated, resolved: .isResolved, can_resolve: .viewerCanResolve,
        needs_reply: (($comments | length) > 0 and $comments[-1].author != $viewer),
-       rounds: ([$comments[] | select(.author == $viewer and (.body | startswith("<prefix>")))] | length),
+       rounds: ([$comments[] | select(.author == $viewer and (.body | startswith(":robot:")))] | length),
        comments: $comments}]'
 ```
 
 - It prints a JSON array of the unresolved threads. To list all threads, leave out `select(.isResolved | not)`.
-- `needs_reply` is true when the last comment is not from the current `gh` user. `rounds` counts the replies from the current `gh` user that start with `<prefix>`.
+- `needs_reply` is true when the last comment is not from the current `gh` user. `rounds` counts the replies from the current `gh` user that start with `:robot:`.
 - With more than 100 threads, it prints one array for each page. Join them.
 
 ## Reply
 
-The reply body must start with `<prefix>`. If it does not, post nothing.
+The reply body must start with `:robot:`. If it does not, post nothing.
 
 ```sh
 gh api graphql -f thread=<thread-id> -F body=@<body-file> -f query='
@@ -48,7 +47,7 @@ A reply is posted only when it prints the reply URL. If it prints nothing or fai
 
 ## Resolve
 
-Resolve a thread only when `review.resolve` is `author`, or at `autonomy.level` `full` as `## Answers at full` of `references/unattended.md` says.
+Resolve a thread only at level `full`, as `## Answers at full` of `references/unattended.md` says.
 
 ```sh
 gh api graphql -f thread=<thread-id> -f query='
